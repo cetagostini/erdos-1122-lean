@@ -378,6 +378,8 @@ Gu's archive supplies 51 of 76 modules, including the fourth-moment proof. Three
   #set text(size: 10pt)
   The attached `erdos-1122-lean.zip` contains the #link(repo)[Lean project], licences, workflow and paper sources. Extract with `pdfdetach -saveall erdos-1122.pdf`. Unzip and run `lake exe cache get`, then `lake build` with Lean 4.37.1. The manifest pins Mathlib at `58f6e1ab`. Run `python3 paper/build.py` with Typst 0.15.1 to rebuild this PDF.
 ]
+#text(size: 10pt)[The paper and project are licensed under #source("LICENSE")[Apache-2.0]. The #source("LICENSES/README.md")[material from Gu's archive] retains #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].]
+#v(6pt)
 #text(size: 8.6pt, fill: gray)[Supplement SHA-256 #h(4pt) #raw(sys.inputs.at("source-digest"))]
 #pdf.attach("/erdos-1122-lean.zip", read("/.lake/paper/erdos-1122-lean.zip", encoding: none),
   mime-type: "application/zip", relationship: "supplement",

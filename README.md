@@ -105,4 +105,6 @@ Carlos Trujillo directed the project and is responsible for this release. AI age
 
 ## Maintenance and licence
 
-This is a maintainer-only research record. Please do not submit pull requests, issues or other contributions. You may study, fork and reuse it under [CC BY 4.0](LICENSE), subject to the [third-party notices](LICENSES/README.md), including the Apache-2.0 terms on the Formal Conjectures material.
+This is a maintainer-only research record. **Please do not submit pull requests, issues or other contributions.** You may study, fork and reuse the work under the applicable licences.
+
+[Apache-2.0](LICENSE) applies to this project, including the paper and the Formal Conjectures material. Gu’s code and the portions adapted from his archive retain [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The [source inventory](LICENSES/README.md) identifies them and records all third-party notices.

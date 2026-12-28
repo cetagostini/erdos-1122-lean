@@ -16,7 +16,7 @@ def supplement():
     # Include the paper sources too, so extracting the attachment suffices to rebuild it.
     inputs = [
         ".gitignore", ".github/workflows/palomar.yml", "README.md",
-        "LICENSE", "LICENSES/README.md", "LICENSES/Apache-2.0.txt",
+        "LICENSE", "LICENSES/README.md", "LICENSES/Apache-2.0.txt", "LICENSES/CC-BY-4.0.txt",
         "lean-toolchain", "lakefile.toml", "lake-manifest.json",
         "Challenge.lean", "Solution.lean", "Erdos1122.lean", "Check.lean", "CampaignCheck.lean",
         "comparator.json", "formalization.yaml", "paper/build.py",

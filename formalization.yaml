@@ -16,7 +16,7 @@ project:
     positive thresholds and why case II admits arbitrarily small positive descent density. The
     development builds on Q. Gu's archived Lean proof of Problem 1122.
   authors: ["Carlos Trujillo"]
-  license: "CC-BY-4.0"
+  license: "Apache-2.0"
   responsible_maintainers: ["Carlos Trujillo"]
 
 classification:
@@ -33,7 +33,8 @@ sources:
     note: >-
       Companion paper in https://github.com/cetagostini/erdos-1122-lean. The main Typst source is
       paper/erdos-1122.typ, supported by paper/estimates.typ and paper/figures.typ.
-    license: "CC-BY-4.0"
+      Gu's material in the attached Lean project retains CC BY 4.0; see LICENSES/README.md.
+    license: "Apache-2.0"
   - title: "On the distribution function of additive functions"
     authors: ["Paul Erdős"]
     contributors:

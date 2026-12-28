@@ -1,7 +1,7 @@
 # Licenses and source credits
 
 The original material in [cetagostini/erdos-1122-lean](https://github.com/cetagostini/erdos-1122-lean)
-is released under [CC BY 4.0](../LICENSE). Carlos Trujillo is the author and responsible maintainer.
+is released under [Apache-2.0](../LICENSE). Carlos Trujillo is the author and responsible maintainer.
 Reused material retains its existing license, as listed below. All paths are relative to the repository
 root unless noted. The Lean line ranges refer to the current module-system sources and the original archive.
 
@@ -14,7 +14,8 @@ The archive `erdos-1122-lean.zip` is at Zenodo record
 The Zenodo record credits "Anonymous"; the
 [Hexagon revision](https://hexagonmath.org/2612.00417v1) names the author, Q. Gu.
 The archive is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which includes a
-disclaimer of warranties (Section 5).
+disclaimer of warranties (Section 5). The material from Gu listed below retains those terms; the
+[full text](CC-BY-4.0.txt) accompanies the source and the paper supplement.
 
 - 48 modules in `Erdos1122/` are unchanged except for the module-system headers: `module`, `public import`
   in place of `import`, and `@[expose] public section`. They are `AdditiveExpansion`, `AssemblyStatements`,
@@ -85,7 +86,7 @@ portions retain their upstream license; see [`Apache-2.0.txt`](Apache-2.0.txt).
 [Palomar template's manifest](https://github.com/PalomarRegistry/PalomarTemplate/blob/main/lake-manifest.json)
 (Apache-2.0), with the package named `Erdos1122`.
 
-## Release additions: CC BY 4.0
+## Release additions: Apache-2.0
 
 The 25 campaign modules in `Erdos1122/` are `Converses`, `FCStatement`, `Final`, `Goal`, `LogDensity`, `MainNoV`,
 `MainTheorems`, `MeanSquareHypothesis`, `NormalizationSummable`, `Rigidity`, `RigidityCounting`, `RigidityLocal`,
