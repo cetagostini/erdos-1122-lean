@@ -2,27 +2,33 @@
 
 [Paper (PDF)](paper/erdos-1122.pdf) · [Typst source](paper/erdos-1122.typ) · [Lean statements](Challenge.lean) · [Proofs](Erdos1122/MainTheorems.lean) · [Palomar metadata](formalization.yaml)
 
-Add half a unit to $\log n$ at every even integer. The resulting function is additive on coprime products: at most one factor can be even. It decreases at every even step, but never by as much as half a unit. Counting only drops larger than that misses every descent.
+## Introduction
 
-For a real additive function $f$ on the positive integers write
+Let $f$ be a real-valued arithmetic function satisfying $f(ab)=f(a)+f(b)$ for all coprime positive integers $a,b$. For $X\ge1$ and $\delta\ge0$, define
 
 $$
 D_\delta(X)=\#\{1\le n\le X:f(n+1)<f(n)-\delta\},\qquad D(X)=D_0(X).
 $$
 
-[Erdős Problem 1122](https://www.erdosproblems.com/1122) asks whether $D(X)=o(X)$ forces $f(n)=c\log n$. [Qiyuan Gu](https://hexagonmath.org/2612.00417v1) gave an affirmative proof. What if the proportion of descents merely gets arbitrarily close to zero?
+[Erdős Problem 1122](https://www.erdosproblems.com/1122) asks whether $D(X)=o(X)$ implies $f(n)=c\log n$ for some real $c$. [Qiyuan Gu](https://hexagonmath.org/2612.00417v1) proved this implication. The present work replaces natural density by lower natural density and distinguishes descents by their magnitude.
 
-**Theorem A.** The function is a multiple of the logarithm exactly when
+The written proof uses [Mangerel's short-interval theorem](https://doi.org/10.1007/s11139-022-00623-y). The Lean formalization proves the reduction to its real-valued case, **not the cited theorem itself**. No growth condition or assumption of complete additivity is required.
+
+## Main results
+
+### Characterization by lower density
+
+**Theorem A.** There exists $c\in\mathbb R$ such that $f(n)=c\log n$ for every $n\ge1$ if and only if
 
 $$
 \liminf_{X\to\infty}\frac{D_\delta(X)}{X}=0\qquad\text{for every }\delta>0.
 $$
 
-The sequence of cutoffs may depend on the threshold. Counting **all** descents instead gives exactly the multiples with $c\ge0$. The distinction matters: $-\log n$ decreases at every step but has only finitely many drops larger than any fixed positive threshold.
+The sequence of cutoffs may depend on $\delta$. For $\delta=0$ alone, the condition characterizes precisely the multiples with $c\ge0$. For example, $-\log n$ decreases at every step, but its consecutive differences tend to zero.
 
-**Formal scope.** The written proof uses [Mangerel's short-interval theorem](https://doi.org/10.1007/s11139-022-00623-y). Lean proves the reduction to its real-valued case, **not the cited theorem itself**. No growth condition is imposed on the original function, and it need not be completely additive.
+A single positive threshold does not suffice. The additive function $f(n)=\log n+\tfrac12\mathbf{1}_{2\mid n}$ satisfies $D(X)=\lfloor X/2\rfloor$ and $D_{1/2}(X)=0$.
 
-## Where the lower bound comes from
+### Uniform lower bound in the divergent case
 
 Consider the truncated prime sum
 
@@ -40,9 +46,11 @@ The same constant works for every such $f$ and every threshold. The starting poi
 
 [Gu's argument](https://hexagonmath.org/pdf/2612.00417v1#page=9) compares two ways of clipping the function after rescaling and subtracting a logarithmic trend. One retains order and the other retains additivity. In [§4](paper/erdos-1122.pdf) we keep the descent count in the total variation bound. A fixed averaging length then gives a positive lower bound independent of the function. See [the variation estimate](Erdos1122/TheoremE.lean) and [the uniform choice of window](Erdos1122/TheoremEUniform.lean).
 
-**Theorem R.** If $\Sigma_f(c)$ converges, the large-descent condition in Theorem A forces $f=c\log$ with that very $c$. The [Lean proof](Erdos1122/Rigidity.lean) needs no short-interval hypothesis. It approximates the differences by a periodic function, then reflects residue classes to isolate the contribution of one prime.
+### Rigidity in the convergent case
 
-**A sharp local bound, in the paper only.** In this convergent case suppose $a=|f(p^j)-c\log(p^j)|>0$, $j\ge1$. For every $0<\delta<a$, rises and drops larger than $\delta$ each have lower density at least $(p-1)/(2p^{j+1})$. Section 5 gives the counting argument. For equality take
+**Theorem R.** If $\Sigma_f(c)$ converges, the lower-density condition in Theorem A implies $f(n)=c\log n$ for the same $c$. The [Lean proof](Erdos1122/Rigidity.lean) requires no short-interval hypothesis. It approximates the differences by a periodic function, then reflects residue classes to isolate the contribution of one prime.
+
+**Sharp local bound.** Under the same convergence hypothesis, suppose $a=|f(p^j)-c\log(p^j)|>0$ for some prime $p$ and $j\ge1$. For every $0<\delta<a$, rises and descents larger than $\delta$ each have lower density at least $(p-1)/(2p^{j+1})$. Section 5 gives the counting argument. Equality holds for the function
 
 $$
 f(n)=\mathbf{1}_{3\mid n,\,9\nmid n}+\tfrac12\mathbf{1}_{2\mid n}.
@@ -50,7 +58,7 @@ $$
 
 Here $c=0$ and $f(3)=1$. At threshold $3/4$, the rises occur at $5,11$ and the drops at $6,12$ modulo 18. Both frequencies equal $1/9$. Neither this bound nor the moving-threshold observation in §4 is among the ten formal claims.
 
-## What the ten statements say
+## Formalization in Lean 4
 
 [Challenge.lean](Challenge.lean) imports only Mathlib. [Solution.lean](Solution.lean) imports the proofs under the same names in `Erdos1122.Main`. **M** is the real case of Mangerel's Theorem 1.1. **MS** says that short averages of strongly additive functions approach their prime mean in mean square, uniformly under fixed bounds on prime values and their weighted second moment. The window length is chosen before the cutoff and independently of the function.
 
@@ -71,7 +79,7 @@ The [Formal Conjectures statement](https://github.com/google-deepmind/formal-con
 
 The development also covers lower logarithmic density, Hildebrand's density-one corollary, the strongly additive second moment and the variance bound. The [axiom checks](CampaignCheck.lean) cover these additional results. Lean proves an eventual spectral bound of $19/20$ and the qualitative MS, not the sharper limit and explicit rate in the [written estimates](paper/estimates.typ).
 
-## Reproduce
+## Reproducibility
 
 Install [Lean via elan](https://lean-lang.org/install/). The [toolchain](lean-toolchain) is Lean 4.37.1 and the [manifest](lake-manifest.json) pins Mathlib and its dependencies. From the repository root:
 
@@ -93,7 +101,7 @@ The manual [GitHub preflight](https://github.com/cetagostini/erdos-1122-lean/act
 
 Build the [paper](paper/erdos-1122.pdf) with Python 3 and Typst 0.15.1 using `python3 paper/build.py`. The [figures](paper/figures.typ) compute their examples directly. The PDF embeds `erdos-1122-lean.zip`, containing the Lean project, verification workflow, licences and paper sources. Extract it with `pdfdetach -saveall paper/erdos-1122.pdf`.
 
-## Credit and scope
+## Related work and attribution
 
 [Erdős (1946), p. 3](https://users.renyi.hu/~p_erdos/1946-06.pdf#page=3) poses the conjecture. [Gu's September archive](https://doi.org/10.5281/zenodo.22652136), credited there to Anonymous, supplies 51 of the 76 modules in `Erdos1122/`. They account for 7,020 of 12,307 lines (57%), counting whole files including comments and local edits, not verbatim reuse. `NormalizationSummable`, `MainNoV` and `TuranKubilius` also adapt parts of Gu's proofs. The [source inventory](LICENSES/README.md) records the changes.
 
