@@ -4,61 +4,52 @@
 
 ## Introduction
 
-Let $f$ be a real-valued arithmetic function satisfying $f(ab)=f(a)+f(b)$ for all coprime positive integers $a,b$. For $X\ge1$ and $\delta\ge0$, define
+An additive function satisfies $f(ab)=f(a)+f(b)$ whenever $a$ and $b$ have no common prime factor. This rule tells us how to compare a number with its factors. [Erdős Problem 1122](https://www.erdosproblems.com/1122) asks what we can learn instead by comparing each integer with its successor.
 
-$$
-D_\delta(X)=\#\{1\le n\le X:f(n+1)<f(n)-\delta\},\qquad D(X)=D_0(X).
-$$
+Let $D(X)$ count the steps $n\le X$ at which $f(n+1)<f(n)$. If the proportion of these descents tends to zero, must $f$ be a multiple of the logarithm? [Qiyuan Gu](https://hexagonmath.org/2612.00417v1) proved that it must.
 
-[Erdős Problem 1122](https://www.erdosproblems.com/1122) asks whether $D(X)=o(X)$ implies $f(n)=c\log n$ for some real $c$. [Qiyuan Gu](https://hexagonmath.org/2612.00417v1) proved this implication. The present work replaces natural density by lower natural density and distinguishes descents by their magnitude.
-
-The written proof uses [Mangerel's short-interval theorem](https://doi.org/10.1007/s11139-022-00623-y). The Lean formalization proves the reduction to its real-valued case, **not the cited theorem itself**. No growth condition or assumption of complete additivity is required.
+We show that it suffices for the proportion to come arbitrarily close to zero along a sequence of larger and larger cutoffs. This is what *lower density zero* means. The proportion need not be assumed to have a limit.
 
 ## Main results
 
-### Characterization by lower density
+### Counting descents
 
-**Theorem A.** There exists $c\in\mathbb R$ such that $f(n)=c\log n$ for every $n\ge1$ if and only if
+**Theorem A.** The descents of a real additive function have lower density zero exactly when $f(n)=c\log n$ for all positive integers, with $c\ge0$.
 
-$$
-\liminf_{X\to\infty}\frac{D_\delta(X)}{X}=0\qquad\text{for every }\delta>0.
-$$
+Now fix a positive threshold and count only drops larger than that threshold. If the proportion has lower limit zero for **every** positive threshold, the same characterization holds with either sign of $c$. The sequence of cutoffs may depend on the threshold.
 
-The sequence of cutoffs may depend on $\delta$. For $\delta=0$ alone, the condition characterizes precisely the multiples with $c\ge0$. For example, $-\log n$ decreases at every step, but its consecutive differences tend to zero.
+Two examples explain the distinction:
 
-A single positive threshold does not suffice. The additive function $f(n)=\log n+\tfrac12\mathbf{1}_{2\mid n}$ satisfies $D(X)=\lfloor X/2\rfloor$ and $D_{1/2}(X)=0$.
+- The function $-\log n$ decreases at every step. Yet the drops tend to zero in size, so only finitely many exceed any fixed positive threshold.
+- Add half a unit to $\log n$ at each even integer. The result is additive because two coprime factors cannot both be even. At every even step the extra half disappears, but the logarithm increases a little. Half the steps are descents, and none is larger than half a unit. One threshold alone can therefore miss a nonlogarithmic function.
 
-### Uniform lower bound in the divergent case
+### A uniform bound for large descents
 
-Consider the truncated prime sum
+We can recover an additive function from its values on prime powers. For example, $f(12)=f(4)+f(3)$. Start by testing how well a logarithm fits the values at primes:
 
 $$
 \Sigma_f(c)=\sum_p\frac{\min\{(f(p)-c\log p)^2,1\}}{p}.
 $$
 
-**Theorem E.** If the sum diverges for every real $c$, there is one absolute $\varepsilon_0>0$ such that for every fixed $\delta>0$,
+Each prime has weight $1/p$ because that fraction of integers is divisible by $p$. Capping the squared error at one prevents a few very large values from dominating the test.
 
-$$
-D_\delta(X)>\varepsilon_0 X\qquad(X\ge X_0(f,\delta)).
-$$
+**Theorem E.** If the sum diverges for every slope $c$, a fixed positive fraction of the steps are drops larger than any chosen positive threshold, once the cutoff is sufficiently large. The fraction is independent of the function and the threshold. Only the starting point may change.
 
-The same constant works for every such $f$ and every threshold. The starting point cannot be uniform: count only distinct prime factors larger than $Y$. Every prime sum above diverges, yet there are no drops up to $Y$.
+The proof compares two estimates for the spread of the same sequence. In a bounded sequence, the total rise and total fall differ only by the change between the endpoints. Once we rescale the function and limit its range, too few large descents would force most terms close to their short averages. [Mangerel's theorem](https://doi.org/10.1007/s11139-022-00623-y) lets us compare those averages with a common value through [Gu's additive approximation](https://hexagonmath.org/pdf/2612.00417v1#page=9). This would leave less variation than the prime values require. [Section 4](paper/erdos-1122.pdf) gives the argument; the Lean development treats the [variation estimate](Erdos1122/TheoremE.lean) and [choice of averaging length](Erdos1122/TheoremEUniform.lean) separately.
 
-[Gu's argument](https://hexagonmath.org/pdf/2612.00417v1#page=9) compares two ways of clipping the function after rescaling and subtracting a logarithmic trend. One retains order and the other retains additivity. In [§4](paper/erdos-1122.pdf) we keep the descent count in the total variation bound. A fixed averaging length then gives a positive lower bound independent of the function. See [the variation estimate](Erdos1122/TheoremE.lean) and [the uniform choice of window](Erdos1122/TheoremEUniform.lean).
+### The contribution of a single prime power
 
-### Rigidity in the convergent case
+**Theorem R.** If the sum converges at $c$, the condition in Theorem A for all positive thresholds forces $f(n)=c\log n$ with that very slope. The [Lean proof](Erdos1122/Rigidity.lean) needs no short-interval estimate.
 
-**Theorem R.** If $\Sigma_f(c)$ converges, the lower-density condition in Theorem A implies $f(n)=c\log n$ for the same $c$. The [Lean proof](Erdos1122/Rigidity.lean) requires no short-interval hypothesis. It approximates the differences by a periodic function, then reflects residue classes to isolate the contribution of one prime.
+In this case a discrepancy of size $a>0$ at a prime power $p^j$ forces both rises and drops. For every threshold strictly between zero and $a$, each direction has lower density at least $(p-1)/(2p^{j+1})$. Section 5 explains the factor of two: we pair steps so that the contribution of the chosen prime stays fixed while the others cancel. At least one step in each pair has a change as large as their average in the chosen direction.
 
-**Sharp local bound.** Under the same convergence hypothesis, suppose $a=|f(p^j)-c\log(p^j)|>0$ for some prime $p$ and $j\ge1$. For every $0<\delta<a$, rises and descents larger than $\delta$ each have lower density at least $(p-1)/(2p^{j+1})$. Section 5 gives the counting argument. Equality holds for the function
+The bound is sharp. Start with the indicator of multiples of 3 that are not multiples of 9. Add half a unit at every even integer. At threshold $3/4$, one period of 18 steps has two rises above the threshold (at 5 and 11) and two drops (at 6 and 12). Both frequencies equal $1/9$, exactly the bound for $p=3$ and $j=1$.
 
-$$
-f(n)=\mathbf{1}_{3\mid n,\,9\nmid n}+\tfrac12\mathbf{1}_{2\mid n}.
-$$
-
-Here $c=0$ and $f(3)=1$. At threshold $3/4$, the rises occur at $5,11$ and the drops at $6,12$ modulo 18. Both frequencies equal $1/9$. Neither this bound nor the moving-threshold observation in §4 is among the ten formal claims.
+The [paper](paper/erdos-1122.pdf) gives the main argument in §§1–7. Appendices A–C contain the calculations for short averages, variance and truncation. The sharp numerical bound and the variable-threshold extension in §4 are written results, outside the ten formal statements.
 
 ## Formalization in Lean 4
+
+The written proof uses Mangerel's short-interval theorem. Lean verifies the reduction to its real-valued case, **not the cited theorem itself**.
 
 [Challenge.lean](Challenge.lean) imports only Mathlib. [Solution.lean](Solution.lean) imports the proofs under the same names in `Erdos1122.Main`. **M** is the real case of Mangerel's Theorem 1.1. **MS** says that short averages of strongly additive functions approach their prime mean in mean square, uniformly under fixed bounds on prime values and their weighted second moment. The window length is chosen before the cutoff and independently of the function.
 
@@ -77,7 +68,7 @@ Here $c=0$ and $f(3)=1$. At threshold $3/4$, the rises occur at $5,11$ and the d
 
 The [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1122.lean) quantifies over positive coprime arguments, leaves $f(0)$ unconstrained and asks only for a real coefficient. Its density at positive integer cutoff $b$ is $D(b-1)/b$. The [statement bridge](Erdos1122/FCStatement.lean) checks definitional equality with the [specialized goal](Erdos1122/Goal.lean).
 
-The development also covers lower logarithmic density, Hildebrand's density-one corollary, the strongly additive second moment and the variance bound. The [axiom checks](CampaignCheck.lean) cover these additional results. Lean proves an eventual spectral bound of $19/20$ and the qualitative MS, not the sharper limit and explicit rate in the [written estimates](paper/estimates.typ).
+The development also covers lower logarithmic density, Hildebrand's density-one corollary, the strongly additive second moment and the variance bound. The [axiom checks](CampaignCheck.lean) cover these additional results. Lean proves an eventual spectral bound of $19/20$ and the qualitative MS. The sharper limit and the explicit rate appear in the [appendices](paper/estimates.typ).
 
 ## Reproducibility
 

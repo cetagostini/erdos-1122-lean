@@ -28,7 +28,7 @@ sources:
     authors: ["Carlos Trujillo"]
     id: "paper/erdos-1122.pdf"
     type: paper
-    location: "§§0–7 (mathematics), §8 (Lean), §9 (AI contributions)"
+    location: "§§1–7 and Appendices A–C (mathematics), §8 (Lean), §9 (AI contributions)"
     relationship: formalizes
     note: >-
       Companion paper in https://github.com/cetagostini/erdos-1122-lean. The main Typst source is
@@ -78,7 +78,7 @@ sources:
     note: >-
       Adapts Gu's argument to a subsequence of cutoffs for multiplicative functions. Its
       Theorem 3.1, applied to the exponential of an additive function, gives the summability input
-      for rigidity under logarithmic density zero; see §0 for the lower-logarithmic-density variant.
+      for rigidity under logarithmic density zero; see §§1 and 6 for the lower-logarithmic-density variant.
   - title: "Erdős Problem #1122: a concentration bound and a subsequence rigidity criterion"
     authors: ["Y. Yu"]
     id: "doi:10.5281/zenodo.24730845"
@@ -200,49 +200,49 @@ status:
     - declaration: Erdos1122.Main.meanSquare_of_mangerel
       file: Erdos1122/MainTheorems.lean
       comparator_config: comparator.json
-      statement: "§2: derives (MS) from the real-valued case of Theorem 2.4."
+      statement: "§2 and Appendix A: derivation of (MS) from the real-valued case of Theorem 2.4."
       literature_dependencies:
         - statement: "Mangerel's Theorem 1.1, restricted to real-valued functions (Statements.Mangerel)"
           source: "doi:10.1007/s11139-022-00623-y"
     - declaration: Erdos1122.Main.erdos_1122
       file: Erdos1122/MainTheorems.lean
       comparator_config: comparator.json
-      statement: "§§0 and 8: Erdős Problem 1122 from Theorem 2.4, in the verbatim Formal Conjectures formulation."
+      statement: "§§1 and 8: Erdős Problem 1122 from Theorem 2.4, in the verbatim Formal Conjectures formulation."
       literature_dependencies:
         - statement: "Mangerel's Theorem 1.1, restricted to real-valued functions (Statements.Mangerel)"
           source: "doi:10.1007/s11139-022-00623-y"
     - declaration: Erdos1122.Main.corollaryB
       file: Erdos1122/MainTheorems.lean
       comparator_config: comparator.json
-      statement: "§§0 and 8: the verbatim Formal Conjectures Corollary B (natural density zero) from (MS)."
+      statement: "§§1 and 8: the verbatim Formal Conjectures Corollary B (natural density zero) from (MS)."
       literature_dependencies:
         - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
           source: "paper/erdos-1122.pdf"
     - declaration: Erdos1122.Main.theoremA
       file: Erdos1122/MainTheorems.lean
       comparator_config: comparator.json
-      statement: "§§0 and 6: logarithmic form is equivalent to lower density zero for descents larger than each positive threshold."
+      statement: "§§1 and 6: logarithmic form is equivalent to lower density zero for descents larger than each positive threshold."
       literature_dependencies:
         - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
           source: "paper/erdos-1122.pdf"
     - declaration: Erdos1122.Main.theoremA_nonneg
       file: Erdos1122/MainTheorems.lean
       comparator_config: comparator.json
-      statement: "§§0 and 6: logarithmic form with nonnegative coefficient is equivalent to lower density zero for all descents."
+      statement: "§§1 and 6: logarithmic form with nonnegative coefficient is equivalent to lower density zero for all descents."
       literature_dependencies:
         - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
           source: "paper/erdos-1122.pdf"
     - declaration: Erdos1122.Main.theoremE
       file: Erdos1122/MainTheorems.lean
       comparator_config: comparator.json
-      statement: "§§0 and 4: a positive absolute bound for the eventual proportion of large descents when the truncated prime sum diverges for every c."
+      statement: "§§1 and 4: a positive absolute bound for the eventual proportion of large descents when the truncated prime sum diverges for every c."
       literature_dependencies:
         - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
           source: "paper/erdos-1122.pdf"
     - declaration: Erdos1122.Main.theoremF
       file: Erdos1122/MainTheorems.lean
       comparator_config: comparator.json
-      statement: "§§0 and 6: the three cases are exhaustive and pairwise exclusive, and case III has Theorem E's bound."
+      statement: "§§1 and 6: the three cases are exhaustive and pairwise exclusive, and case III has Theorem E's bound."
       literature_dependencies:
         - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
           source: "paper/erdos-1122.pdf"
