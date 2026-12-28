@@ -1,0 +1,34 @@
+module
+
+public import Erdos1122.Clipping
+public import Erdos1122.Projection
+public import Erdos1122.Averaging
+public import Erdos1122.Interpolation
+public import Erdos1122.Variation
+public import Erdos1122.Minimizer
+public import Erdos1122.Constants
+public import Erdos1122.Limits
+public import Erdos1122.ShortIntervals
+public import Erdos1122.PrimeHarmonic
+public import Erdos1122.PrimePowers
+public import Erdos1122.Statements
+public import Erdos1122.Scale
+public import Erdos1122.FiniteCounting
+public import Erdos1122.ShortIntervalTheorem
+public import Erdos1122.Normalization
+public import Erdos1122.Main
+-- campaign modules
+public import Erdos1122.Goal
+public import Erdos1122.TuranKubilius
+public import Erdos1122.SpectralVariance
+public import Erdos1122.MainNoV
+public import Erdos1122.TheoremA
+public import Erdos1122.Final
+public import Erdos1122.TheoremE
+public import Erdos1122.FCStatement
+public import Erdos1122.MeanSquareHypothesis
+public import Erdos1122.SpectralTheorem34
+public import Erdos1122.Sharpness
+public import Erdos1122.Converses
+public import Erdos1122.LogDensity
+public import Erdos1122.MainTheorems

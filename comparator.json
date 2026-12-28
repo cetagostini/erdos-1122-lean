@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1122.Main.meanSquare_of_mangerel",
+    "Erdos1122.Main.erdos_1122",
+    "Erdos1122.Main.corollaryB",
+    "Erdos1122.Main.theoremA",
+    "Erdos1122.Main.theoremA_nonneg",
+    "Erdos1122.Main.theoremE",
+    "Erdos1122.Main.theoremF",
+    "Erdos1122.Main.theoremF_caseII_arbitrarily_small",
+    "Erdos1122.Main.theoremA_every_delta_needed",
+    "Erdos1122.Main.theoremR"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,325 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Large descents of additive functions"
+  description: >-
+    A lower-density criterion for Erdős Problem 1122. Assuming a uniform short-interval mean-square
+    estimate (MS), Theorem A characterizes logarithmic real-valued additive functions by the lower
+    density of their large descents. Theorem E gives an absolute positive lower bound for large
+    descent frequencies when the truncated prime sum of squared deviations from c log p diverges
+    for every c; Theorem F gives the corresponding trichotomy. This yields Erdős Problem 1122 in
+    the verbatim Formal Conjectures formulation, its lower-density and lower-logarithmic-density
+    variants, and Hildebrand's rigidity corollary. Lean derives (MS) from the real-valued case of
+    Mangerel's published Theorem 1.1, which it assumes rather than proves. Theorem R proves rigidity
+    in the summable case without (MS), and two unconditional examples show why Theorem A needs all
+    positive thresholds and why case II admits arbitrarily small positive descent density. The
+    development builds on Q. Gu's archived Lean proof of Problem 1122.
+  authors: ["Carlos Trujillo"]
+  license: "CC-BY-4.0"
+  responsible_maintainers: ["Carlos Trujillo"]
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11N37, 11N64, 11K65, 03B35]
+
+sources:
+  - title: "Large descents of additive functions: A lower-density criterion for Erdős Problem 1122"
+    authors: ["Carlos Trujillo"]
+    id: "paper/erdos-1122.pdf"
+    type: paper
+    location: "§§0–7 (mathematics), §8 (Lean), §9 (AI contributions)"
+    relationship: formalizes
+    note: >-
+      Companion paper in https://github.com/cetagostini/erdos-1122-lean. The main Typst source is
+      paper/erdos-1122.typ, supported by paper/estimates.typ and paper/figures.typ.
+    license: "CC-BY-4.0"
+  - title: "On the distribution function of additive functions"
+    authors: ["Paul Erdős"]
+    contributors:
+      - name: "Paul Erdős"
+        role: problem-proposer
+    id: "doi:10.2307/1969031"
+    type: paper
+    location: "Ann. of Math. (2) 47 (1946), 1–20; conjecture on p. 3"
+    relationship: background
+  - title: "Almost everywhere monotone additive functions"
+    authors: ["Q. Gu"]
+    id: "doi:10.5281/zenodo.22652136"
+    type: paper
+    location: "Zenodo, September 2026, version 2"
+    relationship: adapts
+    note: >-
+      The Zenodo record credits Anonymous; the revised preprint, Almost everywhere monotone
+      additive functions and Erdős Problem 1122 (https://hexagonmath.org/2612.00417v1),
+      names Q. Gu. This is the earliest posted proof of Problem 1122 we found. The present paper
+      adapts its argument to large descents and builds on the Lean archive in the Zenodo record.
+      Lemma numbers refer to the Zenodo version.
+    license: "CC-BY-4.0"
+    author_endorsement: not-contacted
+  - title: "Additive functions in short intervals, gaps and a conjecture of Erdős"
+    authors: ["A. P. Mangerel"]
+    id: "doi:10.1007/s11139-022-00623-y"
+    type: paper
+    location: "Ramanujan J. 59 (2022), 1023–1090; Theorem 1.1 and §1.2.1"
+    relationship: other
+    note: >-
+      The real-valued case of Theorem 1.1 is transcribed as Statements.Mangerel, an explicit
+      hypothesis from which Lean derives (MS). The completely additive example in §1.2.1, repeated
+      in Gu's Hexagon revision, is distinct from the additive family log n + t·1_{p|n} of §7;
+      the two formalized sharpness results use the latter family.
+  - title: "On Sárközy's local extrema conjectures"
+    authors: ["A. P. Mangerel"]
+    id: "arXiv:2610.08424v2"
+    type: paper
+    location: "https://arxiv.org/abs/2610.08424v2"
+    relationship: background
+    note: >-
+      Adapts Gu's argument to a subsequence of cutoffs for multiplicative functions. Its
+      Theorem 3.1, applied to the exponential of an additive function, gives the summability input
+      for rigidity under logarithmic density zero; see §0 for the lower-logarithmic-density variant.
+  - title: "Erdős Problem #1122: a concentration bound and a subsequence rigidity criterion"
+    authors: ["Y. Yu"]
+    id: "doi:10.5281/zenodo.24730845"
+    type: paper
+    location: "Zenodo, 1 December 2026"
+    relationship: background
+    note: "Proves subsequence criteria and explicitly leaves the bare lower-density-zero case unsettled."
+  - title: "An Erdős–Wintner theorem for differences of additive functions"
+    authors: ["A. Hildebrand"]
+    id: "doi:10.1090/S0002-9947-1988-0965752-X"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 310 (1988), 257–276"
+    relationship: background
+    note: "Hildebrand proved Corollary C; the paper rederives it from Theorem A."
+  - title: "On additive functions"
+    authors: ["I. Kátai"]
+    id: "doi:10.5486/PMD.1978.25.3-4.10"
+    type: paper
+    location: "Publ. Math. Debrecen 25 (1978), 251–257"
+    relationship: background
+    note: "Earlier rigidity criteria for consecutive differences, including Wirsing's criterion cited on p. 251."
+  - title: "On the variance of additive functions"
+    authors: ["I. Z. Ruzsa"]
+    id: "doi:10.1007/978-3-0348-5438-2_50"
+    type: paper
+    location: "Studies in Pure Mathematics, to the Memory of Paul Turán (1983), 577–586"
+    relationship: background
+    note: "Variance estimate cited by Gu; the paper uses a self-contained replacement."
+  - title: "High-power analogues of the Turán–Kubilius inequality, and an application to number theory"
+    authors: ["P. D. T. A. Elliott"]
+    id: "doi:10.4153/CJM-1980-068-0"
+    type: paper
+    location: "Canad. J. Math. 32 (1980), 893–907"
+    relationship: background
+    note: "General fourth-moment inequality; the formalization uses the strongly additive bound in Gu's archive."
+  - title: "An asymptotic formula for the variance of an additive function"
+    authors: ["A. Hildebrand"]
+    id: "doi:10.1007/BF01214818"
+    type: paper
+    location: "Math. Z. 183 (1983), 145–170"
+    relationship: background
+    note: "Theorem 3.4 is a variant of Lemma 1 with k = 1; see also the operator calculation in §4 of the source."
+  - title: "Estimating the second central moment for strongly additive arithmetic functions"
+    authors: ["J. Kubilius"]
+    id: "doi:10.1007/BF00968593"
+    type: paper
+    location: "Litovsk. Mat. Sb. 23 (1983), no. 1, 122–133; English transl., Lithuanian Math. J. 23 (1983), 61–69"
+    relationship: background
+    note: "Earlier calculation of the variance operator's spectrum and the asymptotically optimal upper constant."
+  - title: "Estimating the second central moment for any additive arithmetic functions"
+    authors: ["J. Kubilius"]
+    id: "doi:10.1007/BF00966361"
+    type: paper
+    location: "Litovsk. Mat. Sb. 23 (1983), no. 2, 110–117; English transl., Lithuanian Math. J. 23 (1984), 183–189"
+    relationship: background
+    note: "Earlier work on the variance operator for additive functions."
+  - title: "Adversarial review of Problem 1122"
+    id: "https://erdosproblems.ai/wiki/problems/arithmetic_functions/E1122/claims/evidence/verify/whole_claim/report"
+    type: web discussion
+    location: "Plasma AI, 22 December 2026"
+    relationship: background
+    note: >-
+      This GPT-6 review concerns Gu's proof, which it did not refute. It already contains the
+      variance argument of §3, the tail estimate used in Theorem R, a normalization-based
+      summability argument and a CRT proof of the difference law for summable functions.
+  - title: "Formal Conjectures: Erdős Problem 1122"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1122.lean"
+    type: code
+    relationship: adapts
+    note: "Source of the verbatim proposition used for the natural-density formulation of Corollary B."
+    license: "Apache-2.0"
+  - title: "Erdős Problem #1122"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/1122"
+    type: web discussion
+    relationship: background
+    note: "Problem page maintained by Bloom, with the statement, links and discussion. Erdős posed the problem in 1946."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.22652136"
+    relationship: builds-on
+    note: >-
+      Q. Gu's erdos-1122-lean.zip (CC BY 4.0) supplies 51 of the 76 Erdos1122 module files.
+      Forty-eight changed only for the module-system port; Scale, StrongFourthMoment and
+      SymmetricDistribution also received mathlib API repairs. NormalizationSummable adapts
+      parts of Gu's Normalization and NormalizedExistence, MainNoV adapts part of Main, and
+      TuranKubilius adapts part of MixedMoment. See LICENSES/README.md for the source inventory.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1122.lean"
+    relationship: adapts
+    note: >-
+      The proposition of Erdos1122.erdos_1122 is copied verbatim under the local name
+      Erdos1122.FC.erdos_1122_statement (Apache-2.0) and equals Erdos1122.Pinned.Goal by rfl.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/4266d98adf3e3ffbebdf6ae441395ca64205cc0a/FormalConjecturesForMathlib/Data/Set/Density.lean"
+    relationship: adapts
+    note: >-
+      Set.partialDensity and Set.HasDensity are copied verbatim (Apache-2.0). Their specialization
+      used by Pinned.Goal is definitionally equal to the corresponding definitions in the copied
+      Formal Conjectures statement, as witnessed by Erdos1122.FC.statement_eq_goal.
+  - id: "https://github.com/cetagostini/erdos-66-lean"
+    relationship: other
+    note: >-
+      Source of the adapted Typst layout, figure helpers, paper builder and preflight workflow
+      (Apache-2.0); not a mathematical dependency. See LICENSES/README.md.
+
+status:
+  scope: >-
+    comparator.json selects ten statements from Erdos1122/MainTheorems.lean: seven implications
+    with explicit analytic premises and three results requiring neither premise. Lean also proves
+    Theorem 3.4, Lemma 2.2, Corollary C, the signed form of Corollary B, and its lower-density and
+    lower-logarithmic-density variants. CampaignCheck.lean and Check.lean contain additional
+    checks. The sorry counts exclude the intentional holes in Challenge.lean. The release
+    contains 76 modules in Erdos1122/ and five root Lean files. lakefile.toml requires the module
+    system (requiresModuleSystem = true); the ignored .build/ directory is not shipped.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: Erdos1122.Main.meanSquare_of_mangerel
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§2: derives (MS) from the real-valued case of Theorem 2.4."
+      literature_dependencies:
+        - statement: "Mangerel's Theorem 1.1, restricted to real-valued functions (Statements.Mangerel)"
+          source: "doi:10.1007/s11139-022-00623-y"
+    - declaration: Erdos1122.Main.erdos_1122
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§§0 and 8: Erdős Problem 1122 from Theorem 2.4, in the verbatim Formal Conjectures formulation."
+      literature_dependencies:
+        - statement: "Mangerel's Theorem 1.1, restricted to real-valued functions (Statements.Mangerel)"
+          source: "doi:10.1007/s11139-022-00623-y"
+    - declaration: Erdos1122.Main.corollaryB
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§§0 and 8: the verbatim Formal Conjectures Corollary B (natural density zero) from (MS)."
+      literature_dependencies:
+        - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
+          source: "paper/erdos-1122.pdf"
+    - declaration: Erdos1122.Main.theoremA
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§§0 and 6: logarithmic form is equivalent to lower density zero for descents larger than each positive threshold."
+      literature_dependencies:
+        - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
+          source: "paper/erdos-1122.pdf"
+    - declaration: Erdos1122.Main.theoremA_nonneg
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§§0 and 6: logarithmic form with nonnegative coefficient is equivalent to lower density zero for all descents."
+      literature_dependencies:
+        - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
+          source: "paper/erdos-1122.pdf"
+    - declaration: Erdos1122.Main.theoremE
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§§0 and 4: a positive absolute bound for the eventual proportion of large descents when the truncated prime sum diverges for every c."
+      literature_dependencies:
+        - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
+          source: "paper/erdos-1122.pdf"
+    - declaration: Erdos1122.Main.theoremF
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§§0 and 6: the three cases are exhaustive and pairwise exclusive, and case III has Theorem E's bound."
+      literature_dependencies:
+        - statement: "Uniform qualitative short-interval mean-square estimate (MS), §2"
+          source: "paper/erdos-1122.pdf"
+    - declaration: Erdos1122.Main.theoremF_caseII_arbitrarily_small
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§7: case II contains examples of arbitrarily small but positive natural descent density."
+      literature_dependencies: []
+    - declaration: Erdos1122.Main.theoremA_every_delta_needed
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§7: a nonlogarithmic additive function has no descents greater than 1/2, but has natural descent density 1/2."
+      literature_dependencies: []
+    - declaration: Erdos1122.Main.theoremR
+      file: Erdos1122/MainTheorems.lean
+      comparator_config: comparator.json
+      statement: "§5: summability at c and lower density zero for descents above every positive threshold force f(n) = c log n."
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Opus 5.5", "OpenAI GPT-6.2 Sol", "OpenAI GPT-6.1 Terra"]
+      framework: "omp coding harness"
+      tool_setup: >-
+        A coordinator and subagents planned the development, searched the literature, drafted the
+        manuscript, implemented Lean proofs and reviewed the work. Local proof checks used
+        Lean 4.37.1 and mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra", "OpenAI GPT-6.2 Sol", "Anthropic Claude Opus 5.5", "OpenAI GPT-6.1 Terra"]
+      framework: "omp coding harness"
+      tool_setup: >-
+        GPT-6.3 Astra led the release edits, additional deductions in the written argument, Typst
+        paper preparation and review, with GPT-6.2 Sol, Claude Opus 5.5 and GPT-6.1 Terra.
+        The release did not change the Lean source files.
+  spend_usd: "not tracked"
+  notes: >-
+    Carlos Trujillo set the goals and scope, directed the work and is responsible for the release.
+    Claude Opus 5.5 coordinated the original development, drafted the manuscript and integrated
+    the Lean proofs. GPT-6.2 Sol wrote most of the new Lean modules and checked the literature.
+    Both reviewed the mathematics and Lean statements; GPT-6.1 Terra audited the process.
+    See §9 of paper/erdos-1122.pdf.
+
+fidelity:
+  divergences: >-
+    Statements.Mangerel restricts the published complex-valued Theorem 1.1 to real-valued
+    functions with one absolute constant; its X ≥ 2 guard is redundant in the allowed window
+    range. (MS) is a qualitative consequence, equivalent to the qualitative family form of Gu's
+    Lemma 2.1, not the explicit rate of manuscript Lemma 2.5. The Lean proofs use weaker numerical
+    constants, including σ ≤ 19/20 eventually in place of the sharper Lemma 3.3 bound. The
+    formalized Theorem 3.4 allows coefficient bounds K ≥ 0 rather than K ≥ 1. The verbatim
+    Formal Conjectures conclusion does not state c ≥ 0; that sign is explicit in the compared
+    theoremA_nonneg and in the project's separate signed form of Corollary B. Theorem F states
+    the case III bound in strict eventual form as in Theorem E; the zero descent count in case I
+    is proved separately. The §4 note allowing a moving threshold of size o(s_X) is prose only.
+    Theorem R uses qualitative reflections in Lean. The stronger signed local bound in §5
+    (for each sign and each threshold strictly between zero and the size of the prime-power
+    discrepancy, lower density at least (p−1)/(2p^(j+1))) and its sharp example in §7
+    (1_{v_3(n)=1} + (1/2)·1_{2|n}, at threshold 3/4) are also prose only.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Anthropic Claude Opus 5.5 agents (mathematical and statement review)"
+    - "OpenAI GPT-6.2 Sol agents (mathematical, statement, source and package review)"
+    - "OpenAI GPT-6.1 Terra agent (process and release review)"
+    - "OpenAI GPT-6.3 Astra agent (release review)"
+  notes: >-
+    AI agents reviewed the mathematical arguments, the correspondence of Lean statements to the
+    written sources, and the release package. No human expert peer review has taken place.
+    A prior local Comparator run checked all ten selected statements with the three permitted
+    axioms; Lean's kernel, NanoDa and con-ron accepted the proof export. This was a local run,
+    not a sandboxed verification.
+
+acknowledgements: >-
+  We credit Paul Erdős for posing the problem, Q. Gu for his proof and archived Lean development,
+  A. P. Mangerel for the short-interval theorem and related work, Plasma AI's published report for
+  prior written arguments, and the Formal Conjectures authors for the statement and density
+  definitions. Thanks to the Lean and Mathlib contributors and to cetagostini/erdos-66-lean for
+  the publication tooling. AI contributions are recorded under automation and review and in §9 of
+  paper/erdos-1122.pdf.
