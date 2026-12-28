@@ -1,4 +1,4 @@
-= Tools
+= Preliminary estimates
 
 *2.1 Prime sums.* Mertens' estimate is $sum_(p <= t) (log p)/p = log t + O(1)$ for $t >= 1$. Abel summation gives, uniformly for $2 <= y <= x$,
 $ sum_(y < p <= x) 1/p = log ((log x)/(log y)) + O(1/(log y)), quad

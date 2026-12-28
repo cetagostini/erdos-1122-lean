@@ -46,51 +46,49 @@
     #text(size: 19pt, weight: "bold")[#title]
     #v(3pt)
     #text(size: 12.2pt, style: "italic")[A lower-density criterion for Erdős Problem 1122]
-    #v(4pt)
-    Carlos Trujillo #h(8pt) · #h(8pt) December 2026
+    #v(3pt)
+    #text(size: 10pt)[December 2026]
   ]
   #v(6pt)
   #block(inset: (x: 13pt))[
     #set align(left)
     #set text(size: 10.5pt)
-    *Abstract.* A real additive function is a multiple of the logarithm if and only if, for each $δ>0$, its drops larger than $δ$ have lower density zero. Counting all drops instead singles out the nonnegative multiples. We adapt Gu's proof to obtain an absolute positive lower bound for the frequency of large drops when no logarithmic trend gives a convergent truncated prime sum. In the convergent case a discrepancy at one prime power forces both large rises and large drops, with a sharp local bound. Lean 4 checks the criterion and the uniform bound assuming a short-interval estimate, which it derives from a stated theorem of Mangerel. The local bound is a written refinement.
+    *Abstract.* We characterize the real additive functions $f$ for which the set of integers $n$ satisfying $f(n+1)<f(n)-δ$ has lower natural density zero for every $δ>0$. These are precisely the functions $f(n)=c log n$. For $δ=0$ alone, the corresponding condition characterizes the nonnegative multiples of the logarithm. Adapting Gu's argument, we obtain a uniform positive lower bound for the frequency of large descents when the truncated prime sum diverges for every logarithmic slope. In the convergent case we prove a sharp two-sided bound in terms of a single prime power. The Lean 4 formalization derives the characterization and the uniform bound from Mangerel's short-interval theorem, taken as a hypothesis.
   ]
   #v(5pt)
   #line(length: 100%, stroke: rule)
 ]
 
-#heading(numbering: none)[0. Which drops count?]
+= Introduction
 
-Add one half to $log n$ at every even integer. The resulting function
-$ f(n)=log n+1/2 bold(1)_(2 divides n) $
-is additive: $f(a b)=f(a)+f(b)$ for coprime positive integers. It drops at every even step, but never by as much as one half.
-
-#figure(plots.bump(),
-  alt: "The first sixteen differences alternate in sign. At the even steps they approach minus one half from above.",
-  caption: [At even $n$ the change is $log(1+1/n)-1/2$. Counting only drops larger than $1/2$ misses every one.],
-)
-
-For any real additive $f$, put $Δ f(n)=f(n+1)-f(n)$ and, for $δ≥0$ and real $X≥1$,
+Let $f$ be a real-valued additive arithmetic function, so that $f(a b)=f(a)+f(b)$ whenever $a$ and $b$ are coprime positive integers. For $X≥1$ and $δ≥0$, write $Δ f(n)=f(n+1)-f(n)$ and
 $ D_(δ)(X)=hash {1≤n≤X:Δ f(n) < -δ}. $
-Write $D=D_0$. Erdős #bib(1,15) asked whether $D(X)=o(X)$ forces $f=c log$. Gu #bib(2) proved that it does. What if the proportion merely comes arbitrarily close to zero?
+Put $D=D_0$. In 1946 Erdős #bib(1,15) asked whether $D(X)=o(X)$ implies $f(n)=c log n$ for some real $c$. Gu #bib(2) proved this implication. We replace natural density by lower natural density and distinguish descents by their magnitude.
 
-*Theorem A.* The function $f$ is a real multiple of $log$ on all positive integers if and only if
+*Theorem A.* There exists $c∈ℝ$ such that $f(n)=c log n$ for all $n≥1$ if and only if
 $ liminf_(X→∞) frac(D_(δ)(X),X) = 0 quad "for every" δ>0. $
 The coefficient can be taken nonnegative if and only if $liminf_(X→∞) D(X)/X=0$.
 
+The sequence of cutoffs may depend on $δ$. A single positive threshold does not suffice, as the additive function $f(n)=log n+1/2 bold(1)_(2 divides n)$ illustrates.
+
+#figure(plots.bump(),
+  alt: "The first sixteen differences alternate in sign. At the even steps they approach minus one half from above.",
+  caption: [For even $n$, $Δ f(n)=log(1+1/n)-1/2$. Thus $D(X)=floor(X/2)$ whereas $D_(1/2)(X)=0$.],
+)
+
 #colbreak()
-The sequence of cutoffs may depend on $δ$. The sign distinction is necessary: $-log n$ decreases at every step, yet makes only finitely many drops larger than any fixed positive threshold.
+The restriction on the sign of $c$ for $δ=0$ is necessary. For instance, $-log n$ decreases at every step, but its consecutive differences tend to zero.
 
 *Corollary B.* The conclusion $f=c log$, $c≥0$, holds under Erdős's hypothesis and even when the descents have lower logarithmic density zero.
 
 *Corollary C* (Hildebrand #bib(6)). If $Δ f(n)→0$ along a set of density one, then $f=c log$.
 
-To see why a single threshold sometimes suffices, compare the values at primes with a logarithm. Put
+The distribution of large descents depends on the convergence of the truncated prime sum
 $ Σ_(f)(c)=sum_p frac(min{(f(p)-c log p)^2,1},p). $
 
 *Theorem E.* There is an absolute $ε_0>0$ such that if $Σ_(f)(c)=∞$ for every $c∈ℝ$, then for each $δ>0$,
 $ D_(δ)(X)>ε_0 X quad (X≥X_(0)(f,δ)). $
-The same bound holds for rises by applying the theorem to $-f$. Neither the function nor the threshold affects $ε_0$.
+Application to $-f$ gives the same bound for rises. The constant $ε_0$ is independent of both $f$ and $δ$.
 
 *Theorem F.* Exactly one case occurs:
 
@@ -98,38 +96,36 @@ The same bound holds for rises by applying the theorem to $-f$. Neither the func
 - *II.* Some $Σ_(f)(c)$ converges and I fails. The descents have positive lower density, which can be arbitrarily small.
 - *III.* Every $Σ_(f)(c)$ diverges. Theorem E applies.
 
-In II all drops can be smaller than a fixed threshold, as in the opening example. In III a positive fraction always exceeds it once $X$ is large enough.
+In case II all descents may have magnitude below a fixed threshold (Figure 1). In case III the lower density is positive for every fixed threshold.
 
 #pagebreak(weak: true)
-= Two ways to force a descent
+== Outline of the proof: the divergent case
 
-== The divergent case
+Suppose $Σ_(f)(c)=∞$ for every $c$. Following Gu #bib(2), we normalize $f$ so that the minimum of a penalized prime sum is a fixed small constant. We subtract the minimizing logarithmic term and truncate the residual to $[-K,K]$. The normalization scale tends to infinity. Consequently, descents of bounded magnitude contribute $o(X)$ to the total variation. If larger descents are sufficiently infrequent, the truncated function is close in mean square to its short averages.
 
-Suppose no logarithm makes the prime sum finite. Rescale $f$ until a small, fixed amount of the discrepancy remains. Subtract the best logarithmic trend and clip the residual to $[-K,K]$. The scale tends to infinity, so drops of bounded size now cost almost nothing. If large drops are also rare, the clipped sequence has little total variation and stays close to its short averages.
+Truncation need not preserve additivity. Gu compares this function with the strongly additive function obtained by truncating the normalized values at primes and summing over distinct prime divisors. Mangerel's theorem #bib(3) bounds the mean square deviation of its short averages from a common center. The comparison then yields an upper bound for the variance.
 
-Clipping destroys additivity. Gu's key comparison is to clip the prime values instead and add them over the distinct prime divisors. Mangerel's theorem #bib(3) puts short averages of this second function close to a common center. It would follow that its variance is small.
-
-But the variance cannot be that small. Two distinct primes $p,q$ cannot both divide an integer up to $X$ if $p q>X$. The corresponding missing pairs account for the principal correction to the independent model.
+For the complementary lower bound, note that distinct primes $p,q$ with $p q>X$ cannot both divide an integer up to $X$. Such pairs give the principal correction to the independent model.
 
 #figure(plots.kernel(),
   alt: "Rows and columns are primes up to thirty. Pairs with product greater than thirty form a staircase in the large-prime corner.",
-  caption: [The kernel in §3 at $X=30$. The diagonal belongs to the matrix too; the exact count corrects for $p^2>X$ separately.],
+  caption: [The kernel of §3 for $X=30$. The matrix includes the diagonal; the exact count treats $p^2>X$ separately.],
 )
 
-The logarithm is the one direction we must subtract before the lower bound is useful. The minimizing slope controls this direction. Section 4 keeps the descent count in the variation estimate instead of discarding it as an error.
+The minimizing slope controls the projection onto the logarithmic direction. Section 4 retains $D_(δ)(X)$ in the variation estimate and compares the two variance bounds to prove Theorem E.
 
-== The convergent case
+== Outline of the proof: the convergent case
 
-Here the consecutive differences, unlike the values themselves, admit a periodic approximation outside a set of small density. Reflecting residue classes at all but one prime isolates its contribution. If $f$ differs from $c log$ at $p^j$, then at least half the appropriate residue classes exhibit that discrepancy in the chosen direction. Section 5 makes this quantitative.
+If $Σ_(f)(c)<∞$, the consecutive differences admit a periodic approximation outside a set of small density. Reflection in all prime coordinates except one isolates the contribution of a prescribed prime power. Section 5 derives a sharp lower bound for the frequency of differences of each sign.
 
 #colbreak()
-== Earlier results
+== Related work
 
 Erdős #bib(1), p. 3, posed both the natural-density question and the density-one question of Corollary C. His Theorems VII and IX concern bounded prime values. The joint Gaussian assertion in IX, stated without proof, gives density $1/2$ for drops beyond each fixed threshold when $sum_p f(p)^2/p=∞$ and the prime values are bounded. Theorem E makes no size assumption, even on higher prime powers.
 
 Kátai #bib(7) treated a lower limit of logarithmically weighted averages of $|Δ f|$ and cited an earlier interval criterion of Wirsing. These control both signs. Mangerel #bib(3), Corollary 1.7, proved rigidity for completely additive functions subject to a prime-tail condition and $D(X)≪X/(log X)^(2+α)$, $α>0$.
 
-Gu's September proof #bib(2) treats all additive functions. Mangerel #bib(4) also runs a form of Gu's argument along a subsequence. His Theorem 3.1 applies to $exp f$: a local maximum with factor $e^δ$ gives a drop larger than $δ$. Thus logarithmic density zero of such drops gives convergence of some $Σ_(f)(c)$. This is a different averaging hypothesis. Yu #bib(5) gives a subsequence criterion with a concentration assumption and explicitly leaves the bare lower-density condition untreated.
+Gu #bib(2) treats arbitrary additive functions. Mangerel #bib(4) applies a variant of Gu's argument along a subsequence. In his Theorem 3.1, a local maximum of $exp f$ with factor $e^δ$ implies a descent of $f$ larger than $δ$. Hence logarithmic density zero of such descents implies convergence of some $Σ_(f)(c)$. This hypothesis concerns logarithmic rather than natural density. Yu #bib(5) gives a subsequence criterion under an additional concentration hypothesis and explicitly leaves the lower-density condition alone untreated.
 
 We use Gu's normalization, clipping and short averages. In place of Ruzsa's estimate #bib(8) we give a variance argument related to Hildebrand #bib(10) and Kubilius #bib(11,12). A review hosted by Plasma AI #bib(13) already gives the kernel argument, a direct summability argument and the tail estimate below. We claim no priority for these methods or for Problem 1122.
 
@@ -145,9 +141,9 @@ A _strongly additive_ function $z$ sums $z(p)$ over distinct prime divisors. Set
 #include "estimates.typ"
 
 #set page(columns: 2, header: running([The uniform bound]))
-= Keeping the descent count
+= Proof of Theorem E
 
-Assume every $Σ_(f)(c)$ diverges and fix $δ>0$. We prove Theorem E. The free parameters are $K≥2$, $0<M<1/4$ and an integer $H≥10$. The order in which we fix them will matter.
+Assume that $Σ_(f)(c)$ diverges for every $c$ and fix $δ>0$. The argument uses parameters $K≥2$, $0<M<1/4$ and an integer $H≥10$, chosen in this order in §4.7.
 
 == Normalization
 
@@ -164,14 +160,14 @@ $ sum_(p≤X) frac(min{u_p^2,1},p) &= M-c_X^2, \
   sum_(p≤X, abs(u_p)<1) frac(u_p log p,p) &= c_X. $
 For the second identity replace each minimum by its active branch at $c_X$. The resulting quadratic majorizes $Φ$ and agrees there, so has derivative zero. At a tie either branch would work, yet switching one changes the derivative by $±2 (log p)/p$. Hence no $|u_p|$ equals one.
 
-== Two clippings
+== Truncation of the normalized function
 
 Let $T=\{p≤X:|u_p|>1\}$, so $sum_(p∈T) 1/p≤M$. Put $a=sum_(p≤X,p∉T) u_p/p$, $v_p=φ_(K)(u_p)$ and write $z=z_v$, $μ=μ_v$. Compare
 $ G(n)&=φ_(K)(f(n)/s_X-c_X log n-a), \
   Z(n)&=z(n)-a. $
 The first preserves order in its argument. In the second, (MS) applies to $z$.
 
-== Cost of the comparison
+== Mean square comparison
 
 We need Gu's estimate #bib(2), Lemma 5.1:
 $ limsup_X 𝔼_X abs(G-Z)^2 &≤ C_1 B, \
@@ -192,7 +188,7 @@ $ 𝔼_X (S^2 bold(1)_(p divides n)) ≤ frac(2M,p) (C_2+sum_(y<q≤X) 1/q). $
 Summing over $p∈T$ and applying Lemma 2.6 bounds the middle contribution by $O(M^2 log(2/M))+o(1)$. Combining the three estimates and restoring $G$ proves the comparison.#square
 
 #pagebreak(weak: true)
-== From drops to total variation
+== Total variation and the descent count
 
 Put $N=floor(X)$. At the steps not counted by $D_(δ)(X)$, monotonicity and the Lipschitz bound for $φ_K$ give
 $ (Δ G(n))^-≤δ/s_X+|c_X|log(1+1/n). $
@@ -202,9 +198,9 @@ $ sum_(1≤n<N) |Δ G(n)| ≤ & 2K+4K D_(δ)(X) \
 The distance from $G(n)$ to its backward average is at most $2K$ and at most the sum of absolute changes in that window. Multiply these bounds, then count each change in at most $H$ windows. Thus
 $ frac(1,X) sum_(H≤n≤X) abs(G-A_H G)^2 \
   ≤8 K^2 H frac(D_(δ)(X),X)+o(1). $
-The limit here is for fixed $H,K,M,f,δ$. The last two terms in the preceding variation estimate disappear after division by $X$. The term containing $D_δ$ is the one we keep.
+Here $H,K,M,f,δ$ are fixed. After division by $X$, the last two terms of the variation estimate tend to zero, leaving the explicit dependence on $D_δ$.
 
-== An upper bound for the variance
+== Upper bound for the variance
 
 For $H≤n≤X$ split the centered sum as
 $ z-μ = & (Z-G)+(G-A_H G) \
@@ -219,7 +215,7 @@ $ limsup_j 𝔼_(X_j) abs(z-μ)^2 \
 The coefficients and centers are those at $X_j$; the window length is the same throughout.
 
 #colbreak()
-== A lower bound for the same variance
+== Lower bound for the variance
 
 With the weights of §3 we have
 $ norm(v)^2≥1/2 sum_(p≤X) v_p^2/p ≥ 1/2 (M-c_X^2), $
@@ -229,7 +225,7 @@ As $norm(λ)^2∼1/2 log^2 X$, the upper limit of the squared projection is at m
 $ liminf_X 𝔼_X abs(z-μ)^2≥κ M/2-2 K^2 M^2, $
 where $κ=1-limsup_X σ>0$. No constant here depends on the function or the size of the drop.
 
-== Choosing the constants
+== Choice of parameters
 
 First take $K$ so large that $8 C_1/K^2≤κ/8$. Next take $M$ so small that
 $ 8 C_1 (M log(2/M)+K^2 M)&≤κ/8, \
@@ -240,28 +236,28 @@ If $D_(δ)(X)≤2ε_0 X$ for arbitrarily large $X$, §4.5 along those cutoffs gi
 $ κ M(1/4+1/16+1/32)=11/32 κ M. $
 Section 4.6 gives a lower limit at least $12κ M/32$ along the full sequence. This contradiction proves the strict eventual inequality in Theorem E.#square
 
-*How far can the threshold move?* The error in §4.4 uses only $δ/s_X→0$. Thus for any nonnegative $δ_X=o(s_X)$, with the normalization fixed as above, we still have $D_(δ_X)(X)>ε_0 X$ eventually. This is not a prescribed growth rate independent of $f$, nor is it part of the formal comparison.
+*Remark (variable thresholds).* The error estimate in §4.4 requires only $δ/s_X→0$. Thus for any nonnegative $δ_X=o(s_X)$ we obtain $D_(δ_X)(X)>ε_0 X$ for all sufficiently large $X$. The scale $s_X$ depends on $f$. This extension is not part of the formal comparison.
 
-#set page(columns: 2, header: running([A single prime power]))
-= A discrepancy at one prime power
+#set page(columns: 2, header: running([Rigidity and the local bound]))
+= Rigidity in the convergent case
 
 *Theorem R.* Suppose $Σ_(f)(c)<∞$. If for every $δ>0$ the drops larger than $δ$ have lower density zero, then $f(n)=c log n$ for all $n≥1$ with this same $c$.
 
 This qualitative statement also follows from the symmetric difference law #bib(1,6). We prove a local estimate by counting residues. It makes the size of the obstruction explicit.
 
-*Local bound (written only).* Put $g=f-c log$. If $a=|g(p^j)|>0$ for some prime $p$ and $j≥1$, then for each $0<δ<a$ each of the two sets
+*Proposition (local bound).* Put $g=f-c log$. If $a=|g(p^j)|>0$ for some prime $p$ and $j≥1$, then for every $0<δ<a$ each of the two sets
 $ \{n: Δ f(n)>δ\}, quad \{n: Δ f(n) < -δ\} $
 has lower density at least
 $ frac(p-1,2p^(j+1)). $
 Here and throughout this section $Σ_(f)(c)<∞$. The bound is sharp (§7). Its mechanism is the symmetry of the other prime contributions, also visible in the local factors of the difference law #bib(6,13).
 
-== A finite model
+== Periodic approximation
 
 Choose integers $y≥p$, $k>j$. For each prime $q≤y$ keep the value $g(q^l)$ at integers of exact $q$-adic valuation $l<k$, and put zero at multiples of $q^k$. Call this periodic function $L_q$. This includes the value $g(1)=0$ at units. Write
 $ W=product_(q≤y) q^k, quad L=sum_(q≤y)L_q, quad R=g-L. $
 The first difference $Δ L$ is periodic modulo $W$. Since $L_(q)(-n)=L_(q)(n)$, the reflection $n↦-1-n$ reverses the sign of $Δ L_(q)(n)$.
 
-== Fixing one coordinate
+== Reflection in residue classes
 
 On residues satisfying $p^j∥(n+1)$ we have $Δ L_(p)(n)=g(p^j)$. Their proportion is $(p-1)/p^(j+1)$. By the Chinese remainder theorem there is an involution $ι$ modulo $W$ given by
 $ ι n &≡ n mod p^k, \
@@ -271,7 +267,7 @@ $ Δ L(n)+Δ L(ι n)=2 g(p^j). $
 At least half therefore have the sign of $g(p^j)$ and absolute difference at least $a$. A fixed point satisfies the same bound. Reflecting at _all_ primes gives the opposite sign with the same frequency.
 
 #colbreak()
-== Discarding the other primes
+== Estimation of the remainder
 
 For any $η>0$ we claim that the upper density of $|Δ R|>η$ tends to zero as $y,k→∞$. Write
 $ B_y=\{q>y:|g(q)|>1\}, quad h(n)=sum_(q divides n, q>y, q∉B_y) g(q). $
@@ -285,16 +281,19 @@ Apply Lemma 2.3 at $floor(X)+1$ to $h$, whose prime values have modulus at most 
 
 Choose $η=(a-δ)/3$. For large $n$ the term $c log(1+1/n)$ has modulus below $η$. Outside $|Δ R|>η$ a model difference at least $a$ thus gives $Δ f>δ$, and likewise for the negative sign. First take lower densities with the period fixed, then let $y,k$ tend to infinity. This proves the local bound. For Theorem R it forces $g$ to vanish on every prime power. Coprime additivity finishes the proof.#square
 
-= Deductions
+= Proofs of Theorems A and F
 
 If every positive threshold gives lower density zero, Theorem E forces convergence for some $c$, and R gives $f=c log$. Conversely $c log(1+1/n)→0$. For $δ=0$, a negative slope makes every step a descent; a nonnegative slope makes none. This proves A. The alternatives in F partition the functions according to convergence and the sign condition. In II the lower density must be positive by A.
 
-#pagebreak(weak: true)
-For Corollary B let $A$ be the set of descents. If $D(t)≥b t$ eventually, partial summation gives
-$ sum_(n≤X,n∈A) 1/n = D(X)/X+integral_1^X D(t)/t^2 dif t ≥ b log X-O(1). $
-So the lower logarithmic density, the lower limit of the sum divided by $log X$, dominates the lower natural density. For C, each set counted by $D_δ$ with $δ>0$ lies outside the density-one sequence except for finitely many terms. Apply A in both cases.#square
+#set page(header: running([Sharpness and formal verification]))
+== Corollaries B and C
 
-= Sharpness
+For Corollary B let $A$ be the set of descents. If $D(t)≥b t$ eventually, partial summation gives
+$ sum_(n≤X,n∈A) 1/n &= D(X)/X+integral_1^X D(t)/t^2 dif t \
+                     &≥ b log X-O(1). $
+Thus the lower logarithmic density of $A$ dominates its lower natural density. Under the hypothesis of Corollary C, for every $δ>0$ the set counted by $D_δ$ has density zero. Both conclusions follow from Theorem A.#square
+
+= Sharpness and examples
 
 *Small positive densities.* For prime $p$ and $t>log(1+1/p)$, take
 $ f(n)=log n+t bold(1)_(p divides n). $
@@ -309,10 +308,10 @@ The function is additive, its prime sum converges and $f(3)=1$. At threshold $3/
   caption: [The rises at $5,11$ and drops at $6,12$ give density $2/18=1/9$ in each direction, exactly the bound in §5 for $p=3$, $j=1$.],
 )
 
-*No uniform starting point.* For $Y≥2$ count only distinct prime factors larger than $Y$. This function has divergent $Σ_(f)(c)$ for every $c$: on large primes the truncated numerator is one. But no drop occurs up to $Y$. The cutoff in Theorem E must depend on $f$.
+*Dependence of the cutoff on $f$.* Let $f(n)$ count the distinct prime factors of $n$ exceeding $Y≥2$. For each $c$, the truncated numerator in $Σ_(f)(c)$ equals one at all sufficiently large primes. Thus every such sum diverges, yet $D(Y)=0$. The cutoff in Theorem E must therefore depend on $f$.
 
 #colbreak()
-= What Lean proves
+= Formalization in Lean 4
 
 The #source("Challenge.lean")[statement file] imports only Mathlib. The #source("Solution.lean")[solution] imports #source("Erdos1122/MainTheorems.lean")[the proofs]. The ten declarations selected for comparison lie in `Erdos1122.Main`. Here M denotes the real case of Mangerel's Theorem 1.1, and S denotes (MS).
 
@@ -373,7 +372,7 @@ Gu's archive supplies 51 of 76 modules, including the fourth-moment proof. Three
   + T. F. Bloom. #link("https://www.erdosproblems.com/1122")[Erdős Problem 1122]. Accessed 28 December 2026.
 ]
 
-#heading(numbering: none)[Reproduction]
+#heading(numbering: none)[Reproducibility]
 #block[
   #set text(size: 10pt)
   The attached `erdos-1122-lean.zip` contains the #link(repo)[Lean project], licences, workflow and paper sources. Extract with `pdfdetach -saveall erdos-1122.pdf`. Unzip and run `lake exe cache get`, then `lake build` with Lean 4.37.1. The manifest pins Mathlib at `58f6e1ab`. Run `python3 paper/build.py` with Typst 0.15.1 to rebuild this PDF.
