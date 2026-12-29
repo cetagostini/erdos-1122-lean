@@ -3,7 +3,7 @@ module
 public import Erdos1122.ComparisonFamily
 public import Erdos1122.TheoremEUniform
 
-/-! # The short-interval mean-square hypothesis used in the campaign -/
+/-! # The short-interval mean-square estimate (MS) -/
 
 @[expose] public section
 
@@ -16,7 +16,8 @@ set_option autoImplicit false
 noncomputable section
 
 /-- Mean-square equidistribution of bounded strongly additive functions in short windows,
-uniformly in the function. The only consequence of Mangerel's Theorem 1.1 the proofs use. -/
+uniformly in the function. `Main.meanSquare` proves it without hypotheses; the theorem below gives
+the earlier derivation from Mangerel's Theorem 1.1. -/
 def ShortIntervalMeanSquare : Prop :=
   ∀ L V η : ℝ, 0 ≤ L → 0 ≤ V → 0 < η → ∀ᶠ H : ℕ in Filter.atTop, ∀ᶠ X : ℝ in Filter.atTop,
     ∀ f : ℕ → ℝ, IsStronglyAdditive f → (∀ p : ℕ, p.Prime → |f p| ≤ L) →

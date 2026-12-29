@@ -1,6 +1,7 @@
+#import "figures.typ" as plots
 #heading(numbering: none)[Appendix A. Estimates for short averages]
 
-Mangerel's theorem controls the average error in absolute value. A few very large errors could still dominate the average of the squares. To deduce (MS), we use Lemma 2.3 to control their contribution. Lemmas 2.2 and 2.6 will also be needed in Appendix C.
+Mangerel's theorem controls the average error in absolute value. A few very large errors could still dominate the average of the squares. To deduce (MS), we use Lemma 2.3 to control their contribution. Lean takes a second route, from one good length, given after Lemma 2.5. Lemmas 2.2 and 2.6 will also be needed in Appendix C, and Lemma 2.2 in Appendix E.
 
 *2.1. Prime sums.* Mertens' estimate is $sum_(p <= t) (log p)/p = log t + O(1)$ for $t >= 1$. Abel summation gives, uniformly for $2 <= y <= x$,
 $ sum_(y < p <= x) 1/p = log ((log x)/(log y)) + O(1/(log y)), quad
@@ -49,6 +50,21 @@ The weights $2^(-2(i+1)/3)$ form a geometric series with sum less than two. Take
 
 *Deduction of (MS).* Choose $H$ large enough that $Psi_(Lambda,V)(H)<eta$. The estimates are uniform in the coefficients, so the bound in §2 holds for all sufficiently large $X$. Equivalently, if it failed for arbitrarily large $H$, we could choose an unbounded sequence of violating cutoffs for each such $H$. Interleaving those sequences at distinct cutoffs contradicts the qualitative family limit in Gu \[2\], Lemma 2.1 (see also \[4\], Lemma A.4). The reverse implication follows directly from (MS).
 
+*Deduction of (MS) from one length.* This is the route checked in Lean. Fix $Lambda,V,eta$. A theorem of luo-xiaohui \[16\], following Gu \[2\], gives a length $h$ with the following property: for all large $X$ and all admissible $v$, the mean square in (MS) is below $eta\/2$ when each average runs over the $h$ integers _after_ the point instead of those ending there. Its proof separates the primes at $X^(1\/4)$. Congruences handle the small primes. For the large ones it uses the short-interval methods of Matomäki and Radziwiłł \[17\]. On paper, this route relies on the Lean proof in \[16\]; we do not reproduce that argument here.
+
+Two elementary steps reach every larger length. For $n>=2h$, the $h$ integers ending at $n$ are those after $n-h$, and all lie between 1 and $X$. The forward bound therefore gives
+$ I_(X)(h)=1/X sum_(2h<=n<=X) abs(A_h z_(v)(n)-mu_v)^2<=eta/2. $
+Now write $M_(X)(H)$ for the left side of (MS). For $k>=h$, split each average of length $h+k$ into the newest $h$ terms and the $k$ before them (@fig-windows). The square is convex, and shifting by $h$ turns the older part into an average of length $k$. Hence
+$ (h+k)M_(X)(h+k)<=h I_(X)(h)+k M_(X)(k). $
+The newest block ends at $n>=h+k>=2h$, so only $I_(X)(h)$ appears. Peel off blocks of length $h$ until the remaining length $r$ satisfies $h<=r<2h$. Each integer enters at most $r$ averages, so Jensen's inequality and Lemma 2.2 give $M_(X)(r)<=C_2 V$. Therefore
+$ M_(X)(H)<=eta/2+(2h C_2 V)/H quad (H>=h), $
+which is below $eta$ for every $H>4h C_2 V\/eta$. Since $h$ does not depend on $v$, (MS) follows. Theorem 2.4 is not used. $square.stroked$
+
+#figure(plots.windows(),
+  alt: "Eleven cells in a row. The five oldest cells are gray, the next three light blue and the newest three darker blue. Brackets label the blocks r equals five, h equals three and h equals three.",
+  caption: [A window of length $H=11$ with $h=3$, newest terms on the right. Peeling two blocks of length $h$ leaves a block of length $r=5$, between $h$ and $2h$.],
+) <fig-windows>
+
 The next estimate controls the change in the center when we restrict to multiples of $p$. After dividing by $p$ the cutoff falls from $X$ to $X/p$, so primes above $X/p$ no longer contribute.
 
 *Lemma 2.6 (prime tail; Gu \[2\], Lemma 3.1).* Let $0 < M <= 1/4$. For any set $cal(T)$ of primes at most $X$ with $sum_(p in cal(T)) 1/p <= M$,
@@ -64,7 +80,7 @@ Finally, when $q≤X^M$ we must have $p>X/q$. By 2.1 the $p$-sum is at most $(2 
 #pagebreak(weak: true)
 #heading(numbering: none)[Appendix B. Proof of the variance bound]
 
-We prove Theorem 3.4 by counting the missing pairs in Figure 2 and separating out one direction, the logarithm. Write $N=floor(X)$, $P=\{p:p≤N\}$, and use the weights and inner product of §3. The correction for missing pairs is
+We prove Theorem 3.4 by counting the missing pairs in @fig-kernel and separating out one direction, the logarithm. Write $N=floor(X)$, $P=\{p:p≤N\}$, and use the weights and inner product of §3. The correction for missing pairs is
 $ Q(v) = sum_(p,q in P, p q > N) (v_p v_q)/(p q). $
 We count ordered pairs, including the diagonal to simplify the matrix calculation.
 
@@ -88,7 +104,7 @@ The sum of the squared entries is $"HS"^2$, and the quadratic form at $e$ equals
 
 _Proof._ Mertens' estimate gives $sum_(N/p < q <= N) (log q)/q = log p + O(1)$ uniformly in $p$. Hence $Q(lambda) = sum_(p in P) (log p)^2/p + O(log N)$, while $norm(lambda)^2$ differs from that prime sum by $O(1)$. By 2.1 the prime sum is asymptotic to $1/2 log^2 N$, proving $rho -> 1$.
 
-To evaluate $"HS"^2$, put $alpha_p=(log p)/(log N)$. The condition $p q>N$ is now $alpha_p+alpha_q>1$. Thus the pairs in Figure 2 lie in a triangle in logarithmic coordinates. We first keep away from the axes by fixing $0<a<1/2$.
+To evaluate $"HS"^2$, put $alpha_p=(log p)/(log N)$. The condition $p q>N$ is now $alpha_p+alpha_q>1$. Thus the pairs in @fig-kernel lie in a triangle in logarithmic coordinates. We first keep away from the axes by fixing $0<a<1/2$.
 
 Give each $alpha_p$ with $N^a<p≤N$ mass $1/(p-1)$. These measures converge weakly on $[a,1]$ to $dif alpha/alpha$. Indeed, on each $(u,v] subset [a,1]$ the mass tends to $log(v/u)$ by 2.1 and $sum_(p > N^a) 1/(p(p-1)) = o(1)$; approximation by interval step functions then gives convergence for continuous test functions. The product measures converge as well, by approximation on rectangles. To integrate the indicator of $alpha+beta>1$, bound it above and below by continuous cutoffs that agree with it outside $abs(alpha+beta-1) <= epsilon$. The limiting product mass of this strip is at most $2 epsilon/a^2$. Letting $epsilon -> 0$, the pairs with $p,q > N^a$ therefore contribute in the limit
 $ integral.double_(a <= alpha,beta <= 1, alpha+beta > 1) (dif alpha dif beta)/(alpha beta). $
@@ -120,3 +136,59 @@ $ (M sum_(y<q≤X) 1/q)^(1/2) $
 by Cauchy–Schwarz. Lemma 2.2 therefore gives
 $ 𝔼_X (S^2 bold(1)_(p divides n)) ≤ frac(2M,p) (C_2+sum_(y<q≤X) 1/q). $
 Summing over $T$ and using Lemma 2.6 bounds the middle term by $O(M^2 log(2/M))+o(1)$. Combining the three bounds and restoring $G$ gives the estimate in §4.3. $square.stroked$
+
+#heading(numbering: none)[Appendix D. Details for §§4 and 5]
+
+*D.1. The scale.* Comparison with $c=0$ restricts the minimum of $Φ_(X,s)$ to the compact interval $c^2<=sum_(p<=X) 1/p$. So the minimum $W_(X)(s)$ exists and varies continuously with $s$. For $s'>s$, replacing $c$ by $c s\/s'$ shows that $W_(X)(s')<=W_(X)(s)$. Taking $c=0$ gives $W_(X)(s)->0$ as $s->infinity$.
+
+For fixed $s$, suppose $W_(X)(s)$ stayed bounded along a sequence of cutoffs. The minimizing slopes would then have a limit point $c^*$. Passing to the limit on each finite set of primes gives $Σ_(f)(s c^*)<infinity$, since rescaling a capped square costs at most a factor $max{1,s^2}$. This contradicts the hypothesis of Theorem E, so $W_(X)(s)->infinity$. Hence $s_X$ exists for large $X$, and $s_X->infinity$. Also $c_X^2<=M$, and in fact $c_X->0$: a nonzero limit point $b$ would give $sum_p min{(b log p)^2,1}\/p<=M$, which is impossible.
+
+The first identity of §4.1 is the value of $Φ$ at the minimum. For the second, keep the smaller branch of each minimum at $c_X$. The resulting quadratic lies above $Φ$ and agrees with it at $c_X$, so its derivative vanishes there. At a tie, $|u_p|=1$, both branches would work, yet switching one changes the derivative by $plus.minus 2(log p)\/p$. So no tie occurs, and the vanishing derivative is the second identity.
+
+*D.2. The first terms in §4.5.* For $n<H$ we have $|z(n)|<=K log_2 H$ and $|mu|=O_(K)(1+log log X)$. These terms contribute $o(1)$ to the variance. For the third piece of the decomposition, Jensen's inequality bounds the mean square of $A_H (G-Z)$ by that of $G-Z$. Squaring the four pieces with Cauchy–Schwarz gives the factor 4, hence the bound $8C_1 B+32K^2 H epsilon+4eta$.
+
+*D.3. The part along the logarithm.* Outside $T$, the second identity of §4.1 gives the pairing of $v$ with $log p$ under the weights $1\/p$. On $T$ we use $sum_(p in T)1\/p<=M$. Correcting the weights to $w_p$,
+$ |chevron.l v,lambda chevron.r| <= |c_X|+K M log X+K sum_p (log p)/p^2. $
+Since $norm(lambda)^2 tilde 1/2 log^2 X$, the squared part along the logarithm has upper limit at most $2K^2 M^2$.
+
+*D.4. The parameters.* First take $K$ so large that $8C_1\/K^2<=kappa\/8$. Next take $M$ so small that
+$ 8C_1 (M log(2/M)+K^2 M)<=kappa/8, quad 2K^2 M<=kappa/8. $
+Then $8C_1 B<=kappa M\/4$ and $2K^2 M^2<=kappa M\/8$, and both conditions remain true if $M$ is made smaller. Put $eta=kappa M\/128$ and choose $H$ by (MS) with bounds $K$ and $K^2 M$. With $epsilon=2epsilon_0$, the upper bound of §4.5 is at most
+$ kappa M(1/4+1/16+1/32)=11/32 kappa M, $
+while §4.6 gives at least $kappa M\/2-kappa M\/8=12/32 kappa M$.
+
+*D.5. The remainder in §5.* Fix $eta>0$. Separate large prime values from small ones:
+$ B_y=\{q>y:|g(q)|>1\}, quad h(n)=sum_(q divides n, q>y, q in.not B_y) g(q). $
+The remainder equals $h$ at both ends of a step unless one endpoint contains a discarded prime power or a prime from $B_y$. Counting multiples at each endpoint bounds the upper density of these exceptions by
+$ 2 sum_(q<=y) q^(-k)+2 sum_(q>y) q^(-2)+2 sum_(q in B_y) 1/q. $
+Comparison with $sum_q q^(-2)$ handles the first two sums. The last is a tail of the convergent prime sum. For the remaining primes put $V_y=sum_(q>y,q in.not B_y) g(q)^2\/q$, which tends to zero. If $|Delta h|>eta$, at least one endpoint lies more than $eta\/2$ from any common center. Use the prime center at $floor(X)+1$ for both. Lemma 2.3 with $Lambda=1$ and Markov's inequality bound the upper density by $O(eta^(-4)(V_y^2+V_y))$, which tends to zero. $square.stroked$
+
+#pagebreak(weak: true)
+#heading(numbering: none)[Appendix E. The second proof for natural density]
+
+Keep the notation of §9 and write $bb(E)_Y$ for the mean over $1<=n<=Y$. Fix $beta>0$. All $o(1)$ terms below are uniform for $X^beta<=Y<=X$, in the offset $a$ and in the weights.
+
+*E.1. The starting variance.* Choose $K$ and $M$ as in D.4; we shrink $M$ once more in E.5. At the offset $a$ of §4.2, §4.6 and D.4 give $bb(E)_X abs(z-mu)^2>=3kappa M\/8-o(1)$, and §4.3 gives $bb(E)_X abs(G_a-Z)^2<=kappa M\/32+o(1)$. The mean of $z$ differs from $mu$ by $O(K pi(X)\/X)$, so $Z$ has variance at least $3kappa M\/8-o(1)$. The standard deviation changes by at most the distance in mean square, so
+$ "Var"_X G_a>=(sqrt(3\/8)-sqrt(1\/32))^2 kappa M-o(1)>=kappa M\/8-o(1). $
+
+*E.2. The test against small primes.* Let $|F|<=K_0$, and suppose the total variation of $F$ up to $Y$ is $o(Y)$. For weights with $|xi_p|<=L$ and $sum_p xi_p^2\/p<=V$, put
+$ R_xi (n)=sum_(p<=Y^(1\/4)) xi_p (bold(1)_(p divides n)-1/p). $
+We claim that $bb(E)_Y F R_xi=o(1)$. Let $tilde(R)(n)$ be the average of $R_xi$ over $n,...,n+H-1$. For two distinct primes and any two shifts, the simultaneous congruences select one class modulo the product, so each pair costs $O(1\/Y)$. For one prime $p$, write $H=ell p+r$ with $0<=r<p$; the window average of $bold(1)_(p divides n)-1\/p$ has mean square $r(p-r)\/(p^2 H^2)<=1\/(p H)$, again up to $O(1\/Y)$. There are at most $Y^(1\/2)$ pairs, so
+$ bb(E)_Y tilde(R)^2<=V/H+O(L^2 Y^(-1\/2)). $
+For fixed $H$, replacing $R_xi$ by $tilde(R)$ in the pairing with $F$ costs $o(1)$. The $O(H)$ terms near the ends use $|R_xi|<=2L Y^(1\/4)$. The rest pairs $R_xi$ with differences of $F$ over fewer than $H$ steps. Their mean square is at most $2K_0 H "TV"(F)\/floor(Y)=o(1)$, and Cauchy–Schwarz with $bb(E)_Y R_xi^2<=V+o(1)$ applies. So $|bb(E)_Y F R_xi|<=K_0 sqrt(V\/H)+o(1)$ for every $H$, which proves the claim. The claim is an average over primes: for a single $p$ the conditional mean of $F$ on the multiples of $p$ may still differ from $bb(E)_Y F$.
+
+*E.3. One move.* Let $I$ be the set of primes in $(Y^(1\/8),Y^(1\/4)]$. By Mertens' estimate, $sum_(p in I)1\/p->log 2$. With the threshold $0$ and the scale fixed, the argument of §4.4 bounds the variation of $G_a$ up to $Y$ by $2K+4K D(Y)+2|c_X|log Y=o(Y)$. The variation of $G_a^2$ is at most $2K$ times as large. For $j=1,2$ take weights on $I$ equal to the signs of $bb(E)_Y (G_a^j | p divides n)-bb(E)_Y G_a^j$. Since $p$ divides $n$ with probability $1\/p+O(1\/Y)$, E.2 gives
+$ sum_(p in I) 1/p abs(bb(E)_Y (G_a^j | p divides n)-bb(E)_Y G_a^j)=o(1) quad (j=1,2). $
+Add the two sums before choosing $p$: one prime $p in I$ makes both deviations $o(1)$. For $n=p m$ the conditional sample is uniform on $1<=m<=Y\/p$, and $G_a (p m)=G_(a-u_p)(m)$ unless $p$ divides $m$, which has probability at most $1\/p$. So $"Var"_(Y\/p)G_(a-u_p)="Var"_Y G_a+o(1)$. Matching only the mean square would not suffice, since the variance also depends on the mean.
+
+*E.4. The chain of cutoffs.* After a move the cutoff lies in $[Y^(3\/4),Y^(7\/8)]$. Since $(7\/8)^11<1\/4$, every eleventh cutoff gives disjoint ranges $(Y^(1\/4),Y]$. Fix an integer $k>=1$ and make $11k$ moves, starting from $Y=X$ and the offset of §4.2. All cutoffs stay above $X^beta$ with $beta=(3\/4)^(11k)$, and the $o(1)$ errors add up over a bounded number of moves. The capped masses $sum min{u_p^2,1}\/p$ of the $k$ disjoint ranges add up to at most $M$. So at one of these cutoffs $Y$, the range $(Y^(1\/4),Y]$ has capped mass $A<=M\/k$, while $"Var"_Y G_a>=kappa M\/8-o(1)$ by E.1 and E.3.
+
+*E.5. The final estimate.* At this $Y$, let $S_1$ and $S_2$ be the prime-centered sums of $u_p bold(1)_(|u_p|<=1)$ over the prime factors $p<=Y^(1\/4)$ and $Y^(1\/4)<p<=Y$ of $n$. Lemma 2.2 gives $bb(E)_Y S_1^2<=C M$ and $bb(E)_Y S_2^2<=C A$ for an absolute $C$. Let $mu'$ be the sum of the two centers, $b=φ_K (mu'-a)$, $U=G_a-b$ and $Z'=bb(E)_Y U^2$, so that $"Var"_Y G_a<=Z'$. Let $cal(E)$ be the event that some prime factor $p$ of $n$ has $|u_p|>1$.
+
+Apply E.2 to $F=U^2$ with weight one on the primes $p<=Y^(1\/4)$ with $|u_p|>1$; their reciprocals add up to at most $M$. For larger primes use $U^2<=4K^2$ and the mass $A$. Hence
+$ Z'_cal(E):=bb(E)_Y U^2 bold(1)_cal(E)<=M Z'+4K^2 A+o(1). $
+As in Appendix C, replacing $G_a$ by $φ_K (sum_(p divides n)u_p-a)$ costs $o(1)$ in mean square, uniformly in $Y$ and $a$; call the result $U_*$. Outside $cal(E)$ the sum equals $mu'-a+S_1+S_2$. Clipping is increasing and 1-Lipschitz, so $U_*$ has the sign of $S_1+S_2$ and $|U_*|<=|S_1+S_2|$. Hence $U_*^2<=U_*(S_1+S_2)$ outside $cal(E)$, and we may return from $U_*$ to $U$ at a cost of $o(1)$. E.2 with $F=U$ gives $bb(E)_Y U S_1=o(1)$. Splitting the remaining terms according to $cal(E)$ and applying Cauchy–Schwarz,
+$ Z'<=Z'_cal(E)+sqrt(C M Z'_cal(E))+sqrt(C A Z')+o(1). $
+Use $sqrt(C M Z'_cal(E))<=gamma M+C Z'_cal(E)\/(4gamma)$ and $sqrt(C A Z')<=Z'\/4+C A$. Take $gamma=kappa\/128$, shrink $M$ until $(1+C\/(4gamma))M<=1\/4$, and take $k$ with $2Q\/k<=kappa\/64$, where $Q=4K^2(1+C\/(4gamma))+C$. Then $Z'<=Z'\/2+gamma M+Q A+o(1)$, so
+$ "Var"_Y G_a<=Z'<=2gamma M+2Q M\/k+o(1)<=kappa M\/32+o(1). $
+This contradicts E.4. All choices precede $X->infinity$: first $K$, then $M$, then $k$. $square.stroked$

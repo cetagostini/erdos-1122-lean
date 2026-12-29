@@ -23,12 +23,10 @@ public import Mathlib.Data.Set.Card
 `f : ℕ → ℝ` is *additive* if `f (a * b) = f a + f b` for coprime `a, b > 0`; a *descent* is an `n ≥ 1`
 with `f (n + 1) < f n`. Erdős conjectured (1946; Erdős Problem #1122) that if the descents have density
 zero, then `f n = c * log n`. The ten theorems in `Erdos1122.Main` state:
-* #1122 in the Formal Conjectures form (`erdos_1122`), from Theorem 1.1 of A. P. Mangerel, Ramanujan J.
-  59 (2022), transcribed for real-valued functions as `Statements.Mangerel`: assumed, not formalized;
-* that this theorem implies the uniform short-window estimate `ShortIntervalMeanSquare` (MS)
-  (`meanSquare_of_mangerel`), and, from (MS): #1122 again (`corollaryB`), Theorem A (`theoremA`,
-  `theoremA_nonneg`), Theorem E (`theoremE`) and Theorem F (`theoremF`);
-* with neither hypothesis: Theorem R (`theoremR`), rigidity when `∑_p min((f p - c log p)², 1) / p`
+* #1122 in the Formal Conjectures form (`erdos_1122`) and with a nonnegative coefficient (`corollaryB`);
+* the uniform short-window estimate (MS) (`meanSquare`), Theorem A (`theoremA`, `theoremA_nonneg`),
+  Theorem E (`theoremE`) and Theorem F (`theoremF`);
+* Theorem R (`theoremR`), rigidity when `∑_p min((f p - c log p)², 1) / p`
   converges and, for every `η > 0`, the descents of size more than `η` have lower density `0`; and
   two sharpness results (`theoremF_caseII_arbitrarily_small`, `theoremA_every_delta_needed`).
 The definitions are restated exactly as in the proof development, with the same names and namespaces.
@@ -61,32 +59,6 @@ def IsAdditive (f : ℕ → ℝ) : Prop :=
 /-- `D(X)`: the number of descents `1 ≤ n ≤ X`, `f (n + 1) < f n`. -/
 def decreaseCount (f : ℕ → ℝ) (X : ℝ) : ℕ :=
   #{n ∈ Ioc 0 ⌊X⌋₊ | f (n + 1) < f n}
-
-/-- The mean of `f` over `X/2 < n ≤ X`, normalized by `2 / X`. -/
-def dyadicMean (f : ℕ → ℝ) (X : ℝ) : ℝ :=
-  (2 / X) * ∑ n ∈ Ioc ⌊X / 2⌋₊ ⌊X⌋₊, f n
-
-/-- The pairs `(p, k)` with `p` prime, `k ≥ 1` and `p ^ k ≤ X`. -/
-def primePowerIndices (X : ℝ) : Finset (ℕ × ℕ) :=
-  ((Nat.primesLE ⌊X⌋₊).product (Icc 1 ⌊X⌋₊)).filter
-    (fun q => ((q.1 ^ q.2 : ℕ) : ℝ) ≤ X)
-
-/-- `∑_{p^k ≤ X} |f (p^k)|^j / p^k`; for `j = 2` this is Mangerel's `B_f(X)²`. -/
-def primePowerMoment (f : ℕ → ℝ) (X : ℝ) (j : ℕ) : ℝ :=
-  ∑ q ∈ primePowerIndices X, |f (q.1 ^ q.2)| ^ j / ((q.1 ^ q.2 : ℕ) : ℝ)
-
-/-- **Mangerel's Theorem 1.1** (Ramanujan J. 59 (2022) 1023–1090), for real-valued functions: one
-absolute constant `C` such that for every additive `f`, every real `X ≥ 2` and every integer
-`10 ≤ H ≤ X / 100`,
-`(2/X) ∑_{X/2 < n ≤ X} |(1/H) ∑_{n-H < m ≤ n} f m - (2/X) ∑_{X/2 < m ≤ X} f m|`
-`≤ C (√(log log H / log H) + (log X)^(-1/800)) B_f(X)`.
-It is a hypothesis of the results that assume it, not a proved statement. -/
-def Mangerel : Prop :=
-  ∃ C : ℝ, 0 < C ∧ ∀ f : ℕ → ℝ, IsAdditive f →
-    ∀ X : ℝ, 2 ≤ X → ∀ H : ℕ, 10 ≤ H → (H : ℝ) ≤ X / 100 →
-      dyadicMean (fun n => |backwardWindowAverage H f n - dyadicMean f X|) X ≤
-        C * (sqrt (log (log H) / log H) + (log X) ^ (-(1 : ℝ) / 800)) *
-          sqrt (primePowerMoment f X 2)
 
 /-- `Σ_f(c) < ∞`: the series `∑_p min((f p - c log p)², 1) / p` over the primes converges. -/
 def TruncatedPrimeSummable (f : ℕ → ℝ) (c : ℝ) : Prop :=
@@ -226,46 +198,47 @@ open Filter Topology Statements
 open TheoremA (bigDescentCount)
 set_option autoImplicit false
 
-/-- Mangerel's Theorem 1.1 implies (MS). -/
-theorem meanSquare_of_mangerel (hM : Mangerel) : ShortIntervalMeanSquare := by
+/-- **(MS)**, with no external analytic hypothesis. -/
+theorem meanSquare : ShortIntervalMeanSquare := by
   sorry
 
-/-- **Erdős Problem #1122**, in the Formal Conjectures formulation, from Mangerel's Theorem 1.1. -/
-theorem erdos_1122 (hM : Mangerel) : FC.erdos_1122_statement := by
+/-- **Erdős Problem #1122**, in the Formal Conjectures formulation. -/
+theorem erdos_1122 : FC.erdos_1122_statement := by
   sorry
 
-/-- **Erdős Problem #1122** in the Formal Conjectures formulation (natural density zero; the
-conclusion has no sign condition on `c`), from (MS). The manuscript's Corollary B, with `c ≥ 0` and
-lower density, is the last clause of Theorem A, `theoremA_nonneg`. -/
-theorem corollaryB (hS : ShortIntervalMeanSquare) : FC.erdos_1122_statement := by
+/-- **Corollary B** in the same normalization, with a nonnegative coefficient. -/
+theorem corollaryB (f : ℕ → ℝ)
+    (hadd : ∀ a > 0, ∀ b > 0, a.Coprime b → f (a * b) = f a + f b)
+    (hdens : {n | 1 ≤ n ∧ f (n + 1) < f n}.HasDensity 0) :
+    ∃ c : ℝ, 0 ≤ c ∧ ∀ n > 0, f n = c * Real.log n := by
   sorry
 
-/-- **Theorem A**, from (MS): an additive `f` is `c log` (on `n ≥ 1`) if and only if, for every
+/-- **Theorem A**: an additive `f` is `c log` (on `n ≥ 1`) if and only if, for every
 `δ > 0` and `ε > 0`, there are arbitrarily large `X` with `D_δ(X) ≤ ε X`; that is, for every
 `δ > 0` the descents of size more than `δ` have lower density `0`. -/
-theorem theoremA (hS : ShortIntervalMeanSquare) (f : ℕ → ℝ) (hf : IsAdditive f) :
+theorem theoremA (f : ℕ → ℝ) (hf : IsAdditive f) :
     (∃ c : ℝ, ∀ n : ℕ, 0 < n → f n = c * Real.log n) ↔
       ∀ δ : ℝ, 0 < δ → ∀ ε : ℝ, 0 < ε → ∃ᶠ X : ℝ in atTop, (bigDescentCount f δ X : ℝ) ≤ ε * X := by
   sorry
 
-/-- **Theorem A**, last clause, from (MS): an additive `f` is `c log` with `c ≥ 0` if and only if
+/-- **Theorem A**, last clause: an additive `f` is `c log` with `c ≥ 0` if and only if
 the descents have lower density `0`. -/
-theorem theoremA_nonneg (hS : ShortIntervalMeanSquare) (f : ℕ → ℝ) (hf : IsAdditive f) :
+theorem theoremA_nonneg (f : ℕ → ℝ) (hf : IsAdditive f) :
     (∃ c : ℝ, 0 ≤ c ∧ ∀ n : ℕ, 0 < n → f n = c * Real.log n) ↔
       ∀ ε : ℝ, 0 < ε → ∃ᶠ X : ℝ in atTop, (decreaseCount f X : ℝ) ≤ ε * X := by
   sorry
 
-/-- **Theorem E**, from (MS): there is one `ε₀ > 0` such that every additive `f` with `Σ_f(c) = ∞`
+/-- **Theorem E**: there is one `ε₀ > 0` such that every additive `f` with `Σ_f(c) = ∞`
 for every `c` has, for every `δ > 0`, more than `ε₀ X` descents of size more than `δ` up to `X`,
 for all large `X`. `ε₀` does not depend on `f` or `δ`. -/
-theorem theoremE (hS : ShortIntervalMeanSquare) :
+theorem theoremE :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ f : ℕ → ℝ, IsAdditive f → (∀ c : ℝ, ¬ TruncatedPrimeSummable f c) →
       ∀ δ : ℝ, 0 < δ → ∀ᶠ X : ℝ in atTop, ε₀ * X < (bigDescentCount f δ X : ℝ) := by
   sorry
 
-/-- **Theorem F**, from (MS): there is one `ε₀ > 0` such that every additive `f` lies in exactly one
+/-- **Theorem F**: there is one `ε₀ > 0` such that every additive `f` lies in exactly one
 of the cases `Converses.caseI`, `Converses.caseII`, `Converses.caseIII ε₀`. -/
-theorem theoremF (hS : ShortIntervalMeanSquare) :
+theorem theoremF :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ f : ℕ → ℝ, IsAdditive f →
       (Converses.caseI f ∨ Converses.caseII f ∨ Converses.caseIII ε₀ f) ∧
         ¬ (Converses.caseI f ∧ Converses.caseII f) ∧

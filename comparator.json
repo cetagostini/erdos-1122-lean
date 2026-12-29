@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos1122.Main.meanSquare_of_mangerel",
+    "Erdos1122.Main.meanSquare",
     "Erdos1122.Main.erdos_1122",
     "Erdos1122.Main.corollaryB",
     "Erdos1122.Main.theoremA",
