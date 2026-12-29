@@ -76,9 +76,11 @@
   })
 }
 
+// Both the paired steps and the full period use this same score in half units.
+#let three(n) = int(calc.rem(n, 3) == 0 and calc.rem(n, 9) != 0)
+#let twice-f(n) = 2 * three(n) + even(n)
+
 #let period() = {
-  // Use twice the function values to count the increments exactly.
-  let twice-f(n) = 2 * int(calc.rem(n, 3) == 0 and calc.rem(n, 9) != 0) + even(n)
   let steps = range(1, 19).map(n => twice-f(n + 1) - twice-f(n))
   for (k, expected) in ((-3, 2), (-1, 7), (1, 7), (3, 2)) {
     assert(steps.filter(s => s == k).len() == expected, message: "Unexpected increment count in one period.")
@@ -123,11 +125,11 @@
     segment(u, v, u - 5 * ex + 2.6 * ey, v - 5 * ey - 2.6 * ex, stroke: 0.8pt + muted)
     segment(u, v, u - 5 * ex - 2.6 * ey, v - 5 * ey + 2.6 * ex, stroke: 0.8pt + muted)
   }
-  box(2, 2, 112, 24, [every $Σ_(f)(c)$ diverges], blue)
-  box(122, 2, 112, 24, [some $Σ_(f)(c)$ converges], rust)
-  box(2, 36, 112, 30, [§4, Theorem E: a fixed share of large drops], blue)
-  box(122, 36, 112, 30, [§5, Theorem R: one prime power forces drops], rust)
-  box(58, 80, 120, 24, [§6: Theorems A and F], ink)
+  box(2, 2, 112, 24, [Every sum diverges], blue)
+  box(122, 2, 112, 24, [One sum is finite], rust)
+  box(2, 36, 112, 30, [§4. A fixed share of drops above any threshold], blue)
+  box(122, 36, 112, 30, [§5. A mismatch at a prime power forces drops], rust)
+  box(38, 80, 160, 24, [§6. Only logarithms pass every test], ink)
   arrow(58, 26, 58, 35)
   arrow(178, 26, 178, 35)
   arrow(58, 66, 92, 79)
@@ -166,6 +168,52 @@
   note(213, 9, [center], width: 34, size: 8.5pt)
 })
 
+// The same two errors, cut off in different orders.
+#let clipping() = panel(236, 68, () => {
+  for (i, label, first, second, result, color) in (
+    (0, $G$, [add: $3-2=1$], [clip 1], $1$, blue),
+    (1, $Z$, [clip: $2$ and $-2$], [add $2-2$], $0$, rust),
+  ) {
+    let y = 18 + i * 32
+    note(12, y, label, width: 20, color: color, size: 10pt)
+    tile(27, y - 11, 80, 22, color.lighten(88%))
+    note(67, y, first, width: 80)
+    note(118, y, $arrow.r$, width: 20, color: muted)
+    tile(129, y - 11, 59, 22, color.lighten(88%))
+    note(158, y, second, width: 59)
+    note(199, y, $arrow.r$, width: 20, color: muted)
+    disc(221, y, 11, color)
+    note(221, y, result, width: 18, color: white, size: 10pt)
+  }
+})
+
+// The two changes have the same midpoint. The short half-unit segment reverses.
+#let partners() = panel(236, 92, () => {
+  let x(t) = 68 + 96 * t
+  for (t, label) in ((0, $0$), (0.5, $+1\/2$), (1, $+1$), (1.5, $+3\/2$)) {
+    segment(x(t), 18, x(t), 69, stroke: if t == 1 { dashed } else { guide })
+    note(x(t), 9, label, width: 38)
+  }
+  for (i, n) in (5, 14).enumerate() {
+    let y = 30 + 26 * i
+    let rise = three(n + 1) - three(n)
+    let change = (twice-f(n + 1) - twice-f(n)) / 2
+    note(26, y, $#n arrow.r #(n + 1)$, width: 50)
+    segment(x(0), y - 3, x(rise), y - 3, stroke: 3pt + blue)
+    segment(x(rise), y - 3, x(rise), y + 3, stroke: 1pt + muted)
+    let tip = x(change)
+    let shoulder = if change > rise { tip - 6 } else { tip + 6 }
+    segment(x(rise), y + 3, tip, y + 3, stroke: 2pt + rust)
+    for dy in (-4, 4) {
+      segment(shoulder, y + 3 + dy, tip, y + 3, stroke: 1.6pt + rust)
+    }
+  }
+  segment(15, 82, 28, 82, stroke: 3pt + blue)
+  note(67, 82, [from prime 3], width: 73)
+  segment(125, 82, 138, 82, stroke: 2pt + rust)
+  note(180, 82, [from parity], width: 75)
+})
+
 // Variance bookkeeping of §4.7 in units of κM/32.
 #let budget() = panel(236, 100, () => {
   let u = 13.4
@@ -180,8 +228,8 @@
   }
   note(30, 34, [upper bound], width: 58, size: 8.5pt)
   note(30, 66, [lower bound], width: 58, size: 8.5pt)
-  note(x0 + 4 * u, 15, [§4.3], width: 40, size: 8pt, color: blue)
-  note(x0 + 9 * u, 15, [§4.4], width: 26, size: 8pt, color: rust)
+  note(x0 + 4 * u, 15, [clipping], width: 60, size: 8.5pt, color: blue)
+  note(x0 + 9 * u, 15, [drops], width: 26, size: 8pt, color: rust)
   note(x0 + 10.9 * u, 15, [MS], width: 22, size: 8pt, color: muted)
   row(26, ((8, blue, [8]), (2, rust, [2]), (1, muted, [1])))
   row(58, ((12, ink, [12]),))
@@ -216,21 +264,22 @@
   note(x(-3.1), 99, [$log Y$ on a logarithmic scale; each move goes left], width: 200, size: 8pt, color: muted)
 })
 
-// Splitting a backward window of length 11 with h = 3, newest terms on the right.
-#let windows() = panel(320, 84, () => {
-  let cell = 26
-  let x0 = 17
-  let fills = (faint,) * 5 + (blue.lighten(55%),) * 3 + (blue.lighten(20%),) * 3
-  for i in range(11) { tile(x0 + i * cell, 22, cell - 2, 20, fills.at(i)) }
-  note(x0 + 0.5 * cell - 1, 11, $n-10$, width: 30, size: 8pt)
-  note(x0 + 10.5 * cell - 1, 11, $n$, width: 20, size: 8pt)
-  for (a, b, label) in ((0, 5, [$r=5$, Lemma 2.2]), (5, 8, [$h=3$]), (8, 11, [$h=3$])) {
-    segment(x0 + a * cell, 50, x0 + b * cell - 2, 50, stroke: 0.7pt + muted)
-    segment(x0 + a * cell, 47, x0 + a * cell, 50, stroke: 0.7pt + muted)
-    segment(x0 + b * cell - 2, 47, x0 + b * cell - 2, 50, stroke: 0.7pt + muted)
-    note(x0 + (a + b) / 2 * cell - 1, 62, label, width: (b - a) * cell + 10, size: 8.5pt)
+// Read from the right: a full block must end at or beyond 2h.
+#let windows() = panel(236, 55, () => {
+  let cell = 21
+  let x(i) = 3 + i * cell
+  for (a, b, label, color) in (
+    (0, 5, [5 left over], muted), (5, 8, [next 3], blue), (8, 11, [last 3], blue)
+  ) {
+    for i in range(a, b) {
+      tile(x(i), 4, cell - 2, 20, color.lighten(if a == 0 { 86% } else { 75% }))
+      note(x(i) + 9.5, 14, str(i + 1), width: 18, color: ink, size: 9.5pt)
+    }
+    let pen = 0.8pt + color
+    segment(x(a), 31, x(b) - 2, 31, stroke: pen)
+    for t in (x(a), x(b) - 2) { segment(t, 28, t, 31, stroke: pen) }
+    note((x(a) + x(b)) / 2 - 1, 43, label, width: x(b) - x(a), color: color)
   }
-  note(x0 + 8 * cell - 1, 77, [newest two blocks: the good length $h$], width: 170, size: 8pt, color: muted)
 })
 
 #let kernel() = panel(236, 136, () => {
