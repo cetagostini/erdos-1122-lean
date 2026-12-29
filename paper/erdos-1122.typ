@@ -4,6 +4,8 @@
 #let title = [Large descents of additive functions]
 #let repo = "https://github.com/cetagostini/erdos-1122-lean"
 #let source(path, body) = link(repo + "/blob/main/" + path, body)
+#let checked = "3751e724821109afaa7b18ed9098a7466267789b"
+#let proof(path, body) = link(repo + "/blob/" + checked + "/" + path, body)
 #let gu = "https://hexagonmath.org/pdf/2612.00417v1"
 #let earlier = "https://zenodo.org/records/22652136"
 #let goldbach = "https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos"
@@ -326,9 +328,9 @@ The first term is one at multiples of 3 that are not multiples of 9. The second 
 
 = Formalization in Lean 4
 
-Lean proves (MS), Theorems A, E, F and R, and Corollaries B and C. No analytic result is assumed. For (MS) Lean follows the second route in Appendix A, from one good length to every length; Mangerel's theorem is neither assumed nor proved. The argument of §9 is not formalized.
+Lean proves (MS), Theorems A, E, F and R, and Corollaries B and C. For (MS) it passes from one good length to every sufficiently large length (Appendix A). Lean neither assumes nor proves Mangerel's theorem. The argument of §9 is not formalized.
 
-The #source("Challenge.lean")[statement file] imports only Mathlib. The #source("Solution.lean")[solution] imports #source("Erdos1122/MainTheorems.lean")[the proofs]. The ten declarations are in `Erdos1122.Main`.
+The #proof("Challenge.lean")[statement file] imports only Mathlib. The #proof("Solution.lean")[solution] imports #proof("Erdos1122/MainTheorems.lean")[the proofs]. The ten declarations are in `Erdos1122.Main`.
 
 #block[
   #set text(size: 9pt)
@@ -355,7 +357,7 @@ The proof of R in Lean uses reflection but does not give the sharp factor in §5
 
 Of 103 modules, 51 come from Gu's archive, including the fourth-moment proof, and three others adapt his code. The 25 modules in `Intervals/` port the good-length estimate of #bib(16) and its analytic inputs; they hold 73% of the lines. Two short modules reverse and subdivide the averages.
 
-All 104 modules needed by the solution compile with Lean 4.37.1. The ten proofs use only `propext`, `Classical.choice` and `Quot.sound`, the axioms the comparison permits. An independent-kernel replay of this version remains a release check. These checks test the implications, not the exposition or priority.
+The #link(repo + "/actions/runs/52485005028")[Palomar preflight] for #link(repo + "/tree/" + checked)[commit `3751e72`] passed. Lean 4.37.1, con-ron and NanoDa accepted all ten proofs with only `propext`, `Classical.choice` and `Quot.sound` permitted. This checks the formal implications, not the exposition or priority.
 
 = A second proof for natural density
 
@@ -447,4 +449,4 @@ So some $Σ_(f)(c)$ converges. Drops larger than any $δ>0$ are descents, so The
 
 #pdf.attach("/erdos-1122-lean.zip", read("/.lake/paper/erdos-1122-lean.zip", encoding: none),
   mime-type: "application/zip", relationship: "supplement",
-  description: "Lean project, verification workflow, licences and Typst paper sources")
+  description: "Lean project, verification workflow and report, licences and Typst paper sources")

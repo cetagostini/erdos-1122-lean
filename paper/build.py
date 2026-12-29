@@ -19,7 +19,7 @@ def supplement():
         "LICENSE", "LICENSES/README.md", "LICENSES/Apache-2.0.txt", "LICENSES/CC-BY-4.0.txt",
         "lean-toolchain", "lakefile.toml", "lake-manifest.json",
         "Challenge.lean", "Solution.lean", "Erdos1122.lean", "Check.lean", "CampaignCheck.lean",
-        "comparator.json", "formalization.yaml", "paper/build.py",
+        "comparator.json", "formalization.yaml", "verification/3751e72.json", "paper/build.py",
         "paper/erdos-1122.typ", "paper/estimates.typ", "paper/figures.typ",
     ]
     inputs.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "Erdos1122").rglob("*.lean"))

@@ -78,7 +78,7 @@ The [Formal Conjectures statement](https://github.com/google-deepmind/formal-con
 
 The development also covers lower logarithmic density, Hildebrand's density-one corollary, the strongly additive second moment and the variance bound. The [campaign checks](CampaignCheck.lean) state the unconditional types of MS, the pinned goal and the density variants, and check the axioms of these additional results. Lean proves an eventual spectral bound of $19/20$ and the qualitative MS. The sharper limit and the explicit rate appear in the [appendices](paper/estimates.typ).
 
-All 104 modules needed by `Solution` compile with Lean 4.37.1 and the pinned Mathlib. A sandboxed independent-kernel replay of this version is still to be run; the earlier replay covered the conditional statements only.
+All 104 modules needed by `Solution` compile with Lean 4.37.1 and the pinned Mathlib. The [Palomar preflight on 29 December 2026](https://github.com/cetagostini/erdos-1122-lean/actions/runs/52485005028) passed for [commit `3751e72`](https://github.com/cetagostini/erdos-1122-lean/tree/3751e724821109afaa7b18ed9098a7466267789b). Lean, con-ron (`--verified`) and NanoDa accepted the proofs of all ten statements above, including `meanSquare` and `erdos_1122`. The [mechanical report](verification/3751e72.json) records the exact inputs, permitted axioms and kernel results.
 
 ## Reproducibility
 
@@ -98,7 +98,7 @@ export PATH="$(lean --print-prefix)/bin:$PATH"
 lake comparator --config comparator.json
 ```
 
-The manual [GitHub preflight](https://github.com/cetagostini/erdos-1122-lean/actions/workflows/palomar.yml) calls the [Palomar verification workflow](.github/workflows/palomar.yml) for the selected commit and [configuration](comparator.json). It checks the formal comparison, including Lean and con-ron. It does not check the paper, establish novelty or [register the work](https://submit.palomar-registry.org/).
+To check a later commit with all three kernels, run the manual [GitHub preflight](https://github.com/cetagostini/erdos-1122-lean/actions/workflows/palomar.yml). The [workflow](.github/workflows/palomar.yml) checks the ten declarations in [comparator.json](comparator.json), not the additional campaign checks or the paper. It does not establish novelty or [register the work](https://submit.palomar-registry.org/).
 
 Build the [paper](paper/erdos-1122.pdf) with Python 3 and Typst 0.15.1 using `python3 paper/build.py`. The data [figures](paper/figures.typ) compute their examples directly; the others are schematic. The PDF embeds `erdos-1122-lean.zip`, containing the Lean project, verification workflow, licences and paper sources. Extract it with `pdfdetach -saveall paper/erdos-1122.pdf`.
 

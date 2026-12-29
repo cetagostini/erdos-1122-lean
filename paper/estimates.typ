@@ -48,17 +48,19 @@ Hölder's inequality bounds the second moment by the first absolute moment to th
 $ 2^(-i-1) (beta_H+o(1))^(2/3) (2^(i+1) Theta)^(1/3). $
 The weights $2^(-2(i+1)/3)$ form a geometric series with sum less than two. Take the upper limit as $X$ grows, then let $r$ tend to infinity to remove the omitted initial segment. $square.stroked$
 
-*Deduction of (MS).* Choose $H$ large enough that $Psi_(Lambda,V)(H)<eta$. The estimates are uniform in the coefficients, so the bound in §2 holds for all sufficiently large $X$. Equivalently, if it failed for arbitrarily large $H$, we could choose an unbounded sequence of violating cutoffs for each such $H$. Interleaving those sequences at distinct cutoffs contradicts the qualitative family limit in Gu \[2\], Lemma 2.1 (see also \[4\], Lemma A.4). The reverse implication follows directly from (MS).
+*Deduction of (MS).* For every sufficiently large $H$ we have $Psi_(Lambda,V)(H)<eta$. The estimates are uniform in the coefficients, so the bound in §2 holds for all sufficiently large $X$. Equivalently, if it failed for arbitrarily large $H$, we could choose an unbounded sequence of violating cutoffs for each such $H$. Interleaving those sequences at distinct cutoffs contradicts the qualitative family limit in Gu \[2\], Lemma 2.1 (see also \[4\], Lemma A.4). The reverse implication follows directly from (MS).
 
-*Deduction of (MS) from one length.* This is the route checked in Lean. Fix $Lambda,V,eta$. A theorem of luo-xiaohui \[16\], following Gu \[2\], gives a length $h$ with the following property: for all large $X$ and all admissible $v$, the mean square in (MS) is below $eta\/2$ when each average runs over the $h$ integers _after_ the point instead of those ending there. Its proof separates the primes at $X^(1\/4)$. Congruences handle the small primes. For the large ones it uses the short-interval methods of Matomäki and Radziwiłł \[17\]. On paper, this route relies on the Lean proof in \[16\]; we do not reproduce that argument here.
+*Deduction of (MS) from one length.* Lean uses a theorem of luo-xiaohui \[16\], following Gu \[2\]. For fixed $Lambda,V,eta$ there is an integer $h>=1$ such that for every large integer $N$ and all admissible $v$,
+$ 1/N sum_(h<=m<=N) abs(1/h sum_(j=1)^h z_v(m+j)-mu_v)^2<eta/2. $
+Even when $m+j>N$, only primes up to $N$ enter $z_v$. The proof in \[16\] uses congruences up to $N^(1\/4)$ and the methods of Matomäki and Radziwiłł \[17\] for larger primes.
 
-Two elementary steps reach every larger length. For $n>=2h$, the $h$ integers ending at $n$ are those after $n-h$, and all lie between 1 and $X$. The forward bound therefore gives
+Take $N=floor(X)$. For $2h<=n<=N$, the $h$ integers ending at $n$ are those after $m=n-h$. They lie in $[1,N]$. These $m$ are distinct and $1/X<=1/N$, so
 $ I_(X)(h)=1/X sum_(2h<=n<=X) abs(A_h z_(v)(n)-mu_v)^2<=eta/2. $
 Now write $M_(X)(H)$ for the left side of (MS). For $k>=h$, split each average of length $h+k$ into the newest $h$ terms and the $k$ before them (@fig-windows). The square is convex, and shifting by $h$ turns the older part into an average of length $k$. Hence
 $ (h+k)M_(X)(h+k)<=h I_(X)(h)+k M_(X)(k). $
 The newest block ends at $n>=h+k>=2h$, so only $I_(X)(h)$ appears. Peel off blocks of length $h$ until the remaining length $r$ satisfies $h<=r<2h$. Each integer enters at most $r$ averages, so Jensen's inequality and Lemma 2.2 give $M_(X)(r)<=C_2 V$. Therefore
-$ M_(X)(H)<=eta/2+(2h C_2 V)/H quad (H>=h), $
-which is below $eta$ for every $H>4h C_2 V\/eta$. Since $h$ does not depend on $v$, (MS) follows. Theorem 2.4 is not used. $square.stroked$
+$ M_(X)(H)<=eta/2+(2h C_2 V)/H quad (H>=h). $
+For $H>=h$ with $H>4h C_2 V\/eta$ this is below $eta$. The choice of $h$ is uniform in $v$, proving (MS) without Theorem 2.4. $square.stroked$
 
 #figure(plots.windows(),
   alt: "Eleven cells in a row. The five oldest cells are gray, the next three light blue and the newest three darker blue. Brackets label the blocks r equals five, h equals three and h equals three.",
@@ -166,7 +168,7 @@ Comparison with $sum_q q^(-2)$ handles the first two sums. The last is a tail of
 #pagebreak(weak: true)
 #heading(numbering: none)[Appendix E. The second proof for natural density]
 
-Keep the notation of §9 and write $bb(E)_Y$ for the mean over $1<=n<=Y$. Fix $beta>0$. All $o(1)$ terms below are uniform for $X^beta<=Y<=X$, in the offset $a$ and in the weights.
+In this appendix $bb(E)_Y$ and $"Var"_Y$ use the uniform probability on $1,...,floor(Y)$, so §2's averages acquire a factor $Y\/floor(Y)$. Fix $beta>0$. All $o(1)$ terms below are uniform for $X^beta<=Y<=X$, in the offset $a$ and in the weights.
 
 *E.1. The starting variance.* Choose $K$ and $M$ as in D.4; we shrink $M$ once more in E.5. At the offset $a$ of §4.2, §4.6 and D.4 give $bb(E)_X abs(z-mu)^2>=3kappa M\/8-o(1)$, and §4.3 gives $bb(E)_X abs(G_a-Z)^2<=kappa M\/32+o(1)$. The mean of $z$ differs from $mu$ by $O(K pi(X)\/X)$, so $Z$ has variance at least $3kappa M\/8-o(1)$. The standard deviation changes by at most the distance in mean square, so
 $ "Var"_X G_a>=(sqrt(3\/8)-sqrt(1\/32))^2 kappa M-o(1)>=kappa M\/8-o(1). $
@@ -187,7 +189,7 @@ Add the two sums before choosing $p$: one prime $p in I$ makes both deviations $
 
 Apply E.2 to $F=U^2$ with weight one on the primes $p<=Y^(1\/4)$ with $|u_p|>1$; their reciprocals add up to at most $M$. For larger primes use $U^2<=4K^2$ and the mass $A$. Hence
 $ Z'_cal(E):=bb(E)_Y U^2 bold(1)_cal(E)<=M Z'+4K^2 A+o(1). $
-As in Appendix C, replacing $G_a$ by $φ_K (sum_(p divides n)u_p-a)$ costs $o(1)$ in mean square, uniformly in $Y$ and $a$; call the result $U_*$. Outside $cal(E)$ the sum equals $mu'-a+S_1+S_2$. Clipping is increasing and 1-Lipschitz, so $U_*$ has the sign of $S_1+S_2$ and $|U_*|<=|S_1+S_2|$. Hence $U_*^2<=U_*(S_1+S_2)$ outside $cal(E)$, and we may return from $U_*$ to $U$ at a cost of $o(1)$. E.2 with $F=U$ gives $bb(E)_Y U S_1=o(1)$. Splitting the remaining terms according to $cal(E)$ and applying Cauchy–Schwarz,
+Put $U_*=φ_K (sum_(p divides n)u_p-a)-b$. As in Appendix C, $bb(E)_Y abs(U-U_*)^2=o(1)$ uniformly in $Y$ and $a$. Outside $cal(E)$ the argument of the clip is $mu'-a+S_1+S_2$. Since $b=φ_K(mu'-a)$ and clipping is nondecreasing and 1-Lipschitz, $U_*^2<=U_*(S_1+S_2)$ there. Cauchy–Schwarz lets us return to $U$ at a cost of $o(1)$. E.2 with $F=U$ gives $bb(E)_Y U S_1=o(1)$. Splitting the remaining terms according to $cal(E)$ and applying Cauchy–Schwarz,
 $ Z'<=Z'_cal(E)+sqrt(C M Z'_cal(E))+sqrt(C A Z')+o(1). $
 Use $sqrt(C M Z'_cal(E))<=gamma M+C Z'_cal(E)\/(4gamma)$ and $sqrt(C A Z')<=Z'\/4+C A$. Take $gamma=kappa\/128$, shrink $M$ until $(1+C\/(4gamma))M<=1\/4$, and take $k$ with $2Q\/k<=kappa\/64$, where $Q=4K^2(1+C\/(4gamma))+C$. Then $Z'<=Z'\/2+gamma M+Q A+o(1)$, so
 $ "Var"_Y G_a<=Z'<=2gamma M+2Q M\/k+o(1)<=kappa M\/32+o(1). $

@@ -1,0 +1,2514 @@
+{
+  "build_log_tail": "\u26a0 [6745/6787] Built Erdos1122.PrimeTail (2.3s)\nwarning: Erdos1122/PrimeTail.lean:57:17: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\nwarning: Erdos1122/PrimeTail.lean:57:29: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\nwarning: Erdos1122/PrimeTail.lean:63:17: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\nwarning: Erdos1122/PrimeTail.lean:63:29: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u26a0 [7019/7291] Built Erdos1122.Averaging (2.5s)\nwarning: Erdos1122/Averaging.lean:3:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\n\u26a0 [7275/7361] Built Erdos1122.Minimizer (2.5s)\nwarning: Erdos1122/Minimizer.lean:72:17: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\nwarning: Erdos1122/Minimizer.lean:77:18: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\n\u2714 [7327/7363] Built Erdos1122.PrimePowers (3.9s)\n\u2714 [7329/7363] Built Erdos1122.Constants (1.7s)\n\u2714 [7331/7363] Built Erdos1122.Variation (2.2s)\n\u2714 [7333/7383] Built Erdos1122.PrimeMoment (2.5s)\n\u2714 [7335/7383] Built Erdos1122.FiniteCounting (2.1s)\n\u2714 [7336/7387] Built Erdos1122.Scale (2.4s)\n\u2714 [7341/7387] Built Erdos1122.Statements (1.6s)\n\u26a0 [7345/7387] Built Erdos1122.Interpolation (2.3s)\nwarning: Erdos1122/Interpolation.lean:3:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\n\u2714 [7346/7387] Built Erdos1122.StrongAdditive (1.9s)\n\u26a0 [7349/7391] Built Erdos1122.PrimeReciprocal (3.5s)\nwarning: Erdos1122/PrimeReciprocal.lean:34:15: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [7351/7559] Built Erdos1122.Normalization (2.0s)\n\u26a0 [7503/7559] Built Erdos1122.Clipping (3.9s)\nwarning: Erdos1122/Clipping.lean:3:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\nwarning: Erdos1122/Clipping.lean:183:43: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead\n\nNote: The updated constant has a different type:\n  \u2200 {\u03b1 : Type u_1} {s : Finset \u03b1}, s \u2260 \u2205 \u2194 s.Nonempty\ninstead of\n  \u2200 {\u03b1 : Type u_1} {s : Finset \u03b1}, s.Nonempty \u2194 s \u2260 \u2205\nwarning: Erdos1122/Clipping.lean:185:6: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [7505/7567] Built Erdos1122.Limits (2.4s)\n\u2714 [7508/7573] Built Erdos1122.HildebrandStatements (1.6s)\n\u26a0 [7513/7585] Built Erdos1122.AdditiveExpansion (1.8s)\nwarning: Erdos1122/AdditiveExpansion.lean:44:48: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead\n\nNote: The updated constant has a different type:\n  \u2200 {F : Type u_1} {\u03b1 : outParam (Type u_2)} {\u03b2 : outParam (\u03b1 \u2192 Type u_3)} {inst : DFunLike F \u03b1 \u03b2}\n    {inst_1 : (a : \u03b1) \u2192 Add (\u03b2 a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : \u03b1), (f + g) x = f x + g x\ninstead of\n  \u2200 {\u03b9 : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g\u2081 g\u2082 : \u03b9 \u2192\u2080 M) (a : \u03b9), (g\u2081 + g\u2082) a = g\u2081 a + g\u2082 a\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).\nwarning: Erdos1122/AdditiveExpansion.lean:49:48: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead\n\nNote: The updated constant has a different type:\n  \u2200 {F : Type u_1} {\u03b1 : outParam (Type u_2)} {\u03b2 : outParam (\u03b1 \u2192 Type u_3)} {inst : DFunLike F \u03b1 \u03b2}\n    {inst_1 : (a : \u03b1) \u2192 Add (\u03b2 a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : \u03b1), (f + g) x = f x + g x\ninstead of\n  \u2200 {\u03b9 : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g\u2081 g\u2082 : \u03b9 \u2192\u2080 M) (a : \u03b9), (g\u2081 + g\u2082) a = g\u2081 a + g\u2082 a\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).\nwarning: Erdos1122/AdditiveExpansion.lean:75:15: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [7517/7589] Built Erdos1122.PrimeHarmonic (3.0s)\n\u2714 [7519/7607] Built Erdos1122.ShortIntervals (3.1s)\n\u26a0 [7521/7607] Built Erdos1122.Projection (2.1s)\nwarning: Erdos1122/Projection.lean:3:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by\n\nimport Mathlib.Basic.Real.Basic\n\u2714 [7535/7613] Built Erdos1122.RigidityCounting (2.4s)\n\u2714 [7539/7613] Built Erdos1122.ConcentrationConclusion (1.9s)\n\u26a0 [7540/7619] Built Erdos1122.CenterErrors (2.8s)\nwarning: Erdos1122/CenterErrors.lean:106:15: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\nwarning: Erdos1122/CenterErrors.lean:106:25: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [7543/7635] Built Erdos1122.PrimeLogSquare (3.4s)\n\u2714 [7545/7635] Built Erdos1122.RigidityLocal (2.7s)\n\u2714 [7547/7635] Built Erdos1122.PrimePowerCenter (2.9s)\n\u2714 [7549/7639] Built Erdos1122.SpectralMertens (4.1s)\n\u2714 [7551/7641] Built Erdos1122.DensityOne (2.7s)\n\u26a0 [7552/7641] Built Erdos1122.SymmetricDistribution (3.0s)\nwarning: Erdos1122/SymmetricDistribution.lean:82:56: `if_false` has been deprecated: Use `ite_false` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335f\u0335a\u0335l\u0335s\u0335e\u0335i\u0332t\u0332e\u0332_\u0332f\u0332a\u0332l\u0332s\u0332e\u0332\nwarning: Erdos1122/SymmetricDistribution.lean:83:29: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [7555/7643] Built Erdos1122.LogarithmicRigidity (1.8s)\n\u2714 [7557/7645] Built Erdos1122.CenterShift (1.0s)\n\u2714 [7559/7645] Built Erdos1122.BackwardMoments (1.9s)\n\u2714 [7561/7805] Built Erdos1122.HildebrandBridge (1.6s)\n\u2714 [10007/10367] Built Erdos1122.SpectralOperator (3.1s)\n\u2714 [10287/10417] Built Erdos1122.FiniteCutoffMoment (3.4s)\n\u2714 [17638/18029] Built Erdos1122.SpectralSecondMoment (3.8s)\n\u2714 [18521/18621] Built Erdos1122.SpectralBlocks (6.1s)\n\u2714 [18523/18621] Built Erdos1122.SpectralErrors (2.5s)\n\u2714 [18525/18623] Built Erdos1122.Intervals.PrimeSieve (8.8s)\n\u2714 [18527/18623] Built Erdos1122.Intervals.PrimeMeans (10s)\n\u2714 [18529/18623] Built Erdos1122.SpectralTheorem34 (3.8s)\n\u2714 [18531/18623] Built Erdos1122.BernoulliFourth (29s)\n\u2714 [18532/18623] Built Erdos1122.Intervals.AffineSieve (14s)\n\u2714 [18535/18633] Built Erdos1122.Intervals.Mertens (24s)\n\u2714 [18537/18633] Built Erdos1122.Intervals.DirichletPolynomials (20s)\n\u26a0 [18538/18633] Built Erdos1122.DivisorFourth (7.1s)\nwarning: Erdos1122/DivisorFourth.lean:61:8: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\nwarning: Erdos1122/DivisorFourth.lean:62:34: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\nwarning: Erdos1122/DivisorFourth.lean:66:24: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\nwarning: Erdos1122/DivisorFourth.lean:67:8: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\n\u2714 [18540/18633] Built Erdos1122.Intervals.PrimeWindows (17s)\n\u2714 [18543/18633] Built Erdos1122.Intervals.LogPhases (22s)\n\u2714 [18544/18649] Built Erdos1122.Intervals.PrimeBands (8.6s)\n\u26a0 [18547/18649] Built Erdos1122.Intervals.Ramare (9.8s)\nwarning: Erdos1122/Intervals/Ramare.lean:73:4: `Complex.natCast_mul_natCast_cpow` has been deprecated: Use `Complex.natCast_mul_cpow` instead\n\nNote: The updated constant has a different type:\n  \u2200 (a : \u2115) (b r : \u2102), (\u2191a * b) ^ r = \u2191a ^ r * b ^ r\ninstead of\n  \u2200 (m n : \u2115) (s : \u2102), (\u2191m * \u2191n) ^ s = \u2191m ^ s * \u2191n ^ s\n\u2714 [18549/18656] Built Erdos1122.Intervals.MellinTransform (33s)\n\u2714 [18552/18656] Built Erdos1122.StrongFourthMoment (5.1s)\n\u26a0 [18554/18656] Built Erdos1122.Intervals.Brun (8.4s)\nwarning: Erdos1122/Intervals/Brun.lean:121:64: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead\n\nNote: The updated constant has a different type:\n  \u2200 {\u03b1 : Type u_1} {s : Finset \u03b1}, s \u2260 \u2205 \u2194 s.Nonempty\ninstead of\n  \u2200 {\u03b1 : Type u_1} {s : Finset \u03b1}, s.Nonempty \u2194 s \u2260 \u2205\nwarning: Erdos1122/Intervals/Brun.lean:147:33: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead\n\nNote: The updated constant has a different type:\n  \u2200 {\u03b1 : Type u_1} {s : Finset \u03b1}, s \u2260 \u2205 \u2194 s.Nonempty\ninstead of\n  \u2200 {\u03b1 : Type u_1} {s : Finset \u03b1}, s.Nonempty \u2194 s \u2260 \u2205\n\u2714 [18556/18656] Built Erdos1122.Intervals.Differencing (12s)\n\u2714 [18557/18656] Built Erdos1122.SecondMoment (5.9s)\n\u2714 [18559/18656] Built Erdos1122.Intervals.MellinBands (12s)\n\u2714 [18562/18656] Built Erdos1122.RigidityTail (5.7s)\n\u26a0 [18563/18656] Built Erdos1122.Intervals.MeanValues (15s)\nwarning: Erdos1122/Intervals/MeanValues.lean:810:26: `Complex.mul_cpow_ofReal_nonneg` has been deprecated: Use `Complex.ofReal_mul_cpow` instead\n\nNote: The updated constant has a different type:\n  \u2200 {a : \u211d}, 0 \u2264 a \u2192 \u2200 (b r : \u2102), (\u2191a * b) ^ r = \u2191a ^ r * b ^ r\ninstead of\n  \u2200 {a b : \u211d}, 0 \u2264 a \u2192 0 \u2264 b \u2192 \u2200 (r : \u2102), (\u2191a * \u2191b) ^ r = \u2191a ^ r * \u2191b ^ r\n\u2714 [18564/18656] Built Erdos1122.DyadicShortIntervals (3.0s)\n\u26a0 [18568/18656] Built Erdos1122.HigherPowerComparison (4.8s)\nwarning: Erdos1122/HigherPowerComparison.lean:105:10: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\nwarning: Erdos1122/HigherPowerComparison.lean:109:10: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\n\u2714 [18569/18656] Built Erdos1122.Rigidity (4.2s)\n\u2714 [18570/18656] Built Erdos1122.DyadicCover (4.5s)\n\u2714 [18574/18656] Built Erdos1122.Intervals.MellinSieve (15s)\n\u2714 [18575/18656] Built Erdos1122.TheoremEUniform (6.5s)\n\u2714 [18578/18656] Built Erdos1122.ShortIntervalTheorem (4.4s)\n\u2714 [18580/18656] Built Erdos1122.AssemblyStatements (3.4s)\n\u2714 [18582/18656] Built Erdos1122.Intervals.Convolution (20s)\n\u2714 [18583/18656] Built Erdos1122.NormalizedExistence (6.5s)\n\u26a0 [18586/18656] Built Erdos1122.ComparisonFamily (3.2s)\nwarning: Erdos1122/ComparisonFamily.lean:117:63: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [18588/18656] Built Erdos1122.Intervals.Amplification (31s)\n\u2714 [18590/18656] Built Erdos1122.NormalizationSummable (2.9s)\n\u26a0 [18591/18656] Built Erdos1122.MovingCenters (3.9s)\nwarning: Erdos1122/MovingCenters.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\nwarning: Erdos1122/MovingCenters.lean:130:35: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [18592/18656] Built Erdos1122.Intervals.PrimeSampling (19s)\n\u26a0 [18593/18656] Built Erdos1122.MixedMoment (5.6s)\nwarning: Erdos1122/MixedMoment.lean:170:47: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [18594/18656] Built Erdos1122.MeanSquareHypothesis (2.6s)\n\u2714 [18600/18656] Built Erdos1122.PrimeProjection (4.6s)\n\u2714 [18602/18656] Built Erdos1122.Intervals.Halasz (15s)\n\u2714 [18604/18656] Built Erdos1122.TuranKubilius (6.6s)\n\u2714 [18605/18656] Built Erdos1122.SpectralVariance (4.2s)\n\u26a0 [18606/18656] Built Erdos1122.VarianceLower (3.7s)\nwarning: Erdos1122/VarianceLower.lean:74:70: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [18610/18656] Built Erdos1122.WindowBlocks (3.8s)\n\u2714 [18612/18656] Built Erdos1122.Intervals.BandEnergy (17s)\n\u26a0 [18614/18656] Built Erdos1122.ClippedComparison (19s)\nwarning: Erdos1122/ClippedComparison.lean:135:50: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n\u2714 [18616/18656] Built Erdos1122.Intervals.LocalCorrection (11s)\n\u26a0 [18618/18656] Built Erdos1122.ObservableVariation (3.1s)\nwarning: Erdos1122/ObservableVariation.lean:55:10: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\nwarning: Erdos1122/ObservableVariation.lean:57:12: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\nwarning: Erdos1122/ObservableVariation.lean:60:12: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\nwarning: Erdos1122/ObservableVariation.lean:83:14: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\n\u2714 [18620/18656] Built Erdos1122.WindowAssembly (3.6s)\n\u2714 [18622/18656] Built Erdos1122.MainNoV (3.4s)\n\u2714 [18624/18656] Built Erdos1122.Main (3.8s)\n\u2714 [18626/18656] Built Erdos1122.Goal (3.3s)\n\u2714 [18628/18656] Built Erdos1122.Intervals.PhaseMean (13s)\n\u2714 [18630/18656] Built Erdos1122.TheoremA (4.8s)\n\u2714 [18632/18656] Built Erdos1122.Intervals.Sampling (20s)\n\u2714 [18633/18656] Built Erdos1122.LogDensity (2.2s)\n\u2714 [18636/18656] Built Erdos1122.Sharpness (2.1s)\n\u2714 [18638/18656] Built Erdos1122.Final (2.3s)\n\u2714 [18640/18656] Built Erdos1122.FCStatement (1.9s)\n\u2714 [18642/18656] Built Erdos1122.TheoremE (3.5s)\n\u2714 [18644/18656] Built Erdos1122.Converses (1.4s)\n\u2714 [18646/18656] Built Erdos1122.Intervals.Cofactors (9.2s)\n\u2714 [18648/18656] Built Erdos1122.Intervals.GoodWindow (5.3s)\n\u2714 [18650/18656] Built Erdos1122.WindowEndpoints (1.7s)\n\u2714 [18652/18656] Built Erdos1122.MainTheorems (1.6s)\n\u2714 [18654/18656] Built Solution (1.4s)\nBuild completed successfully (18656 jobs).",
+  "bwrap_source_tag": "v0.12.0",
+  "challenge": {
+    "bytes": 12555,
+    "canonical_olean_sha256": "a3cf2125ec86f7de6b44728d35d423d1e59a6eb77b598f568fff11497f35f1f5",
+    "dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "direct_imports": [
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Analysis.PSeries",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.NumberTheory.PrimeCounting",
+      "Mathlib.Topology.Algebra.InfiniteSum.Real"
+    ],
+    "lines": 273,
+    "module": "Challenge",
+    "path": "Challenge.lean",
+    "sha256": "fdcac12d94ab99d14eec24bcc3a0132d1a8ea5f516863c1c4795c4267409d313",
+    "transitive_source_count": 7,
+    "trust_level": "high",
+    "untrusted_sources": []
+  },
+  "checked_at": "2026-12-29T09:00:28Z",
+  "classification": {
+    "arxiv": [
+      {
+        "code": "math.NT",
+        "name": "Number Theory"
+      }
+    ],
+    "msc2020": [
+      {
+        "code": "11N37",
+        "name": "Asymptotic results on arithmetic functions"
+      },
+      {
+        "code": "11N64",
+        "name": "Other results on the distribution of values or the characterization of arithmetic functions"
+      },
+      {
+        "code": "11K65",
+        "name": "Arithmetic functions in probabilistic number theory"
+      },
+      {
+        "code": "03B35",
+        "name": "Mechanization of proofs and logical operations"
+      }
+    ]
+  },
+  "comparator": {
+    "challenge_module": "Challenge",
+    "definition_names": [],
+    "path": "comparator.json",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "sha256": "82912e46aa6a707bf47641e68d4b457da3b1915f056663682ecb64a229cc21b1",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "Erdos1122.Main.meanSquare",
+      "Erdos1122.Main.erdos_1122",
+      "Erdos1122.Main.corollaryB",
+      "Erdos1122.Main.theoremA",
+      "Erdos1122.Main.theoremA_nonneg",
+      "Erdos1122.Main.theoremE",
+      "Erdos1122.Main.theoremF",
+      "Erdos1122.Main.theoremF_caseII_arbitrarily_small",
+      "Erdos1122.Main.theoremA_every_delta_needed",
+      "Erdos1122.Main.theoremR"
+    ]
+  },
+  "comparator_log_tail": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!",
+  "con_ron_checker": {
+    "kind": "bundled",
+    "source_toolchain": "leanprover/lean4:v4.37.1"
+  },
+  "errors": [],
+  "existing_id": null,
+  "formalization": {
+    "automation_method_count": 3,
+    "path": "formalization.yaml",
+    "project_name": "Large descents of additive functions",
+    "review_status": "agent-reviewed",
+    "sha256": "e9ef83b63292ffb3dd3ba1162d7df2712c7fb7d4c8f0b59b8bf0c10979f9f411",
+    "source_count": 18
+  },
+  "kernel_attempts": [
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/con-ron",
+        "--jobs=2",
+        "--verified"
+      ],
+      "attempt": 1,
+      "budget_seconds": 3600,
+      "detail": "con-ron: accepted 68344 declarations (--verified)",
+      "exit_code": 0,
+      "name": "con-ron",
+      "reason": "complete",
+      "status": "accepted"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin"
+      ],
+      "budget_seconds": 1800,
+      "detail": "",
+      "exit_code": 0,
+      "name": "nanoda",
+      "reason": "complete",
+      "status": "accepted"
+    }
+  ],
+  "kernels": [
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/con-ron",
+        "--jobs=2",
+        "--verified"
+      ],
+      "name": "con-ron"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin"
+      ],
+      "name": "nanoda"
+    }
+  ],
+  "lake_manifest": {
+    "path": "lake-manifest.json",
+    "sha256": "23543e05a6024f1cce523a80c645490d6e057f0384276b59f9c69792e38d6cf8"
+  },
+  "lakefile": {
+    "format": "toml",
+    "path": "lakefile.toml",
+    "sha256": "1ad5644f4b271064b92ea69a962da32cd027dba0823f8ae997e0b728d9dc8528"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "lean_toolchain_path": "lean-toolchain",
+  "license": {
+    "declared_identifier": "Apache-2.0",
+    "detected_identifier": "Apache-2.0",
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "mathlib_cache": {
+    "available": true,
+    "required": true
+  },
+  "mathlib_toolchain": [
+    {
+      "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "toolchain": "leanprover/lean4:v4.37.1"
+    }
+  ],
+  "orcid_validation": {
+    "checked_at": "2026-12-29T08:49:23Z",
+    "records": [],
+    "registry": "https://orcid.org",
+    "schema_version": 1
+  },
+  "phase": "verification",
+  "project_dependencies": [
+    {
+      "name": "mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "repository": "leanprover-community/plausible",
+      "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "LeanSearchClient",
+      "repository": "leanprover-community/LeanSearchClient",
+      "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "importGraph",
+      "repository": "leanprover-community/import-graph",
+      "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "proofwidgets",
+      "repository": "leanprover-community/ProofWidgets4",
+      "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "aesop",
+      "repository": "leanprover-community/aesop",
+      "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "Qq",
+      "repository": "leanprover-community/quote4",
+      "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+      "name": "batteries",
+      "repository": "leanprover-community/batteries",
+      "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "repository": "leanprover/lean4-cli",
+      "revision": "34f029c3662d55f9d83b8231c636030769aaa555",
+      "url": "https://github.com/leanprover/lean4-cli"
+    }
+  ],
+  "protected_config": "{\n  \"challenge_module\": \"PalomarCanonical7ad84c98f03cc5fdc7d1a617.Challenge\",\n  \"definition_names\": [],\n  \"external_kernels\": {},\n  \"permitted_axioms\": [\n    \"propext\",\n    \"Quot.sound\",\n    \"Classical.choice\"\n  ],\n  \"solution_module\": \"Solution\",\n  \"theorem_names\": [\n    \"Erdos1122.Main.meanSquare\",\n    \"Erdos1122.Main.erdos_1122\",\n    \"Erdos1122.Main.corollaryB\",\n    \"Erdos1122.Main.theoremA\",\n    \"Erdos1122.Main.theoremA_nonneg\",\n    \"Erdos1122.Main.theoremE\",\n    \"Erdos1122.Main.theoremF\",\n    \"Erdos1122.Main.theoremF_caseII_arbitrarily_small\",\n    \"Erdos1122.Main.theoremA_every_delta_needed\",\n    \"Erdos1122.Main.theoremR\"\n  ]\n}\n",
+  "protected_config_sha256": "0a625b7a5658210c5ce37b82f02e89514c2746da088db78c5f8869bbc53241c8",
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Carlos Trujillo"
+          }
+        ],
+        "identifier": "paper/erdos-1122.pdf",
+        "license": "Apache-2.0",
+        "location": "\u00a7\u00a71\u20137 and 9 and Appendices A\u2013E (mathematics), \u00a78 (Lean), \u00a710 (AI contributions)",
+        "note": "Companion paper in https://github.com/cetagostini/erdos-1122-lean. The main Typst source is paper/erdos-1122.typ, supported by paper/estimates.typ and paper/figures.typ. Section 9 and Appendix E give a second, written-only proof of the natural-density case, not formalized. Gu's material in the attached Lean project retains CC BY 4.0; see LICENSES/README.md.",
+        "relationship": "formalizes",
+        "title": "Large descents of additive functions: A lower-density criterion for Erd\u0151s Problem 1122",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erd\u0151s"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Paul Erd\u0151s",
+            "role": "problem-proposer"
+          }
+        ],
+        "identifier": "doi:10.2307/1969031",
+        "location": "Ann. of Math. (2) 47 (1946), 1\u201320; conjecture on p. 3",
+        "relationship": "background",
+        "title": "On the distribution function of additive functions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Q. Gu"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.22652136",
+        "license": "CC-BY-4.0",
+        "location": "Zenodo, September 2026, version 2",
+        "note": "The Zenodo record credits Anonymous; the revised preprint, Almost everywhere monotone additive functions and Erd\u0151s Problem 1122 (https://hexagonmath.org/2612.00417v1), names Q. Gu. This is the earliest posted proof of Problem 1122 we found. The present paper adapts its argument to large descents and builds on the Lean archive in the Zenodo record. Lemma numbers refer to the Zenodo version.",
+        "relationship": "adapts",
+        "title": "Almost everywhere monotone additive functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. P. Mangerel"
+          }
+        ],
+        "identifier": "doi:10.1007/s11139-022-00623-y",
+        "location": "Ramanujan J. 59 (2022), 1023\u20131090; Theorem 1.1 and \u00a71.2.1",
+        "note": "Appendix A of the paper deduces (MS) from Theorem 1.1. The Lean proof of (MS) does not use it; its real transcription Statements.Mangerel remains only in a separate earlier reduction. The completely additive example in \u00a71.2.1, repeated in Gu's Hexagon revision, is distinct from the additive family log n + t\u00b71_{p|n} of \u00a77; the two formalized sharpness results use the latter family.",
+        "relationship": "other",
+        "title": "Additive functions in short intervals, gaps and a conjecture of Erd\u0151s",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "K. Matom\u00e4ki"
+          },
+          {
+            "name": "M. Radziwi\u0142\u0142"
+          }
+        ],
+        "identifier": "https://annals.math.princeton.edu/2016/183-3/p06",
+        "location": "Ann. of Math. (2) 183 (2016), 1015\u20131056",
+        "note": "Background to the short-interval method in the ported analytic proofs, not an assumption.",
+        "relationship": "background",
+        "title": "Multiplicative functions in short intervals",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "P. Chojecki"
+          }
+        ],
+        "identifier": "https://www.ulam.ai/research/erdos1201.pdf",
+        "location": "30 April 2026",
+        "note": "Application of the Matom\u00e4ki\u2013Radziwi\u0142\u0142 theorem to #1201; credited in P1201.lean.",
+        "relationship": "background",
+        "title": "A note on Erd\u0151s Problem #1201",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. P. Mangerel"
+          }
+        ],
+        "identifier": "arXiv:2610.08424v2",
+        "location": "https://arxiv.org/abs/2610.08424v2",
+        "note": "Adapts Gu's argument to a subsequence of cutoffs for multiplicative functions. Its Theorem 3.1, applied to the exponential of an additive function, gives the summability input for rigidity under logarithmic density zero; see \u00a7\u00a71 and 6 for the lower-logarithmic-density variant.",
+        "relationship": "background",
+        "title": "On S\u00e1rk\u00f6zy's local extrema conjectures",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Y. Yu"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24730845",
+        "location": "Zenodo, 1 December 2026",
+        "note": "Proves subsequence criteria and explicitly leaves the bare lower-density-zero case unsettled.",
+        "relationship": "background",
+        "title": "Erd\u0151s Problem #1122: a concentration bound and a subsequence rigidity criterion",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Hildebrand"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9947-1988-0965752-X",
+        "location": "Trans. Amer. Math. Soc. 310 (1988), 257\u2013276",
+        "note": "Hildebrand proved Corollary C; the paper rederives it from Theorem A.",
+        "relationship": "background",
+        "title": "An Erd\u0151s\u2013Wintner theorem for differences of additive functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "I. K\u00e1tai"
+          }
+        ],
+        "identifier": "doi:10.5486/PMD.1978.25.3-4.10",
+        "location": "Publ. Math. Debrecen 25 (1978), 251\u2013257",
+        "note": "Earlier rigidity criteria for consecutive differences, including Wirsing's criterion cited on p. 251.",
+        "relationship": "background",
+        "title": "On additive functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "I. Z. Ruzsa"
+          }
+        ],
+        "identifier": "doi:10.1007/978-3-0348-5438-2_50",
+        "location": "Studies in Pure Mathematics, to the Memory of Paul Tur\u00e1n (1983), 577\u2013586",
+        "note": "Variance estimate cited by Gu; the paper uses a self-contained replacement.",
+        "relationship": "background",
+        "title": "On the variance of additive functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "P. D. T. A. Elliott"
+          }
+        ],
+        "identifier": "doi:10.4153/CJM-1980-068-0",
+        "location": "Canad. J. Math. 32 (1980), 893\u2013907",
+        "note": "General fourth-moment inequality; the formalization uses the strongly additive bound in Gu's archive.",
+        "relationship": "background",
+        "title": "High-power analogues of the Tur\u00e1n\u2013Kubilius inequality, and an application to number theory",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Hildebrand"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01214818",
+        "location": "Math. Z. 183 (1983), 145\u2013170",
+        "note": "Theorem 3.4 is a variant of Lemma 1 with k = 1; see also the operator calculation in \u00a74 of the source.",
+        "relationship": "background",
+        "title": "An asymptotic formula for the variance of an additive function",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. Kubilius"
+          }
+        ],
+        "identifier": "doi:10.1007/BF00968593",
+        "location": "Litovsk. Mat. Sb. 23 (1983), no. 1, 122\u2013133; English transl., Lithuanian Math. J. 23 (1983), 61\u201369",
+        "note": "Earlier calculation of the variance operator's spectrum and the asymptotically optimal upper constant.",
+        "relationship": "background",
+        "title": "Estimating the second central moment for strongly additive arithmetic functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. Kubilius"
+          }
+        ],
+        "identifier": "doi:10.1007/BF00966361",
+        "location": "Litovsk. Mat. Sb. 23 (1983), no. 2, 110\u2013117; English transl., Lithuanian Math. J. 23 (1984), 183\u2013189",
+        "note": "Earlier work on the variance operator for additive functions.",
+        "relationship": "background",
+        "title": "Estimating the second central moment for any additive arithmetic functions",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "identifier": "https://erdosproblems.ai/wiki/problems/arithmetic_functions/E1122/claims/evidence/verify/whole_claim/report",
+        "location": "Plasma AI, 22 December 2026",
+        "note": "This GPT-6 review concerns Gu's proof, which it did not refute. It already contains the variance argument of \u00a73, the tail estimate used in Theorem R, a normalization-based summability argument and a CRT proof of the difference law for summable functions.",
+        "relationship": "background",
+        "title": "Adversarial review of Problem 1122",
+        "type": "web discussion"
+      },
+      {
+        "authors": [
+          {
+            "name": "The Formal Conjectures Authors"
+          }
+        ],
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1122.lean",
+        "license": "Apache-2.0",
+        "note": "Source of the verbatim proposition used for the natural-density formulation of Corollary B.",
+        "relationship": "adapts",
+        "title": "Formal Conjectures: Erd\u0151s Problem 1122",
+        "type": "code"
+      },
+      {
+        "authors": [
+          {
+            "name": "Thomas F. Bloom"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/1122",
+        "note": "Problem page maintained by Bloom, with the statement, links and discussion. Erd\u0151s posed the problem in 1946.",
+        "relationship": "background",
+        "title": "Erd\u0151s Problem #1122",
+        "type": "web discussion"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://doi.org/10.5281/zenodo.22652136",
+        "note": "Q. Gu's erdos-1122-lean.zip (CC BY 4.0) supplies 51 of the 103 Erdos1122 module files. Forty-eight changed only for the module-system port; Scale, StrongFourthMoment and SymmetricDistribution also received mathlib API repairs. NormalizationSummable adapts parts of Gu's Normalization and NormalizedExistence, MainNoV adapts part of Main, and TuranKubilius adapts part of MixedMoment. See LICENSES/README.md for the source inventory.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos/P1122.lean",
+        "note": "On 4 December 2026 luo-xiaohui contributed the earliest unconditional Lean proof of #1122 we found. We port the proof only through weak_mangerel_short_interval, in Erdos1122/Intervals/PrimeWindows and GoodWindow. WindowEndpoints and WindowBlocks then reverse and subdivide windows to prove (MS), and the campaign's reductions give the stated results.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos/P1201.lean",
+        "note": "Analytic inputs contributed by kingsznhone on 2 December 2026. Selected sections are ported under Apache-2.0 into the other 23 modules of Erdos1122/Intervals; source ranges and earlier credits are in the module headers and LICENSES/README.md.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6",
+        "note": "Upstream of P1201.lean; includes the JointDickman and TwoPointCorrelations developments.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+        "note": "Its MertensClassical development is credited upstream of P1201.lean and of the ported Intervals modules.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1122.lean",
+        "note": "The proposition of Erdos1122.erdos_1122 is copied verbatim under the local name Erdos1122.FC.erdos_1122_statement (Apache-2.0) and equals Erdos1122.Pinned.Goal by rfl.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/4266d98adf3e3ffbebdf6ae441395ca64205cc0a/FormalConjecturesForMathlib/Data/Set/Density.lean",
+        "note": "Set.partialDensity and Set.HasDensity are copied verbatim (Apache-2.0). Their specialization used by Pinned.Goal is definitionally equal to the corresponding definitions in the copied Formal Conjectures statement, as witnessed by Erdos1122.FC.statement_eq_goal.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/cetagostini/erdos-66-lean",
+        "note": "Source of the adapted Typst layout, figure helpers, paper builder and preflight workflow (Apache-2.0); not a mathematical dependency. See LICENSES/README.md.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Carlos Trujillo"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "resource_summary": [
+    {
+      "commands": 7,
+      "deadline_fired": false,
+      "elapsed_seconds": 0.206,
+      "memory_peak_bytes": 13811712,
+      "nonzero_returncodes": 4,
+      "oom_kills": 0,
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "readings": 14,
+      "readings_kept": 14,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 0.165,
+      "user_cpu_seconds": 0.219,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "commands": 2,
+      "deadline_fired": false,
+      "elapsed_seconds": 0.117,
+      "memory_peak_bytes": 31514624,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 1,
+      "phase": "source-requirements",
+      "readings": 4,
+      "readings_kept": 4,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 0.066,
+      "user_cpu_seconds": 0.104,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "commands": 18,
+      "deadline_fired": false,
+      "elapsed_seconds": 3.232,
+      "memory_peak_bytes": 348725248,
+      "nonzero_returncodes": 6,
+      "oom_kills": 0,
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "readings": 36,
+      "readings_kept": 36,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 1.494,
+      "user_cpu_seconds": 2.405,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "commands": 2,
+      "deadline_fired": false,
+      "elapsed_seconds": 1.556,
+      "memory_peak_bytes": 121679872,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "module-resolution",
+      "readings": 4,
+      "readings_kept": 4,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 0.437,
+      "user_cpu_seconds": 1.212,
+      "workspace_disk_peak_bytes": 802816
+    },
+    {
+      "commands": 3,
+      "deadline_fired": false,
+      "elapsed_seconds": 58.36,
+      "memory_peak_bytes": 9520791552,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "trusted-cache",
+      "readings": 6,
+      "readings_kept": 6,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 36.234,
+      "user_cpu_seconds": 66.651,
+      "workspace_disk_peak_bytes": 8551006208
+    },
+    {
+      "commands": 3,
+      "deadline_fired": false,
+      "elapsed_seconds": 0.876,
+      "memory_peak_bytes": 176422912,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 1,
+      "phase": "canonical-challenge",
+      "readings": 6,
+      "readings_kept": 6,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 0.391,
+      "user_cpu_seconds": 0.697,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "commands": 8,
+      "deadline_fired": false,
+      "elapsed_seconds": 0.215,
+      "memory_peak_bytes": 13836288,
+      "nonzero_returncodes": 4,
+      "oom_kills": 0,
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "readings": 16,
+      "readings_kept": 16,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 0.161,
+      "user_cpu_seconds": 0.269,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "commands": 2,
+      "deadline_fired": false,
+      "elapsed_seconds": 2.043,
+      "memory_peak_bytes": 81866752,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "candidate-configuration",
+      "readings": 4,
+      "readings_kept": 4,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 1.046,
+      "user_cpu_seconds": 1.104,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "commands": 1,
+      "deadline_fired": false,
+      "elapsed_seconds": 3.811,
+      "memory_peak_bytes": 578535424,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "challenge-export",
+      "readings": 2,
+      "readings_kept": 2,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 0.631,
+      "user_cpu_seconds": 3.207,
+      "workspace_disk_peak_bytes": 61685760
+    },
+    {
+      "commands": 1,
+      "deadline_fired": false,
+      "elapsed_seconds": 192.097,
+      "memory_peak_bytes": 2335617024,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "solution-build",
+      "readings": 2,
+      "readings_kept": 2,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 53.07,
+      "user_cpu_seconds": 658.612,
+      "workspace_disk_peak_bytes": 429674496
+    },
+    {
+      "commands": 1,
+      "deadline_fired": false,
+      "elapsed_seconds": 34.008,
+      "memory_peak_bytes": 2146926592,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "solution-export",
+      "readings": 2,
+      "readings_kept": 2,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 2.373,
+      "user_cpu_seconds": 26.505,
+      "workspace_disk_peak_bytes": 589705216
+    },
+    {
+      "commands": 1,
+      "deadline_fired": false,
+      "elapsed_seconds": 135.398,
+      "memory_peak_bytes": 1985806336,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "comparator",
+      "readings": 2,
+      "readings_kept": 2,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 1.296,
+      "user_cpu_seconds": 126.489,
+      "workspace_disk_peak_bytes": 12288
+    },
+    {
+      "commands": 1,
+      "deadline_fired": false,
+      "elapsed_seconds": 20.132,
+      "memory_peak_bytes": 682389504,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "second-kernel",
+      "readings": 2,
+      "readings_kept": 2,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 0.217,
+      "user_cpu_seconds": 35.424,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "commands": 1,
+      "deadline_fired": false,
+      "elapsed_seconds": 29.128,
+      "memory_peak_bytes": 944181248,
+      "nonzero_returncodes": 0,
+      "oom_kills": 0,
+      "peak_tasks_observed": 3,
+      "phase": "nanoda",
+      "readings": 2,
+      "readings_kept": 2,
+      "supervisor_timeout": false,
+      "system_cpu_seconds": 0.639,
+      "user_cpu_seconds": 88.089,
+      "workspace_disk_peak_bytes": 4096
+    }
+  ],
+  "resource_usage": [
+    {
+      "elapsed_seconds": 0.016,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 0,
+      "system_cpu_seconds": 0.018,
+      "user_cpu_seconds": 0.025,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 48650000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 9052160,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.033,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 0,
+      "system_cpu_seconds": 0.028,
+      "user_cpu_seconds": 0.032,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 64573000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13447168,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.016,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 1,
+      "system_cpu_seconds": 0.02,
+      "user_cpu_seconds": 0.022,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 47007000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 9248768,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.034,
+      "max_rss_kib": 13312,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 0,
+      "system_cpu_seconds": 0.026,
+      "user_cpu_seconds": 0.034,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 65769000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13443072,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.042,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 1,
+      "system_cpu_seconds": 0.022,
+      "user_cpu_seconds": 0.039,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 67392000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13811712,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.034,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 1,
+      "system_cpu_seconds": 0.024,
+      "user_cpu_seconds": 0.037,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 66594000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13709312,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.031,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-initial",
+      "returncode": 1,
+      "system_cpu_seconds": 0.027,
+      "user_cpu_seconds": 0.03,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 62195000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 12918784,
+      "phase": "confinement-initial:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.053,
+      "max_rss_kib": 26412,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "source-requirements",
+      "returncode": 0,
+      "system_cpu_seconds": 0.034,
+      "user_cpu_seconds": 0.045,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 84910000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 27308032,
+      "phase": "source-requirements:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.064,
+      "max_rss_kib": 30520,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "source-requirements",
+      "returncode": 0,
+      "system_cpu_seconds": 0.032,
+      "user_cpu_seconds": 0.059,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 96994000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 31514624,
+      "phase": "source-requirements:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.147,
+      "max_rss_kib": 62212,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.088,
+      "user_cpu_seconds": 0.086,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 180211000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 63967232,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.386,
+      "max_rss_kib": 340216,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.218,
+      "user_cpu_seconds": 0.196,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 419120000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 348643328,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.147,
+      "max_rss_kib": 64260,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.085,
+      "user_cpu_seconds": 0.09,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 180643000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 66064384,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.381,
+      "max_rss_kib": 340296,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.208,
+      "user_cpu_seconds": 0.198,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 413318000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 348725248,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.149,
+      "max_rss_kib": 62208,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.088,
+      "user_cpu_seconds": 0.089,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 182419000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 63963136,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.388,
+      "max_rss_kib": 340228,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.213,
+      "user_cpu_seconds": 0.202,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 419536000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 348655616,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.146,
+      "max_rss_kib": 62236,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.082,
+      "user_cpu_seconds": 0.093,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 180215000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 63991808,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.387,
+      "max_rss_kib": 340244,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.214,
+      "user_cpu_seconds": 0.199,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 419036000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 348672000,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.207,
+      "max_rss_kib": 54772,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.047,
+      "user_cpu_seconds": 0.188,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 240246000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 56348672,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.102,
+      "max_rss_kib": 32804,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 1,
+      "system_cpu_seconds": 0.031,
+      "user_cpu_seconds": 0.099,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 135328000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 33853440,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.209,
+      "max_rss_kib": 54528,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 1,
+      "system_cpu_seconds": 0.053,
+      "user_cpu_seconds": 0.183,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 242331000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 56098816,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.104,
+      "max_rss_kib": 32516,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 1,
+      "system_cpu_seconds": 0.03,
+      "user_cpu_seconds": 0.102,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 136986000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 33312768,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.158,
+      "max_rss_kib": 71008,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.026,
+      "user_cpu_seconds": 0.231,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 262106000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 72974336,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.165,
+      "max_rss_kib": 71036,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.033,
+      "user_cpu_seconds": 0.23,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 268149000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 73003008,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.025,
+      "max_rss_kib": 13532,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 0,
+      "system_cpu_seconds": 0.015,
+      "user_cpu_seconds": 0.055,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 75055000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 11223040,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.049,
+      "max_rss_kib": 46464,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 1,
+      "system_cpu_seconds": 0.03,
+      "user_cpu_seconds": 0.047,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 81720000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 47841280,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.056,
+      "max_rss_kib": 46460,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 1,
+      "system_cpu_seconds": 0.022,
+      "user_cpu_seconds": 0.06,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 88579000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 47591424,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.026,
+      "max_rss_kib": 13504,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "comparator-preflight",
+      "returncode": 101,
+      "system_cpu_seconds": 0.011,
+      "user_cpu_seconds": 0.057,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 73303000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "101",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 11235328,
+      "phase": "comparator-preflight:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 1.498,
+      "max_rss_kib": 118572,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "module-resolution",
+      "returncode": 0,
+      "system_cpu_seconds": 0.405,
+      "user_cpu_seconds": 1.159,
+      "workspace_disk_peak_bytes": 802816
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 1570354000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 121679872,
+      "phase": "module-resolution:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.058,
+      "max_rss_kib": 23868,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "module-resolution",
+      "returncode": 0,
+      "system_cpu_seconds": 0.032,
+      "user_cpu_seconds": 0.053,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 90543000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 24702976,
+      "phase": "module-resolution:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 52.084,
+      "max_rss_kib": 9297632,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "trusted-cache",
+      "returncode": 0,
+      "system_cpu_seconds": 32.665,
+      "user_cpu_seconds": 61.226,
+      "workspace_disk_peak_bytes": 8551006208
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 93896897000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 9520791552,
+      "phase": "trusted-cache:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 4.411,
+      "max_rss_kib": 253688,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "trusted-cache",
+      "returncode": 0,
+      "system_cpu_seconds": 3.003,
+      "user_cpu_seconds": 4.156,
+      "workspace_disk_peak_bytes": 1609728
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 7164044000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 260038656,
+      "phase": "trusted-cache:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 1.865,
+      "max_rss_kib": 118116,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "trusted-cache",
+      "returncode": 0,
+      "system_cpu_seconds": 0.566,
+      "user_cpu_seconds": 1.269,
+      "workspace_disk_peak_bytes": 8192
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 1841147000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 120967168,
+      "phase": "trusted-cache:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.783,
+      "max_rss_kib": 172032,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "canonical-challenge",
+      "returncode": 0,
+      "system_cpu_seconds": 0.334,
+      "user_cpu_seconds": 0.609,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 949271000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 176422912,
+      "phase": "canonical-challenge:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.044,
+      "max_rss_kib": 24116,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "canonical-challenge",
+      "returncode": 0,
+      "system_cpu_seconds": 0.025,
+      "user_cpu_seconds": 0.045,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 76565000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 24956928,
+      "phase": "canonical-challenge:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.049,
+      "max_rss_kib": 23860,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "canonical-challenge",
+      "returncode": 0,
+      "system_cpu_seconds": 0.032,
+      "user_cpu_seconds": 0.043,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 81397000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 24694784,
+      "phase": "canonical-challenge:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.014,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 0,
+      "system_cpu_seconds": 0.015,
+      "user_cpu_seconds": 0.026,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 45667000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 9048064,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.031,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 0,
+      "system_cpu_seconds": 0.02,
+      "user_cpu_seconds": 0.037,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 62064000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13447168,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.014,
+      "max_rss_kib": 13512,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 1,
+      "system_cpu_seconds": 0.018,
+      "user_cpu_seconds": 0.023,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 46943000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 9056256,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.032,
+      "max_rss_kib": 13476,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 0,
+      "system_cpu_seconds": 0.018,
+      "user_cpu_seconds": 0.041,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 64624000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13705216,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.032,
+      "max_rss_kib": 13312,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 0,
+      "system_cpu_seconds": 0.021,
+      "user_cpu_seconds": 0.037,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 64433000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13443072,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 0.032,
+      "max_rss_kib": 13312,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 1,
+      "system_cpu_seconds": 0.025,
+      "user_cpu_seconds": 0.035,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 64736000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13459456,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.031,
+      "max_rss_kib": 13352,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 1,
+      "system_cpu_seconds": 0.026,
+      "user_cpu_seconds": 0.032,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 62835000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 13213696,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 0.029,
+      "max_rss_kib": 13312,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 1,
+      "phase": "confinement-final",
+      "returncode": 1,
+      "system_cpu_seconds": 0.018,
+      "user_cpu_seconds": 0.038,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 61120000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "1",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 12730368,
+      "phase": "confinement-final:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "failed",
+      "systemd_result": "exit-code"
+    },
+    {
+      "elapsed_seconds": 1.028,
+      "max_rss_kib": 79692,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "candidate-configuration",
+      "returncode": 0,
+      "system_cpu_seconds": 0.523,
+      "user_cpu_seconds": 0.558,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 1088605000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 81866752,
+      "phase": "candidate-configuration:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 1.015,
+      "max_rss_kib": 79584,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "candidate-configuration",
+      "returncode": 0,
+      "system_cpu_seconds": 0.523,
+      "user_cpu_seconds": 0.546,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 1074084000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 81756160,
+      "phase": "candidate-configuration:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 3.811,
+      "max_rss_kib": 564720,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "challenge-export",
+      "returncode": 0,
+      "system_cpu_seconds": 0.631,
+      "user_cpu_seconds": 3.207,
+      "workspace_disk_peak_bytes": 61685760
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 3844273000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 578535424,
+      "phase": "challenge-export:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 192.097,
+      "max_rss_kib": 2280860,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "solution-build",
+      "returncode": 0,
+      "system_cpu_seconds": 53.07,
+      "user_cpu_seconds": 658.612,
+      "workspace_disk_peak_bytes": 429674496
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 711689382000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 2335617024,
+      "phase": "solution-build:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 34.008,
+      "max_rss_kib": 2096352,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "solution-export",
+      "returncode": 0,
+      "system_cpu_seconds": 2.373,
+      "user_cpu_seconds": 26.505,
+      "workspace_disk_peak_bytes": 589705216
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 28885151000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 2146926592,
+      "phase": "solution-export:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 135.398,
+      "max_rss_kib": 1939248,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "comparator",
+      "returncode": 0,
+      "system_cpu_seconds": 1.296,
+      "user_cpu_seconds": 126.489,
+      "workspace_disk_peak_bytes": 12288
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 127792187000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 1985806336,
+      "phase": "comparator:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 20.132,
+      "max_rss_kib": 666140,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "second-kernel",
+      "returncode": 0,
+      "system_cpu_seconds": 0.217,
+      "user_cpu_seconds": 35.424,
+      "workspace_disk_peak_bytes": 0
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 35646524000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 682389504,
+      "phase": "second-kernel:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    },
+    {
+      "elapsed_seconds": 29.128,
+      "max_rss_kib": 922036,
+      "memory_source": "cgroup",
+      "peak_tasks_observed": 3,
+      "phase": "nanoda",
+      "returncode": 0,
+      "system_cpu_seconds": 0.639,
+      "user_cpu_seconds": 88.089,
+      "workspace_disk_peak_bytes": 4096
+    },
+    {
+      "cpu_max_applied": false,
+      "cpu_usage_nanoseconds": 88733187000,
+      "deadline_fired": false,
+      "exec_main_code": "1",
+      "exec_main_status": "0",
+      "memory_events": {
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_peak_bytes": 944181248,
+      "phase": "nanoda:cgroup",
+      "pids_events_max": 0,
+      "rlimits_applied": {
+        "FSIZE": 1099511627776,
+        "NOFILE": 65536
+      },
+      "supervisor": "cgroup",
+      "supervisor_timeout": false,
+      "systemd_active_state": "inactive",
+      "systemd_result": "success"
+    }
+  ],
+  "schema_version": 2,
+  "solution": {
+    "module": "Solution",
+    "path": "Solution.lean",
+    "sha256": "c534f6eed4fa73689ce2097845d8811d89147e1f334adbd1ca01ebc062326944"
+  },
+  "source": {
+    "bytes": 3578422,
+    "commit": "3751e724821109afaa7b18ed9098a7466267789b",
+    "repository": "cetagostini/erdos-1122-lean",
+    "repository_url": "https://github.com/cetagostini/erdos-1122-lean",
+    "tree_url": "https://github.com/cetagostini/erdos-1122-lean/tree/3751e724821109afaa7b18ed9098a7466267789b"
+  },
+  "source_requirements": {
+    "files_checked": 108,
+    "header_parser": "lean --deps-json",
+    "maximum_lines": 10000,
+    "module_required": true,
+    "schema_version": 1
+  },
+  "stage": "complete",
+  "status": "pass",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "requested_paths": {
+      "comparator_config_path": "comparator.json",
+      "formalization_metadata_path": "",
+      "project_path": ""
+    },
+    "submission_id": "preflight001"
+  },
+  "tool_digests": {
+    "bwrap": "665465bfc0fd08422b49f6382a30c4a3c528b63ccd71121ac6b6f4b640d23b5b",
+    "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+    "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+    "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+    "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+    "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+  },
+  "toolchain_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "verification_profile": {
+    "id": "palomar-standard-v1",
+    "limits": {
+      "execution_budget_seconds": 19800,
+      "file_size_max_bytes": 1099511627776,
+      "job_timeout_minutes": 350,
+      "memory_high_percent": 95,
+      "memory_max_percent": 98,
+      "minimum_host_memory_bytes": 15032385536,
+      "minimum_workspace_free_bytes": 21474836480,
+      "open_files_max": 1048576,
+      "tasks_max": 32768
+    },
+    "observed_host": {
+      "architecture": "x86_64",
+      "effective_cpus": 4.0,
+      "memory_bytes": 16760320000,
+      "memory_high_bytes": 15922304000,
+      "memory_max_bytes": 16425113600,
+      "workspace_free_bytes": 116157444096
+    },
+    "runner": {
+      "architecture": "x86_64",
+      "label": "ubuntu-24.04",
+      "provider": "github-hosted"
+    },
+    "sha256": "94fcd7906a1b6c076c0036d742e1c5add8625e49bb474818ec8924576dbf0caa",
+    "trusted_tools": {
+      "bwrap_source_tag": "v0.12.0",
+      "toolchain_floor": "v4.35.0-rc2"
+    }
+  },
+  "warnings": [],
+  "workflow_url": "https://github.com/cetagostini/erdos-1122-lean/actions/runs/52485005028",
+  "run_repository": "cetagostini/erdos-1122-lean",
+  "pipeline_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+  "execution_profile": "palomar-standard-v1"
+}

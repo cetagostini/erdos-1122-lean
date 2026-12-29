@@ -349,10 +349,11 @@ review:
   notes: >-
     AI agents reviewed the mathematical arguments, the correspondence of Lean statements to the
     written sources, and the release package. No human expert peer review has taken place.
-    A prior local Comparator run, in Lean's kernel, NanoDa and con-ron, covered the earlier
-    conditional statements only. For this version, all 104 modules needed by Solution compile
-    locally, CampaignCheck.lean checks the unconditional types and the three permitted axioms,
-    and an independent-kernel replay remains a release check.
+    At commit 3751e724821109afaa7b18ed9098a7466267789b, Lean's kernel, con-ron (--verified)
+    and NanoDa accepted the proofs of the ten unconditional statements in comparator.json.
+    See https://github.com/cetagostini/erdos-1122-lean/actions/runs/52485005028 and the archived
+    mechanical report in verification/3751e72.json. This was a Palomar preflight, not a registry
+    submission. CampaignCheck.lean checks additional types and axioms separately.
 
 acknowledgements: >-
   We credit Paul Erdős for posing the problem, Q. Gu for his proof and archived Lean development,
