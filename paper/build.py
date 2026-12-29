@@ -36,7 +36,7 @@ def supplement():
 if __name__ == "__main__":
     subprocess.run([
         "typst", "compile", "--root", ".", "--ignore-system-fonts",
-        "--pdf-standard", "a-3b", "--creation-timestamp", "1798416000",
+        "--pdf-standard", "a-3b", "--creation-timestamp", "1798502400",
         "--input", f"source-digest={supplement()}",
         "paper/erdos-1122.typ", "paper/erdos-1122.pdf",
     ], cwd=ROOT, check=True)
