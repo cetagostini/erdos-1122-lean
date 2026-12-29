@@ -4,6 +4,8 @@
 #let title = [Large descents of additive functions]
 #let repo = "https://github.com/cetagostini/erdos-1122-lean"
 #let source(path, body) = link(repo + "/blob/main/" + path, body)
+#let checked = "3751e724821109afaa7b18ed9098a7466267789b"
+#let proof(path, body) = link(repo + "/blob/" + checked + "/" + path, body)
 #let gu = "https://hexagonmath.org/pdf/2612.00417v1"
 #let earlier = "https://zenodo.org/records/22652136"
 #let goldbach = "https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos"
@@ -60,7 +62,7 @@
   #block(inset: (x: 13pt))[
     #set align(left)
     #set text(size: 10.5pt)
-    *Abstract.* A descent occurs when a function takes a smaller value at the next integer. Erdős asked whether an additive function must be a multiple of the logarithm if the proportion of descents tends to zero. Gu proved that it must. We show that it suffices for the proportion to tend to zero along a subsequence. Counting all descents gives exactly the nonnegative multiples of the logarithm. Counting only drops above a threshold, and imposing the condition for every positive threshold, gives all real multiples. For other functions we bound the frequency of descents by examining their values at primes and prime powers. Lean checks the main theorems using only its standard axioms. For Erdős's original question we also give a second, more elementary proof.
+    *Abstract.* Write down the values of an additive function in order. Gu proved that if the fraction of downward steps tends to zero, the function must be a multiple of the logarithm. We show that the fraction need only get arbitrarily close to zero at arbitrarily large cutoffs. The multiple must be nonnegative. If we count only drops larger than a threshold and repeat the test for every positive threshold, negative multiples also qualify. Lean checks both results without an analytic assumption.
   ]
   #v(5pt)
   #line(length: 100%, stroke: rule)
@@ -68,53 +70,59 @@
 
 = Introduction
 
-A real additive function obeys a rule about products: $f(a b)=f(a)+f(b)$ whenever the positive integers $a$ and $b$ have no common prime factor. A descent, by contrast, compares two neighbors: $f(n+1)<f(n)$. We study what the frequency of these descents tells us about $f$.
+The number 12 is 3 times 4. If $f$ is additive, that tells us exactly what to write at 12:
+$ f(12)=f(3)+f(4). $
+It tells us nothing directly about the next value, $f(13)$. Erdős's question concerns just such pairs of neighbors.
 
-The logarithm satisfies the product rule and never decreases. In 1946 Erdős #bib(1,15) asked whether the only real additive functions whose descents have density zero are multiples of the logarithm. Gu #bib(2) proved that they are.
+An _additive function_ assigns a real number to each positive integer. It satisfies $f(a b)=f(a)+f(b)$ whenever $a$ and $b$ have no common prime factor. That is why we split 12 into 3 and 4 rather than 2 and 6. The natural logarithm obeys this rule and never goes down.
 
-Count the descents up to $X$ and divide by $X$. Density zero means that for any tolerance, however small, this proportion stays below it from some point on. For _lower density zero_, the proportion need only fall below that tolerance at arbitrarily large values of $X$. We do not assume that it stays there.
+Count a _descent_ whenever $f(n+1)<f(n)$. In 1946 Erdős #bib(1,15) asked whether the proportion of descents can tend to zero unless $f$ is a multiple of the logarithm. Gu #bib(2) proved it cannot.
 
-*Theorem A.* An additive function has descents of lower density zero if and only if $f(n)=c log n$ for every $n≥1$, with $c≥0$.
+Take the first hundred steps, then the first thousand, and keep going. Each time, divide the number of descents by the number of steps.
 
-There is a second form of the result. Fix a positive threshold $δ$ and count only drops of more than $δ$. If these have lower density zero for _every_ $δ>0$, then $f(n)=c log n$ for some real $c$, and conversely. The cutoffs may depend on $δ$.
+For _density zero_, this fraction must eventually stay below one in a hundred, then one in a thousand, and so on for every positive tolerance. For _lower density zero_, it need only fall below each tolerance at arbitrarily large cutoffs.
 
-The difference in sign comes from a simple example. The function $-log n$ decreases at every step, but the size of the drop is $log(1+1/n)$, which tends to zero. Only finitely many drops exceed any fixed positive threshold.
+*Theorem A.* An additive function has descents of lower density zero exactly when
+$ f(n)=c log n quad "for all" n≥1, quad c≥0. $
+In particular, this weak assumption rules out even a single descent.
+
+Now count only drops larger than a threshold $δ$. If these have lower density zero for _every_ $δ>0$, then $f(n)=c log n$ for some real $c$, and conversely. Each threshold may use different cutoffs.
 
 #colbreak()
-The word _every_ is necessary. Add one half to $log n$ at each even integer. The result is additive because at most one of two coprime factors can be even. At an even step the extra half disappears, while the logarithm increases by less than half. At the next step both terms increase.
+*Why allow negative slopes?* The function $-log n$ goes down at every step. But the drop, $log(1+1/n)$, shrinks to zero. Only finitely many drops exceed any fixed positive threshold.
+
+*Why test every threshold?* Add half a unit to $log n$ at each even integer. The result is additive: at most one of two coprime factors can be even. From 2 to 3 the value falls from about 1.19 to 1.10. The extra half disappears, but the logarithm itself rises. The same thing happens at every even step.
 
 #figure(plots.bump(),
   alt: "The first sixteen differences alternate in sign. At the even steps they approach minus one half from above.",
-  caption: [Each point shows the change from $n$ to $n+1$. Half the steps are descents, but none exceeds $1/2$ in size.],
+  caption: [Eight of the first sixteen steps go down. The drops approach the dashed line but never reach half a unit. A test set at one half misses them all.],
 ) <fig-bump>
 
-Write $Δ f(n)=f(n+1)-f(n)$. For $δ≥0$, let
-$ D_(δ)(X)=hash {1≤n≤X:Δ f(n) < -δ}. $
-Thus $D=D_0$ counts all descents. The condition in the second part of Theorem A is
-$ liminf_(X→∞) frac(D_(δ)(X),X)=0 quad "for every" δ>0. $
+Write $Δ f(n)=f(n+1)-f(n)$. For $δ≥0$, let $D_(δ)(X)$ count the steps starting at $1≤n≤X$ with $Δ f(n) < -δ$. Then $D=D_0$ counts all descents.
 
-Two consequences connect the theorem to the original questions in #bib(1).
+*Corollary B.* If $D(X)/X$ tends to zero, then $f=c log$ with $c≥0$. The conclusion also holds for lower logarithmic density zero, which weights step $n$ by $1/n$.
 
-*Corollary B.* If $D(X)=o(X)$, then $f=c log$ with $c≥0$. The conclusion still holds if the descents have lower logarithmic density zero, where each integer $n$ has weight $1/n$.
+*Corollary C* (Hildebrand #bib(6)). If $Δ f(n)$ tends to zero on a set of density one, then $f=c log$.
 
-*Corollary C* (Hildebrand #bib(6)). If $Δ f(n)→0$ on a set of density one, then $f=c log$.
-
-Lean checks these results and those of §1.1 using only its standard axioms (§8). Section 9 gives a second, more elementary proof of the natural-density case of B.
+For the ideas behind the proof, see §1.2 and the examples in §7. Section 8 lists what Lean checks. Section 9 gives a second proof of the original result.
 
 #pagebreak(weak: true)
 == The test at primes
 
-Additivity lets us recover $f$ from its values on prime powers. For example, $f(12)=f(4)+f(3)$. We begin with the primes alone. For a proposed slope $c$, compare $f(p)$ with $c log p$ by forming the sum
+The split $12=3×4$ illustrates a general rule: the values at prime powers determine the whole function. Start with the primes alone. How well does a proposed logarithm $c log n$ fit them?
+
+At each prime, square the error and cap it at one. Give the result weight $1/p$, since one integer in $p$ is divisible by $p$. Add these contributions:
 $ Σ_(f)(c)=sum_p frac(min{(f(p)-c log p)^2,1},p). $
-The weight $1/p$ is the proportion of integers divisible by $p$. We cap the squared error at one, so even a large error contributes at most $1/p$. In @fig-bump, for example, the slope $c=1$ fits every prime except 2. The sum then has just one nonzero term.
 
-If the sum diverges for every slope, we can give a lower bound for the frequency of large descents.
+For the function in @fig-bump, take $c=1$. The only even prime is 2. Its error is one half, so the entire sum is one quarter times one half, or $1/8$.
 
-*Theorem E.* There is an absolute $ε_0>0$ such that if $Σ_(f)(c)=∞$ for every $c∈ℝ$, then for each $δ>0$,
-$ D_(δ)(X)>ε_0 X quad (X≥X_(0)(f,δ)). $
-Raising $δ$ may postpone the point from which the bound holds, but it does not lower $ε_0$. Changing $f$ does not lower it either, as long as every prime sum diverges. Applying the theorem to $-f$ gives the same bound for rises.
+In general, as we include more primes the running total either approaches a finite number (_converges_) or grows without bound (_diverges_).
 
-Convergence leaves a different possibility. A single prime power can still disagree with the proposed logarithm. Section 5 shows how this forces descents, even if they occur much less often than in Theorem E.
+*Theorem E.* Suppose this sum diverges for every slope. There is then an absolute fraction $ε_0>0$ such that, for every fixed $δ>0$,
+$ D_(δ)(X)>ε_0 X quad "for all sufficiently large" X. $
+The starting point can depend on the function and the threshold. The fraction cannot. Applying E to $-f$ gives the same guarantee for rises.
+
+If the sum is finite for some slope, even one wrong value at a prime power can force drops. Their frequency, however, can be much smaller.
 
 *Theorem F.* Exactly one of the following holds.
 
@@ -122,153 +130,143 @@ Convergence leaves a different possibility. A single prime power can still disag
 - *II.* Some $Σ_(f)(c)$ converges and I fails. The lower density of descents is positive, but can be arbitrarily small as $f$ varies.
 - *III.* Every $Σ_(f)(c)$ diverges. Theorem E applies.
 
-In case II, a fixed threshold may miss every descent. In case III, every fixed threshold eventually detects a positive fraction of the steps. @fig-roadmap shows how the two cases of the proof combine.
+The even steps in @fig-bump illustrate case II. In case III, no fixed threshold can hide all the drops.
 
 #figure(plots.roadmap(),
-  alt: "Two columns of boxes. Left: every prime sum diverges, leading to Section 4, Theorem E. Right: some prime sum converges, leading to Section 5, Theorem R. Both lead to Section 6, Theorems A and F.",
-  caption: [The structure of the proof.],
+  alt: "If no slope gives a finite sum, Theorem E forces frequent large drops. If a slope does, Section 5 detects any mismatch at a prime power.",
+  caption: [The prime test decides which argument to use.],
 ) <fig-roadmap>
 
 #colbreak()
-== Outline of the proof
+== Why rare drops force a logarithm
 
-Suppose first that every prime sum diverges. We argue by contradiction. If large descents are too rare, we will obtain two incompatible estimates for the spread of the same sequence.
+*When every sum diverges.* Consider a sequence that stays between $-2$ and $2$. If its upward steps add up to 10, its downward steps must add up to at least 6. Otherwise the endpoints would be more than four units apart.
 
-In a bounded sequence, the total rise and the total fall differ only by the change between the first and last terms. This change cannot exceed the width of the range. So a bound on the downward movement also controls the change in either direction.
+So for a bounded sequence, knowing how far it falls also tells us how far it can rise. Our function need not be bounded. We divide by a growing scale, subtract a fitted logarithm and cut off the result at two fixed heights. Small drops now cost very little. Even the largest drop costs at most the distance between the two heights.
 
-To use this observation we rescale $f$, subtract a logarithm and cut off values outside a fixed interval. The scale grows, so ordinary drops become small. Even a very large drop now costs at most the width of the interval. If there are few such drops, most terms are close to the average of their neighbors.
+If large drops are rare, the sequence moves little on average. Most values then lie near the average of their neighbors. But why should averages taken in different places agree?
 
-There is a difficulty: cutting off values can destroy additivity. Following Gu, we also cut off the contributions of the primes _before_ adding them. This second sequence is additive. Its short averages lie close to a common value by the estimate (MS) of §2. The two sequences agree closely enough in mean square to force the second one to have small variance.
+Cutting off the sum can destroy the product rule. Gu's idea is to cut off each prime's contribution _before_ adding. The resulting sequence stays close to the first in mean square, and its short averages cluster around one common value (§2).
 
-But we chose the scale to retain a fixed amount of variation at the primes. Section 3 explains why this variation must still be visible on the integers. Section 4 compares the bounds. Their difference gives the constant in Theorem E.
+Together these facts leave little room for the values to spread out. Yet the errors at the primes force a definite spread (§3). Section 4 shows that the two bounds are incompatible.
 
-If a prime sum converges, we use a different argument. Subtract the corresponding logarithm. For most integers we can approximate the remaining changes by keeping only finitely many prime powers. This gives a periodic sequence, so we can count changes over one period.
+*When one sum is finite.* Subtract the logarithm that gave the finite sum. If anything remains, some prime power must account for it. To see its effect, keep just a finite list of prime powers. The resulting pattern repeats.
 
-Suppose a particular prime power contributes a positive change. Pair each step with another at which that contribution stays the same and all others change sign. The average of the two changes is exactly the contribution we kept. At least one of the two must be as large as that average. Reversing the steps gives the other sign. Section 5 shows that the omitted primes cannot erase this effect.
+Pair two steps so that the chosen prime makes the same contribution to both, while the other contributions cancel. For example, a rise of one might be partly offset by a loss of half a unit. On the other step the same half unit helps instead. The average rise is still one. Section 5 constructs these pairs and shows why the omitted terms cannot hide them all.
 
 #pagebreak(weak: true)
 = Short averages
 
-The next two estimates concern the same sum over prime divisors. We use both in §4, and Appendices A and B give the proofs. All logarithms are natural, and $p,q$ denote primes.
-
-Assign a real number $v_p$ to each prime $p≤X$. Let
-$ z_(v)(n)=sum_(p divides n,p≤X) v_p, quad μ_v=sum_(p≤X) v_p/p. $
-We count each prime once, so $z_(v)(12)=v_2+v_3$ for $X≥3$. Such a function is called _strongly additive_. For instance, assigning weight one to each prime counts the distinct prime divisors. Since $p$ occurs once every $p$ integers, its average contribution is close to $v_p/p$. Summing these contributions explains the choice of center $μ_v$.
-
-Write $𝔼_X F=X^(-1) sum_(1≤n≤X) F(n)$. The average of $F$ over the $H$ integers ending at $n$ is
-$ A_H F(n)=1/H sum_(0≤j<H) F(n-j) quad (n≥H). $
-
-Single values of $z_v$ jump around, but its short averages stay close to the center. @fig-shortavg shows this for the number of distinct prime factors. We need a bound on the _square_ of the distance, since we will compare variances.
+Count the distinct prime factors of each integer. The counts at 10, 11 and 12 are 2, 1 and 2. Their average is $5/3$. Sliding a longer window along the list smooths out much of the jumping.
 
 #figure(plots.shortavg(),
-  alt: "Dots at heights zero to three show the number of distinct prime factors of n up to one hundred. A jagged line of averages over the last ten integers rises slowly from about one to about two, close to a dashed center line at about 1.8.",
-  caption: [The number of distinct prime factors $ω(n)$ (dots), its averages over the last ten integers (line) and the center $sum_(p≤100)1\/p≈1.8$ (dashed). Their mean squared distance from the center is about a tenth of that of single values.],
+  alt: "The counts jump between zero and three. Their ten-term averages stay closer to the dashed line near 1.8.",
+  caption: [Each dot counts the distinct prime factors of one integer. The line averages the last ten counts. In this example averaging cuts the mean squared distance from the dashed line to about a tenth.],
 ) <fig-shortavg>
 
-*Short-interval estimate (MS).* Fix $Λ,V≥0$ and $η>0$. For every sufficiently large integer $H$ there exists $X_0$ such that, for all $X≥X_0$ and all $|v_p|≤Λ$ with $sum_(p≤X) v_p^2/p≤V$,
-$ 1/X sum_(H≤n≤X) abs(A_H z_(v)(n)-μ_v)^2≤η. $
+Give each prime $p≤X$ a value $v_p$. Count each prime divisor once. For $X≥3$, this gives $z_(v)(12)=v_2+v_3$, even though 2 occurs twice. The sum and its center are
+$ z_(v)(n)=sum_(p divides n,p≤X) v_p, quad μ_v=sum_(p≤X) v_p/p. $
+Such a sum is _strongly additive_. The center comes from the frequency $1/p$ of multiples of $p$.
 
-The order of choice matters. The length $H$ depends only on the two bounds and the accuracy, not on $X$ or on the values $v_p$. This is what lets one constant serve every function in Theorem E.
+*Short-interval estimate (MS).* Fix bounds on $|v_p|$ and $sum_(p≤X) v_p^2/p$. Choose a positive tolerance. For every sufficiently large window length $H$, the mean squared distance of the moving averages from $μ_v$ is at most that tolerance once $X$ is large enough. The same cutoffs work for all allowed weights.
 
-Appendix A proves (MS) in two ways: from Mangerel's theorem #bib(3), and from one good length proved in Lean by luo-xiaohui #bib(16), following Gu #bib(2).
+Lean starts with _one_ good length, proved by luo-xiaohui #bib(16) following Gu #bib(2). The three numbers after 8 are also the three ending at 11. This change of viewpoint lets us take blocks from the right.
+
+#figure(plots.windows(),
+  alt: "The integers 1 through 11. The last two blocks have length three. The first five terms form the remainder.",
+  caption: [If the good length were 3, we could remove two blocks from 11 terms. We leave 5, since a block ending at 5 is too close to the start for the estimate.],
+) <fig-windows>
+
+The remainder has less than twice the good length. Its share shrinks as the window grows. Appendix A gives the exact bound and a second derivation from Mangerel's theorem #bib(3).
 
 #colbreak()
 = A lower bound for the variance
 
-We measure the spread of $z_v$ by its mean squared distance from $μ_v$. If divisibility by different primes were independent, the variance would be
-$ norm(v)^2=sum_(p≤X) v_p^2 w_p, quad w_p=frac(1-1/p,p). $
-Indeed, the indicator of divisibility by $p$ has variance $w_p$ in this model.
+The moving averages can stay near the center even when individual values are far from it. We measure the spread of those values by the mean squared distance of $z_v$ from $μ_v$.
 
-For integers up to $X$, two distinct primes cannot occur together if their product exceeds $X$. For example, up to 30 the primes 5 and 7 each occur, but no integer contains both.
+Suppose divisibility by different primes were independent. Each prime would contribute its own variance to the total. For 5 and 7 this model predicts that one integer in 35 is divisible by both.
+
+Up to 30 we see multiples of 5 and multiples of 7, but no multiple of both. The same problem arises for every pair of distinct primes whose product exceeds the cutoff.
 
 #figure(plots.kernel(),
   alt: "Rows and columns are primes up to thirty. Pairs with product greater than thirty form a staircase in the large-prime corner.",
   caption: [Pairs of primes at $X=30$. The region $p q>30$ accounts for the main correction to independence. Lemma 3.1 treats the diagonal separately.],
 ) <fig-kernel>
 
-The missing pairs can cancel almost all of the predicted variance for weights proportional to $log p$. To see why the logarithm is special, note that the sum of $log p$ over the distinct primes dividing $n$ equals $log n$ when $n$ is squarefree. Thus very different sets of prime divisors can give nearly the same sum when their products are close.
+For logarithmic weights the missing pairs can cancel almost all the predicted variance. Compare 29 and 30. One is prime and the other has three prime factors. Yet the weights for 30 add up to
+$ log 2+log 3+log 5=log 30, $
+nearly the same as $log 29$. This identity works for every integer with no repeated prime factor.
 
-We measure the part of $v$ along $λ_p=log p$ using the weighted inner product $chevron.l v,λ chevron.r=sum_(p≤X) v_p λ_p w_p$. Away from that direction, a fixed fraction of the variance survives.
+*Theorem 3.4* (cf. Hildebrand #bib(10), Lemma 1). For uniformly bounded weights, the mean square is at least a fraction of the independent prediction, less the contribution along the logarithm and an error tending uniformly to zero.
 
-*Theorem 3.4* (cf. Hildebrand #bib(10), Lemma 1). For fixed $K≥1$, uniformly for $|v_p|≤K$,
-$ 𝔼_X abs(z_v-μ_v)^2 &≥ (1-σ) norm(v)^2 \
-                      &quad - (chevron.l v,λ chevron.r^2)/norm(λ)^2 - o(1), $
-where $σ=σ(X)$ tends to $sqrt(π^2/6-1)<1$. In §4 the choice of slope makes the subtracted term small.
-= Proof of Theorem E
+Appendix B gives the precise inequality. The fraction tends to $1-sqrt(π^2/6-1)$. Lean proves the weaker eventual fraction $1/20$, which suffices. In the next section we fit a logarithm first, so that little of the remaining error points in this direction.
 
-Fix $δ>0$ and suppose every $Σ_(f)(c)$ diverges. Suppose also that drops larger than $δ$ are rare along some sequence of cutoffs. We bound the variance of one sequence from above and from below, and the two bounds collide (@fig-budget). The steps are: choose a scale, cut off large values in two ways, and compare. Appendix D gives the routine details.
+#pagebreak(weak: true)
+= Why large drops must occur
+
+Assume every prime sum diverges. Fix a threshold $δ>0$. We prove Theorem E by asking how much spread would remain if too few drops crossed this threshold. Appendices C and D give the estimates.
 
 == Choosing the scale
 
-Divide $f$ by a scale $s>0$ and fit a logarithm at the primes, as in §1.1. Following Gu #bib(2), we take the slope $c$ that minimizes
-$ Φ_(X,s)(c)=c^2+sum_(p≤X) frac(min{(f(p)/s-c log p)^2,1},p). $
-The term $c^2$ keeps the slope bounded. Let $W_(X)(s)$ be the minimum. It does not increase with $s$, and it tends to $0$ as $s→∞$. For fixed $s$ it tends to infinity with $X$, because every prime sum diverges.
-
-Fix a level $0<M<1/4$. For each large $X$ choose the scale $s_X$ with $W_(X)(s_X)=M$, a best slope $c_X$ and the errors
+If we divide by too large a number, we can make every error look small. Following Gu #bib(2), we adjust the scale $s_X$ so that even the best fit at primes up to $X$ leaves a prescribed small error $M$, including a penalty for the slope. Write the best slope as $c_X$ and the remaining errors as
 $ u_p=f(p)/s_X-c_X log p. $
-Then $s_X→∞$ and $c_X→0$. At the minimum,
-$ sum_(p≤X) frac(min{u_p^2,1},p) &= M-c_X^2, \
-  sum_(p≤X, abs(u_p)<1) frac(u_p log p,p) &= c_X. $
-The first identity says that the primes keep a fixed amount of error. The second is the condition for a minimum. It says that little of this error points along the logarithm.
+As $X$ grows, $s_X$ tends to infinity and $c_X$ tends to zero. The choice of slope also limits how much of the error can look like a logarithm (D.1).
 
 == Two ways to cut off
 
-Let $φ_(K)(t)$ equal $t$ on $[-K,K]$ and the nearer endpoint outside, where $K≥2$. By the first identity, the primes with $|u_p|>1$ form a set $T$ with $sum_(p∈T)1/p≤M$. Center the other errors at $a=sum_(p≤X,p∉T) u_p/p$, and put $v_p=φ_(K)(u_p)$, $z=z_v$ and $μ=μ_v$. We compare
+To _clip_ a number, keep it between $-K$ and $K$ by replacing anything outside by the nearer endpoint. Write $φ_K$ for this operation. Let $a$ be the prime center of the errors of size at most one.
+
+For $G$, subtract the fitted logarithm and $a$ from the rescaled value, then clip. For $Z$, clip each prime error separately, sum over distinct prime divisors, then subtract $a$. With $v_p=φ_(K)(u_p)$ and $z=z_v$,
 $ G(n)&=φ_(K)(f(n)/s_X-c_X log n-a), \
   Z(n)&=z(n)-a. $
-$G$ cuts off the whole value. It is bounded, so descents control its movement. $Z$ cuts off the error of each prime before adding. It is a strongly additive function minus a constant, so §§2–3 apply to it.
 
-== Comparing the two
+#figure(plots.clipping(),
+  alt: "Adding three and minus two before clipping gives one. Clipping each to the range from minus two to two first gives two minus two, or zero.",
+  caption: [Two distinct primes, errors 3 and $-2$, clip limit 2 and center 0. The order changes the answer.],
+) <fig-clipping>
 
-Clipping before or after adding can give different values. Take $K=2$, $a=0$ and $n=p q$ with $u_p=3$ and $u_q=-2$. Then $G(n)=1$, but $Z(n)=2-2=0$. Gu's comparison #bib(2), Lemma 5.1, shows that the two sequences are close in mean square:
-$ limsup_X 𝔼_X abs(G-Z)^2 ≤ C_1 B, $
-where
-$ B=M/K^2+M^2 log(2/M)+K^2 M^2. $
-The three terms come from integers with no prime factor in $T$, with one, and with several. Appendix C gives the proof. Taking $K$ large and then $M$ small makes $B$ a small fraction of $M$.
+== How close are they?
 
+$G$ is bounded, so we can control its movement. $Z$ is a strongly additive sum minus a constant, so §§2–3 apply. To use both facts we must control the difference between them.
+
+Gu's comparison #bib(2), Lemma 5.1, does this in mean square. Appendix C counts how many prime divisors have errors larger than one in magnitude: none, one or several. Taking $K$ large and then $M$ small makes the mean squared difference a small fraction of $M$ for large $X$.
+
+#colbreak()
 == Rare drops keep $G$ steady
 
-$G$ stays in $[-K,K]$. In such a sequence the total rise and the total fall differ by at most $2K$, so a bound on the falls bounds all movement. After rescaling, a drop not counted by $D_(δ)(X)$ is at most $δ/s_X$, and the logarithm adds at most $|c_X|log(1+1/n)$. A counted drop costs at most $2K$. So the total variation of $G$ up to $X$ is at most
-$ 2K+4K D_(δ)(X)+2δ X/s_X+2|c_X|log X. $
-The last two terms are $o(X)$, since $s_X→∞$.
+Between $-K$ and $K$ a drop costs at most $2K$. The drops we do not count cost at most $δ/s_X$ each before the logarithmic correction. That correction contributes at most $|c_X|log X$ in total.
 
-Over $H$ consecutive steps, $G$ moves by at most the variation in that stretch, and never by more than $2K$. So the square of the move is at most $2K$ times that variation. Each step lies in at most $H$ stretches, so
-$ 1/X sum_(H≤n≤X) abs(G-A_H G)^2 ≤ 8K^2 H frac(D_(δ)(X),X)+o(1). $
-When large drops are rare, $G$ stays close to its short averages.
+As in §1.2, a bound on falls also bounds rises. If a short stretch has little movement, the last value is close to the average of that stretch. Each step belongs to at most $H$ stretches of length $H$. This bounds the mean square distance between $G$ and its moving average in terms of the proportion of counted drops (D.2).
 
-== Upper bound for the variance
+== How little spread is possible?
 
-Split the distance of $z$ from its center into four pieces. For $H≤n≤X$ the shift $a$ cancels in
-$ z-μ = & (Z-G)+(G-A_H G) \
-        & +A_(H)(G-Z)+(A_H z-μ). $
-The comparison of §4.3 controls the first and third pieces, and §4.4 the second. The last is the error in (MS), which applies because $|v_p|≤K$ and $sum_(p≤X) v_p^2/p≤K^2 M$. Suppose $D_(δ)(X_j)≤ε X_j$ along a sequence $X_j→∞$. Then
-$ limsup_j 𝔼_(X_j) abs(z-μ)^2 ≤ 8C_1 B+32K^2 H ε+4η, $
-where $η$ is the accuracy in (MS). Only the middle term depends on the descents.
+Start at $Z(n)$. Move to $G(n)$, replace it by its short average, then switch back to the short average of $Z$. The first and last moves cost little by §4.3. The middle move costs little if drops are rare.
 
-== Lower bound for the variance
+By (MS) the last average lies close in mean square to the common center $μ_v-a$. Adding the four errors bounds the spread of $z$ around $μ_v$ from above.
 
-Theorem 3.4 bounds the variance from below by $(1-σ)norm(v)^2$, minus the squared part of $v$ along the logarithm. Clipping keeps small errors, since $|φ_(K)(u)|≥min{|u|,1}$. So the first identity of §4.1 gives $norm(v)^2≥(M-c_X^2)\/2$. The second identity makes the part along the logarithm small: its square is at most $2K^2 M^2$ in the limit. With $κ=1-limsup_X σ>0$,
-$ liminf_X 𝔼_X abs(z-μ)^2 ≥ κ M/2-2K^2 M^2. $
-This is why we chose the slope by minimizing in §4.1.
+== How much spread is necessary?
 
-== Choice of parameters
+Clipping leaves the small prime errors intact. Even the large ones retain at least one unit of magnitude. The choice of slope in §4.1 makes the logarithmic correction in Theorem 3.4 small. So the prime errors still force a positive amount of spread (D.3).
 
-Choose $K$ large, then $M$ small, then the length $H$ from (MS) with $η=κ M\/128$; Appendix D gives the exact conditions. Finally put
-$ ε_0=frac(κ M,1024 K^2 H). $
-Suppose that $D_(δ)(X)≤2ε_0 X$ for arbitrarily large $X$. Then the upper bound is at most $11κ M\/32$, while the lower bound is at least $12κ M\/32$ (@fig-budget). This contradiction proves Theorem E. The choices of $K$, $M$ and $H$ do not depend on $f$ or $δ$, so neither does $ε_0$.#square
+== The contradiction
+
+Put $κ=1-sqrt(π^2/6-1)$. Choose $K$ large, then $M$ small, then $H$ by (MS). The estimates in D.4 give an absolute $ε_0>0$. If $D_(δ)(X)≤2ε_0 X$ at arbitrarily large cutoffs, the same mean square would have incompatible limiting bounds:
 
 #figure(plots.budget(),
-  alt: "Two horizontal bars. The upper bar is split into segments of length eight, two and one, ending at eleven. The lower bar has length twelve.",
-  caption: [The bounds of §4.7 in units of $κ M\/32$. If large drops are rare, the cutoff error, the drops and (MS) allow at most 11 units of variance. The primes force at least 12.],
+  alt: "The upper bound is eight units for clipping, two for the drops and one for short averages, for a total of eleven. The lower bound is twelve.",
+  caption: [Each unit is $κ M\/32$. The upper bound allows at most 11 units. The prime errors require at least 12.],
 ) <fig-budget>
 
-*Remark (variable thresholds).* The estimate in §4.4 needs only $δ/s_X→0$. So for any nonnegative $δ_X=o(s_X)$ we get $D_(δ_X)(X)>ε_0 X$ for all large $X$. The scale $s_X$ depends on $f$. This extension is not part of the formal comparison.
+Thus $D_(δ)(X)>ε_0 X$ eventually. The choices of $K,M,H$ and $ε_0$ do not depend on $f$ or $δ$.#square
 
-= Rigidity in the convergent case
+*Variable thresholds.* The same bound holds for nonnegative $δ_X$ with $δ_X/s_X→0$. The scale depends on $f$. This extension is not formalized.
 
-Suppose $Σ_(f)(c)<∞$ and put $g=f-c log$. If $g$ is nonzero, it must be nonzero at some prime power, since every integer is a product of coprime prime powers. This discrepancy forces both rises and descents.
+#pagebreak(weak: true)
+= How one prime power forces drops
 
-*Theorem R.* If drops larger than $δ$ have lower density zero for every $δ>0$, then $f=c log$ with this same $c$.
+Now suppose the sum is finite at slope $c$. Subtract that logarithm: $g=f-c log$. If $g$ is nonzero, some prime power must have a nonzero value.
+
+*Theorem R.* Suppose $Σ_(f)(c)$ is finite. If drops larger than $δ$ have lower density zero for every $δ>0$, then $f=c log$ with this same $c$.
 
 This also follows from the difference law #bib(1,6). Counting residues gives a sharper statement.
 
@@ -276,15 +274,24 @@ This also follows from the difference law #bib(1,6). Counting residues gives a s
 $ frac(p-1,2p^(j+1)). $
 Pairing residue classes gives the factor $1/2$ (cf. #bib(6,13)). Section 7 gives equality.
 
+#figure(plots.partners(),
+  alt: "On the steps from five to six and fourteen to fifteen, the contribution from three rises by one. The parity contribution rises by half on one step and falls by half on the other.",
+  caption: [Give one point for a multiple of 3 but not 9, and half a point for an even number. Both steps gain one point from 3. Parity adds half a point to the first step and takes it from the second.],
+) <fig-partners>
+
 == Periodic approximation
 
-Choose integers $y≥p$, $k>j$. For $q≤y$ prime, let $q^l$ be the highest power dividing $n$. Keep $L_(q)(n)=g(q^l)$ if $l<k$, and put zero otherwise. This depends only on $n$ modulo $q^k$. Write
+For the rule in @fig-partners we only need the remainders after division by 9 and by 2. Those remainders repeat every 18 steps.
+
+For a general $g$, choose integers $y≥p$, $k>j$. For each prime $q≤y$, let $q^l$ be its highest power dividing $n$. Keep $L_(q)(n)=g(q^l)$ if $l<k$, and put zero otherwise. This depends only on the remainder modulo $q^k$. The pattern repeats with period $W$, where
 $ W=product_(q≤y) q^k, quad L=sum_(q≤y)L_q, quad R=g-L. $
 Reflection replaces the step $(n,n+1)$ by $(-n-1,-n)$. Changing signs preserves divisibility, so this swaps the two values of each $L_q$ and reverses the change.
 
 == Reflection in residue classes
 
-Consider steps where $p^j$ divides $n+1$ but $p^(j+1)$ does not. Their proportion is $1/p^j-1/p^(j+1)$. Since $p$ cannot divide $n$, the change at $p$ is $g(p^j)$.
+Take $p=y=3$ and $k=2$, so $W=36$. Why pair 5 with 14? They agree modulo 9, and $5+14+1=20$ is divisible by 4. Thus 14 is the reflection of 5 modulo 4. The model omits the half point at multiples of 4, but neither step in @fig-partners touches one.
+
+Take steps where $p^j$ divides $n+1$ but $p^(j+1)$ does not. Their proportion is $1/p^j-1/p^(j+1)$. Since $p$ cannot divide $n$, the change at $p$ is $g(p^j)$.
 
 Keep $n$ fixed modulo $p^k$ and replace it by $-1-n$ modulo every other $q^k$ in $W$. The Chinese remainder theorem gives a unique partner $ι n$ modulo $W$. Pairing twice returns to $n$. All other primes cancel, so
 $ Δ L(n)+Δ L(ι n)=2 g(p^j). $
@@ -300,35 +307,37 @@ Take $η=(a-δ)/3$. For large $n$ the change of $c log n$ is smaller than $η$. 
 
 Suppose drops above each positive threshold have lower density zero. Theorem E rules out divergence at every slope. For a slope where the sum converges, Theorem R gives $f=c log$. Conversely $c log(1+1/n)→0$, so each positive threshold is exceeded only finitely often. Counting all descents excludes exactly the negative slopes. This proves A.
 
-For F, divergence gives case III. Otherwise A separates case I from case II. Section 7 shows why case II has no uniform positive bound.
+For F, divergence at every slope gives case III. Otherwise A separates cases I and II. Section 7 shows why case II has no uniform positive bound.
 
 *Corollaries B and C.* Let $A$ be the set of descents. If $D(t)≥b t$ eventually, partial summation gives
 $ sum_(n≤X,n∈A) 1/n &= D(X)/X+integral_1^X D(t)/t^2 dif t \
                      &≥ b log X-O(1). $
 Divide by $log X$ and take lower limits. The lower logarithmic density is at least the lower natural density, so A gives B. In C, all but finitely many drops above any fixed positive threshold lie outside the given set of density one. Apply A again.#square
 
+#pagebreak(weak: true)
 = Sharpness and examples
 
 *Small positive densities.* Replace the even numbers in @fig-bump by the multiples of a prime $p$. Add $t>log(1+1/p)$ at those multiples:
 $ f(n)=log n+t bold(1)_(p divides n). $
-The extra $t$ disappears precisely at steps starting at a multiple of $p$. The logarithm recovers part of this loss, so each drop is smaller than $t$. Thus the descent density is $1/p$, yet $D_(t)(X)=0$. Only $p$ contributes to $Σ_(f)(1)$. Taking $p$ large proves the assertion in case II. For a related completely additive example see Mangerel #bib(3), §1.2.1.
+With $p=101$ and $t=1/2$, there is just one drop every 101 steps. In general the extra $t$ disappears at each multiple of $p$. The rising logarithm recovers part of this loss, so the density of descents is $1/p$ but none exceeds $t$. Only $p$ contributes to $Σ_(f)(1)$. Taking $p$ large proves the claim in case II. For a related completely additive example see Mangerel #bib(3), §1.2.1.
 
 *Equality in the local bound.* Take $c=0$ and
 $ f(n)=bold(1)_(3∥ n)+1/2 bold(1)_(2 divides n). $
-The first term is one at multiples of 3 that are not multiples of 9. The second adds half at even integers. Here $f(3)=1$ and the prime sum converges. A change exceeds $3/4$ in size only when the two terms change in the same direction (@fig-period).
+Give one point to multiples of 3 that are not multiples of 9. Give half a point to even numbers. Here $f(3)=1$ and the prime sum converges. A change exceeds $3/4$ in size only when the two contributions move together. Compare the two steps in @fig-partners with the full period below.
 
 #figure(plots.period(),
   alt: "Over one period of eighteen steps there are jumps of three halves at five and eleven, drops of three halves at six and twelve, and fourteen changes of magnitude one half.",
-  caption: [The rises at $5,11$ and drops at $6,12$ give density $2/18=1/9$ in each direction, exactly the bound in §5 for $p=3$, $j=1$.],
+  caption: [At threshold $3/4$ we count only the rises at $5,11$ and the drops at $6,12$. Each density is $2/18=1/9$, exactly the bound in §5 for $p=3$, $j=1$. The same holds for $1/2≤δ<1$.],
 ) <fig-period>
 
 *Dependence on $f$.* Count only the distinct prime factors above $Y≥2$. Each prime sum diverges since its capped numerator is eventually one, yet $D(Y)=0$. Thus the cutoff in Theorem E must depend on $f$.
 
-= Formalization in Lean 4
+#colbreak()
+= What Lean checks
 
-Lean proves (MS), Theorems A, E, F and R, and Corollaries B and C. No analytic result is assumed. For (MS) Lean follows the second route in Appendix A, from one good length to every length; Mangerel's theorem is neither assumed nor proved. The argument of §9 is not formalized.
+Lean checks a proof for all inputs, not a sample of numerical cases. It proves (MS), Theorems A, E, F and R, and Corollaries B and C. For (MS) it uses the blocks in @fig-windows. It neither assumes nor proves Mangerel's theorem.
 
-The #source("Challenge.lean")[statement file] imports only Mathlib. The #source("Solution.lean")[solution] imports #source("Erdos1122/MainTheorems.lean")[the proofs]. The ten declarations are in `Erdos1122.Main`.
+The #proof("Challenge.lean")[statement file] imports only Mathlib. The #proof("Solution.lean")[solution] imports #proof("Erdos1122/MainTheorems.lean")[the proofs]. The ten declarations are in `Erdos1122.Main`.
 
 #block[
   #set text(size: 9pt)
@@ -355,35 +364,32 @@ The proof of R in Lean uses reflection but does not give the sharp factor in §5
 
 Of 103 modules, 51 come from Gu's archive, including the fourth-moment proof, and three others adapt his code. The 25 modules in `Intervals/` port the good-length estimate of #bib(16) and its analytic inputs; they hold 73% of the lines. Two short modules reverse and subdivide the averages.
 
-All 104 modules needed by the solution compile with Lean 4.37.1. The ten proofs use only `propext`, `Classical.choice` and `Quot.sound`, the axioms the comparison permits. An independent-kernel replay of this version remains a release check. These checks test the implications, not the exposition or priority.
+The #link(repo + "/actions/runs/52485005028")[Palomar preflight] for #link(repo + "/tree/" + checked)[commit `3751e72`] passed. Lean 4.37.1, con-ron and NanoDa accepted all ten proofs with only `propext`, `Classical.choice` and `Quot.sound` permitted. This checks the formal implications, not the exposition or priority.
 
+#pagebreak(weak: true)
 = A second proof for natural density
 
-Both proofs of (MS) rest on deep estimates for short intervals. For Erdős's original question there is a more elementary route. It uses one feature of natural density: if descents have density zero, they are rare at _every_ large cutoff, not only along a sequence. Lean does not check this argument. Appendix E gives the details.
+In Erdős's natural-density question, descents are rare at _every_ large cutoff. That lets us shorten the list repeatedly. Lower density zero alone gives no such guarantee. This argument avoids (MS). Appendix E gives the details. Lean does not check it.
 
-Suppose $D(X)=o(X)$ and every $Σ_(f)(c)$ diverges. Fix the scale $s_X$, slope $c_X$ and errors $u_p$ of §4.1 at one large $X$. For a real offset $a$ let
+Suppose $D(X)=o(X)$ and every prime sum diverges. Freeze the scale, slope and prime errors of §4.1 at one large $X$. Allow the center $a$ to move:
 $ G_(a)(n)=φ_(K)(f(n)/s_X-c_X log n-a). $
-Write $"Var"_Y$ for the variance over $1≤n≤Y$. With $K$ and $M$ as in §4.7, at the offset of §4.2, the comparison in §4.3 and the lower bound in §4.6 give $"Var"_X G_a≥κ M\/8-o(1)$. Neither step uses (MS). We show that this variance cannot persist.
+At the original center the variance is at least $κ M\/8-o(1)$ by §§4.3 and 4.6. We show that this much spread cannot persist.
 
-*Small primes and slowly varying sequences.* With the scale fixed, $G_a$ falls by more than $|c_X|log(1+1/n)$ only at descents. So its total variation up to $Y$ is $o(Y)$, for all $Y$ between $X^β$ and $X$, where $β>0$ is fixed. A sequence that moves so little hardly notices divisibility by small primes. Take a range of primes $p≤Y^(1\/4)$ whose weights $1/p$ add up to a bounded amount. The primes in it on whose multiples the mean or mean square of $G_a$ changes noticeably carry little total weight. This holds because every $p$ consecutive integers contain exactly one multiple of $p$, and because different small primes behave almost independently by the Chinese remainder theorem. A single prime can still be an exception.
-
-*Moving down by one prime.* If $p$ divides $n=p m$ but not $m$, then $f(n)=f(p)+f(m)$, and so
+*Keep every $p$th entry.* For example, take just the multiples of 5. Dividing their indices by 5 leaves a list about a fifth as long. The product rule applies except at multiples of 25. For any prime $p$, if $p$ does not divide $m$, then
 $ G_(a)(p m)=G_(a-u_p)(m). $
-Thus $G_a$ on the multiples of $p$ up to $Y$ looks like $G_(a-u_p)$ on all integers up to $Y\/p$, with a new offset. The primes between $Y^(1\/8)$ and $Y^(1\/4)$ carry a fixed weight, so one of them makes both the mean and the mean square on its multiples nearly match. For that $p$,
-$ "Var"_(Y\/p) G_(a-u_p)="Var"_Y G_a+o(1). $
-The variance survives at the smaller cutoff.
 
-*A quiet range of primes.* Repeating the move lowers the cutoff step by step, each time to between $Y^(3\/4)$ and $Y^(7\/8)$. At every eleventh cutoff $Y$, the primes in $(Y^(1\/4),Y]$ form a range that does not overlap the others (@fig-cutoffs). All primes together carry capped error at most $M$. So among $k$ such ranges, one carries at most $M\/k$.
+We cannot insist on 5. We need a prime for which the selected entries have nearly the same mean _and_ mean square as the full list. Then the variance hardly changes. Because the list moves little on average, counting multiples gives such a prime $Y^(1\/8)<p≤Y^(1\/4)$ at each cutoff $Y$ we use (E.2–3). At most a fraction $1/p$ of the selected entries have $p$ dividing $m$.
 
 #figure(plots.cutoffs(),
-  alt: "A horizontal axis with many small ticks for successive cutoffs. Three colored bars above it, for the first, twelfth and twenty-third cutoffs, cover disjoint stretches.",
-  caption: [Each move replaces $Y$ by $Y\/p$ with $Y^(1\/8)<p≤Y^(1\/4)$. Ticks show the slowest possible moves. Since $(7\/8)^(11)<1\/4$, the ranges $(Y^(1\/4),Y]$ at every eleventh cutoff are disjoint.],
+  alt: "The ranges of large primes at the initial cutoff and after eleven and twenty-two moves are disjoint.",
+  caption: [Each step reduces $Y$ to $Y/p$. Even at the slowest rate, after 11 moves the new cutoff is below the old $Y^(1\/4)$. No prime appears in two colored ranges.],
 ) <fig-cutoffs>
 
-*The contradiction.* At that cutoff, $G_a$ is essentially a clipped sum of the errors at the prime factors of $n$. The part from small primes does not correlate with $G_a$, by the first step. The quiet range carries little error, and primes with $|u_p|>1$ are rare. Appendix E turns this into $"Var"_Y G_a≤κ M\/32+o(1)$ when $M$ is small and $k$ is large. This contradicts the lower bound $κ M\/8$.
+The ranges share a total capped error of at most $M$. Among $k$ disjoint ranges, one carries at most $M/k$. There the smaller primes have little correlation with $G_a$, and the larger ones carry little error. For small $M$ and large fixed $k$, E.5 bounds the variance by $κ M\/32+o(1)$, contradicting the starting bound.
 
-So some $Σ_(f)(c)$ converges. Drops larger than any $δ>0$ are descents, so Theorem R gives $f=c log$. A negative multiple of the logarithm descends at every step, hence $c≥0$.#square
+So some prime sum converges. Theorem R gives $f=c log$, since large drops are descents. A negative slope descends at every step, so $c≥0$.#square
 
+#colbreak()
 = Sources, authorship and review
 
 #block[
@@ -405,6 +411,7 @@ So some $Σ_(f)(c)$ converges. Drops larger than any $δ>0$ are descents, so The
   Claude Opus 5.5 and GPT-6.2 Sol produced and reviewed the initial development. GPT-6.1 Terra audited the process. GPT-6.3 Astra led the publication revision, including the local bound. A later round, run with GPT-6.3 Astra and GPT-6.2 Sol, added §9, the port of #bib(16) and the two window lemmas. Claude Opus 5.5 brought these results into this paper. Most Lean lines come from #bib(16), whose commits name no model; #bib(18) credits an unnamed OpenAI model. The #source("formalization.yaml")[metadata] records the roles and limitations.
 ]
 
+#pagebreak(weak: true)
 #heading(numbering: none)[References]
 #block[
   #set text(size: 10.1pt)
@@ -422,6 +429,8 @@ So some $Σ_(f)(c)$ converges. Drops larger than any $δ>0$ are descents, so The
   + A. Hildebrand. #link("https://doi.org/10.1007/BF01214818")[An asymptotic formula for the variance of an additive function]. _Math. Z._ *183* (1983), 145–170.
   + J. Kubilius. #link("https://doi.org/10.1007/BF00968593")[Estimating the second central moment for strongly additive arithmetic functions]. _Lithuanian Math. J._ *23* (1983), 61–69.
   + J. Kubilius. #link("https://doi.org/10.1007/BF00966361")[Estimating the second central moment for any additive arithmetic functions]. _Lithuanian Math. J._ *23* (1984), 183–189.
+  #colbreak()
+  #set enum(start: 13)
   + Plasma AI. #link("https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/problems/arithmetic_functions/E1122/claims/evidence/verify/whole_claim/report.md")[Adversarial review of Problem 1122]. GPT-6 review of Gu's written proof, 22 December 2026.
   + The Formal Conjectures Authors. #link("https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1122.lean")[Problem 1122] and #link("https://github.com/google-deepmind/formal-conjectures/blob/4266d98adf3e3ffbebdf6ae441395ca64205cc0a/FormalConjecturesForMathlib/Data/Set/Density.lean")[density definitions], Google DeepMind, Apache-2.0.
   + T. F. Bloom. #link("https://www.erdosproblems.com/1122")[Erdős Problem 1122]. Accessed 28 December 2026.
@@ -447,4 +456,4 @@ So some $Σ_(f)(c)$ converges. Drops larger than any $δ>0$ are descents, so The
 
 #pdf.attach("/erdos-1122-lean.zip", read("/.lake/paper/erdos-1122-lean.zip", encoding: none),
   mime-type: "application/zip", relationship: "supplement",
-  description: "Lean project, verification workflow, licences and Typst paper sources")
+  description: "Lean project, verification workflow and report, licences and Typst paper sources")
