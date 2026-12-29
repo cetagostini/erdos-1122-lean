@@ -54,8 +54,7 @@ to `Erdos1122/` in the archive.
 
 `Challenge.lean` also restates Gu's definitions that its statements use: `backwardWindowAverage` from `Variation`,
 `shortIntervalMoment` from `DyadicCover`, `IsStronglyAdditive`, `primeCenter`, and `primeMoment` from `StrongAdditive`,
-and `IsAdditive`, `decreaseCount`, `dyadicMean`, `primePowerIndices`, `primePowerMoment`, `Mangerel`, and
-`TruncatedPrimeSummable` from `Statements`.
+and `IsAdditive`, `decreaseCount` and `TruncatedPrimeSummable` from `Statements`.
 
 ## From Formal Conjectures: Apache-2.0
 
@@ -74,6 +73,24 @@ The license text is in [`Apache-2.0.txt`](Apache-2.0.txt).
 Each of the three files contains an Apache-2.0 notice and retains the attribution of the upstream
 `partialDensity` definition to [b-mehta/unit-fractions](https://github.com/b-mehta/unit-fractions).
 
+## Short-interval proofs from goldbach-proofs: Apache-2.0
+
+`Erdos1122/Intervals/` adapts selections of two files from
+[CGandGameEngineLearner/goldbach-proofs](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos)
+at `99902c2bc14b6f097f42b8fc63f0ecc4a78bc697`, under [Apache-2.0](Apache-2.0.txt).
+Each module header gives the original line ranges. The port splits sections into modules,
+adjusts helper visibility at those boundaries and updates proofs for Lean 4.37.1 and mathlib `58f6e1ab`.
+
+- `PrimeWindows` and `GoodWindow`: [P1122.lean](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos/P1122.lean#L4-L1294)
+  by `luo-xiaohui`, following Qiyuan Gu (2026). Only the development through
+  `weak_mangerel_short_interval` is used, not the upstream solution of #1122.
+- The other 23 modules in that directory: [P1201.lean](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos/P1201.lean)
+  by `kingsznhone` ([source commit](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0120cd5b1a0a834c07588b2629ce4229cf4ac772)).
+  The original credits [OpenAI math](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6)
+  (including `JointDickman` and `TwoPointCorrelations`), PrimeNumberTheoremAnd MertensClassical,
+  and [Chojecki's 2026 note](https://www.ulam.ai/research/erdos1201.pdf) applying
+  [Matomäki–Radziwiłł](https://annals.math.princeton.edu/2016/183-3/p06) to #1201.
+
 ## From cetagostini/erdos-66-lean and the Palomar template: Apache-2.0
 
 The Typst layout in `paper/erdos-1122.typ`, the figure helpers in `paper/figures.typ`, the paper builder
@@ -88,12 +105,13 @@ portions retain their upstream license; see [`Apache-2.0.txt`](Apache-2.0.txt).
 
 ## Release additions: Apache-2.0
 
-The 25 campaign modules in `Erdos1122/` are `Converses`, `FCStatement`, `Final`, `Goal`, `LogDensity`, `MainNoV`,
+The 27 campaign modules in `Erdos1122/` are `Converses`, `FCStatement`, `Final`, `Goal`, `LogDensity`, `MainNoV`,
 `MainTheorems`, `MeanSquareHypothesis`, `NormalizationSummable`, `Rigidity`, `RigidityCounting`, `RigidityLocal`,
 `RigidityTail`, `Sharpness`, `SpectralBlocks`, `SpectralErrors`, `SpectralMertens`, `SpectralOperator`,
-`SpectralSecondMoment`, `SpectralTheorem34`, `SpectralVariance`, `TheoremA`, `TheoremE`, `TheoremEUniform`, and
-`TuranKubilius`. The reused portions are identified above. Together with the 51 modules from Gu's archive
-and the five root Lean files, the release contains 81 Lean files.
+`SpectralSecondMoment`, `SpectralTheorem34`, `SpectralVariance`, `TheoremA`, `TheoremE`, `TheoremEUniform`,
+`TuranKubilius`, `WindowBlocks`, and `WindowEndpoints`. The reused portions are identified above. Together with
+the 51 modules from Gu's archive, the 25 ported modules in `Erdos1122/Intervals/` and the five root Lean files,
+the release contains 108 Lean files.
 
 Other original release material includes `CampaignCheck.lean`, `Solution.lean`, the new portions of
 `Challenge.lean`, `comparator.json`, `formalization.yaml`, `.gitignore`, `README.md`, this inventory, and

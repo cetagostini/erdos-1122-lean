@@ -5,6 +5,8 @@ public import Erdos1122.Converses
 public import Erdos1122.Sharpness
 public import Erdos1122.LogDensity
 public import Erdos1122.SpectralTheorem34
+public import Erdos1122.WindowEndpoints
+public import Erdos1122.WindowBlocks
 
 /-!
 # The results of the manuscript, one statement each
@@ -14,12 +16,9 @@ from other modules, among them `IsAdditive`, `TruncatedPrimeSummable`, `bigDesce
 predicates `Converses.caseI`, `caseII` and `caseIII` of Theorem F, `FC.erdos_1122_statement` (the
 Formal Conjectures proposition), `Pinned.partialDensity`, `HildebrandCorollary` and the `Spectral`
 quantities of Theorem 3.4.
-The conditional results assume `ShortIntervalMeanSquare` (statement (MS) of the manuscript, §2):
-short windows of bounded strongly additive functions are close to their mean in mean square,
-uniformly in the function. `shortIntervalMeanSquare_of_mangerel` proves (MS) from
-`Statements.Mangerel`, which is Theorem 1.1 of A. P. Mangerel, *Additive functions in short
-intervals, gaps and a conjecture of Erdős*, Ramanujan J. 59 (2022) 1023–1090, for real-valued
-functions. Results marked *unconditional* use neither hypothesis.
+`meanSquare` proves (MS) of §2 without assuming Mangerel's theorem. First choose a good forward
+window, then reverse the windows on the interior and pass to every large length by subdivision.
+The earlier conditional reductions remain available separately.
 
 Notation: `bigDescentCount f δ X = #{1 ≤ n ≤ X : f (n+1) < f n - δ}` (the manuscript's `D_δ(X)`),
 `decreaseCount f X = #{1 ≤ n ≤ X : f (n+1) < f n}` (`D(X)`), and
@@ -35,46 +34,46 @@ open TheoremA (bigDescentCount)
 
 set_option autoImplicit false
 
-/-- (MS) follows from Mangerel's Theorem 1.1. -/
-theorem meanSquare_of_mangerel (hM : Mangerel) : ShortIntervalMeanSquare :=
-  shortIntervalMeanSquare_of_mangerel hM
+/-- **(MS)**, uniformly over the function, for all sufficiently large window lengths. -/
+theorem meanSquare : ShortIntervalMeanSquare :=
+  shortIntervalMeanSquare_of_goodLength exists_good_interior_window
 
 /-- **Theorem A.** `f = c log` if and only if, for every `δ > 0`, the descents of size more than `δ`
 have lower density `0`. -/
-theorem theoremA (hS : ShortIntervalMeanSquare) (f : ℕ → ℝ) (hf : IsAdditive f) :
+theorem theoremA (f : ℕ → ℝ) (hf : IsAdditive f) :
     (∃ c : ℝ, ∀ n : ℕ, 0 < n → f n = c * Real.log n) ↔
       ∀ δ : ℝ, 0 < δ → ∀ ε : ℝ, 0 < ε → ∃ᶠ X : ℝ in atTop, (bigDescentCount f δ X : ℝ) ≤ ε * X :=
   ⟨fun ⟨_, hc⟩ => Converses.sparse_bigDescents_of_logarithmic hc,
-    Final.theoremA_of_meanSquare hS f hf⟩
+    Final.theoremA_of_meanSquare meanSquare f hf⟩
 
 /-- **Theorem A**, last clause. `f = c log` with `c ≥ 0` if and only if the descents have lower
 density `0`. -/
-theorem theoremA_nonneg (hS : ShortIntervalMeanSquare) (f : ℕ → ℝ) (hf : IsAdditive f) :
+theorem theoremA_nonneg (f : ℕ → ℝ) (hf : IsAdditive f) :
     (∃ c : ℝ, 0 ≤ c ∧ ∀ n : ℕ, 0 < n → f n = c * Real.log n) ↔
       ∀ ε : ℝ, 0 < ε → ∃ᶠ X : ℝ in atTop, (decreaseCount f X : ℝ) ≤ ε * X := by
-  refine ⟨fun ⟨c, hc0, hc⟩ ε hε => ?_, Final.theoremA_nonneg_of_meanSquare hS f hf⟩
+  refine ⟨fun ⟨c, hc0, hc⟩ ε hε => ?_, Final.theoremA_nonneg_of_meanSquare meanSquare f hf⟩
   refine (eventually_ge_atTop (0 : ℝ)).frequently.mono fun X hX => ?_
   rw [Converses.decreaseCount_eq_zero_of_logarithmic_nonneg hc hc0 X, Nat.cast_zero]
   exact mul_nonneg hε.le hX
 
 /-- **Theorem E.** One absolute `ε₀ > 0`: if `Σ_f(c) = ∞` for every `c`, then for every `δ > 0`,
 more than `ε₀ X` of the `n ≤ X` are descents of size more than `δ`, for all large `X`. -/
-theorem theoremE (hS : ShortIntervalMeanSquare) :
+theorem theoremE :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ f : ℕ → ℝ, IsAdditive f → (∀ c : ℝ, ¬ TruncatedPrimeSummable f c) →
       ∀ δ : ℝ, 0 < δ → ∀ᶠ X : ℝ in atTop, ε₀ * X < (bigDescentCount f δ X : ℝ) :=
-  TheoremE.theoremE_of_meanSquare hS
+  TheoremE.theoremE_of_meanSquare meanSquare
 
 /-- **Theorem F.** Every additive function lies in exactly one of the three cases
 `Converses.caseI` (`f = c log`, `c ≥ 0`), `Converses.caseII` (`Σ_f(c) < ∞` for some `c`, not
 case I, descents of positive lower density) and `Converses.caseIII ε₀` (`Σ_f(c) = ∞` for every
 `c`, and Theorem E's bound). -/
-theorem theoremF (hS : ShortIntervalMeanSquare) :
+theorem theoremF :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ f : ℕ → ℝ, IsAdditive f →
       (Converses.caseI f ∨ Converses.caseII f ∨ Converses.caseIII ε₀ f) ∧
         ¬ (Converses.caseI f ∧ Converses.caseII f) ∧
         ¬ (Converses.caseI f ∧ Converses.caseIII ε₀ f) ∧
         ¬ (Converses.caseII f ∧ Converses.caseIII ε₀ f) := by
-  obtain ⟨ε₀, hε₀, hF⟩ := TheoremE.theoremF_of_meanSquare hS
+  obtain ⟨ε₀, hε₀, hF⟩ := TheoremE.theoremF_of_meanSquare meanSquare
   exact ⟨ε₀, hε₀, fun f hf => ⟨hF f hf, fun h => Converses.caseI_excludes_caseII h.1 h.2,
     fun h => Converses.caseI_excludes_caseIII h.1 h.2,
     fun h => Converses.caseII_excludes_caseIII h.1 h.2⟩⟩
@@ -108,39 +107,42 @@ theorem theoremA_every_delta_needed :
       Tendsto (fun X : ℝ => (decreaseCount f X : ℝ) / X) atTop (𝓝 (1 / 2)) :=
   Sharpness.every_delta_needed
 
-/-- **Corollary B** (Erdős Problem #1122), in the verbatim Formal Conjectures formulation:
-descent set of natural density `0` implies `f = c log`. -/
-theorem corollaryB (hS : ShortIntervalMeanSquare) : FC.erdos_1122_statement :=
-  FC.erdos_1122_of_meanSquare hS
-
 /-- **Corollary B**, natural density, with the sign: `D(X) = o(X)` forces `f = c log` with `c ≥ 0`. -/
-theorem corollaryB_nonneg (hS : ShortIntervalMeanSquare) (f : ℕ → ℝ) (hf : IsAdditive f)
+theorem corollaryB_nonneg (f : ℕ → ℝ) (hf : IsAdditive f)
     (h : Tendsto (fun X : ℝ => (decreaseCount f X : ℝ) / X) atTop (𝓝 0)) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ n : ℕ, 0 < n → f n = c * Real.log n :=
-  Statements.main_of_meanSquare hS f hf h
+  Statements.main_of_meanSquare meanSquare f hf h
+
+/-- **Corollary B** in the Formal Conjectures normalization, retaining the sign of `c`. -/
+theorem corollaryB (f : ℕ → ℝ)
+    (hadd : ∀ a > 0, ∀ b > 0, a.Coprime b → f (a * b) = f a + f b)
+    (hdens : {n | 1 ≤ n ∧ f (n + 1) < f n}.HasDensity 0) :
+    ∃ c : ℝ, 0 ≤ c ∧ ∀ n > 0, f n = c * Real.log n :=
+  corollaryB_nonneg f (fun a b ha hb hab => hadd a ha b hb hab)
+    (Pinned.decreaseCount_tendsto_of_hasDensity f hdens)
 
 /-- **Corollary B**, lower density: if the descent set has lower density `0` (in the Formal
 Conjectures normalization), then `f = c log` with `c ≥ 0`. -/
-theorem corollaryB_lowerDensity (hS : ShortIntervalMeanSquare) (f : ℕ → ℝ)
+theorem corollaryB_lowerDensity (f : ℕ → ℝ)
     (hadd : ∀ a > 0, ∀ b > 0, a.Coprime b → f (a * b) = f a + f b)
     (hlow : ∀ ε : ℝ, 0 < ε → ∃ᶠ b : ℕ in atTop,
       Pinned.partialDensity {n | 1 ≤ n ∧ f (n + 1) < f n} b ≤ ε) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ n : ℕ, 0 < n → f n = c * Real.log n :=
-  Pinned.goal_of_lowerDensity_meanSquare hS f hadd hlow
+  Pinned.goal_of_lowerDensity_meanSquare meanSquare f hadd hlow
 
 /-- **Corollary B**, logarithmic density: lower logarithmic density `0` of the descent set
 already forces `f = c log` with `c ≥ 0`. -/
-theorem corollaryB_logDensity (hS : ShortIntervalMeanSquare) (f : ℕ → ℝ)
+theorem corollaryB_logDensity (f : ℕ → ℝ)
     (hadd : ∀ a > 0, ∀ b > 0, a.Coprime b → f (a * b) = f a + f b)
     (hlog : LogDensity.LowerLogDensityZero {n | 1 ≤ n ∧ f (n + 1) < f n}) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ n : ℕ, 0 < n → f n = c * Real.log n :=
-  Pinned.goal_of_lowerDensity_meanSquare hS f hadd
+  corollaryB_lowerDensity f hadd
     (LogDensity.lowerDensity_zero_of_lowerLogDensityZero hlog)
 
 /-- **Corollary C** (Hildebrand's theorem): if `f (n+1) - f n → 0` along a set of density one,
 then `f = c log`. -/
-theorem corollaryC (hS : ShortIntervalMeanSquare) : HildebrandCorollary :=
-  Final.hildebrandCorollary_of_meanSquare hS
+theorem corollaryC : HildebrandCorollary :=
+  Final.hildebrandCorollary_of_meanSquare meanSquare
 
 /-- **Theorem R**, unconditional: if `Σ_f(c) < ∞` and for every `η > 0` the descents of size more
 than `η` have lower density `0`, then `f = c log` with this `c`. -/
@@ -172,8 +174,10 @@ theorem turanKubilius :
       initialMean (fun n => (f n - primeCenter f X) ^ 2) X ≤ C * primeMoment f X 2 :=
   TK.stronglyAdditive_second_moment_elementary
 
-/-- Erdős Problem #1122 (Formal Conjectures statement) from Mangerel's Theorem 1.1. -/
-theorem erdos_1122 (hM : Mangerel) : FC.erdos_1122_statement :=
-  corollaryB (meanSquare_of_mangerel hM)
+/-- Erdős Problem #1122, verbatim Formal Conjectures statement. -/
+theorem erdos_1122 : FC.erdos_1122_statement := by
+  intro f hadd hdens
+  obtain ⟨c, _, hc⟩ := corollaryB f hadd hdens
+  exact ⟨c, hc⟩
 
 end Erdos1122.Main
