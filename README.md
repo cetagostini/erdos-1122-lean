@@ -43,11 +43,11 @@ The paper gives two routes to (MS). One deduces it from [Mangerel's theorem](htt
 
 ### A second proof for natural density
 
-If descents have natural density zero, they are rare at *every* sufficiently large cutoff. Keep the entries at multiples of a prime, then divide the indices by that prime. The shorter list still satisfies the sparsity estimate. The key is to [choose one prime](Erdos1122/Descent/Selection.lean) that nearly preserves both the mean and the mean square of the bounded, rescaled values.
+If descents have natural density zero, they are rare at *every* sufficiently large cutoff. Keep the entries at multiples of a prime, then divide the indices by that prime. Additivity [relates the result](Erdos1122/Descent/Transport.lean) to a shorter prefix of the original list. The key is to [choose one prime](Erdos1122/Descent/Selection.lean) that nearly preserves both the mean and the mean square of the bounded, rescaled values.
 
-Every [eleven steps](Erdos1122/Descent/Chain.lean) expose a fresh range of primes. The [last estimate](Erdos1122/Descent/Upper.lean) shows that each range would have to contribute a fixed positive amount to a bounded sum. This is impossible. The proof uses [elementary counting for small primes](Erdos1122/Descent/Test.lean), not (MS).
+After [eleven steps](Erdos1122/Descent/Chain.lean) we reach a fresh range of primes. If the [initial spread](Erdos1122/Descent/Start.lean) persists, the [last estimate](Erdos1122/Descent/Upper.lean) forces each such range to contribute a fixed positive amount to a bounded sum. This is impossible. The proof uses [elementary counting for small primes](Erdos1122/Descent/Test.lean), not (MS).
 
-To build just this argument and its dependencies, run `lake build Erdos1122.Descent.Proof` after fetching the Mathlib cache. `Descent.natural_density` gives the nonnegative slope; `Descent.erdos_1122` supplies the exact Formal Conjectures statement.
+Run `lake build Erdos1122.Descent.Proof` after fetching the Mathlib cache. Some shared files state conditional reductions from (MS), but the descent does not invoke them. `Descent.natural_density` gives the nonnegative slope; `Descent.erdos_1122` supplies the exact Formal Conjectures statement.
 
 ### The contribution of a single prime power
 
@@ -82,7 +82,7 @@ The [Formal Conjectures statement](https://github.com/google-deepmind/formal-con
 
 The development also covers lower logarithmic density, Hildebrand's density-one corollary, the strongly additive second moment and the variance bound. The [campaign checks](CampaignCheck.lean) state the unconditional types of MS, the pinned goal and the density variants, and check the axioms of these additional results. Lean proves an eventual spectral bound of $19/20$ and the qualitative MS. The sharper limit and the explicit rate appear in the [appendices](paper/estimates.typ).
 
-All 112 modules needed by `Solution` compile with Lean 4.37.1 and the pinned Mathlib. The earlier [Palomar preflight at `3751e72`](https://github.com/cetagostini/erdos-1122-lean/actions/runs/52485005028) and [archived report](verification/3751e72.json) predate the §9 formalization.
+All 112 modules needed by `Solution` compile with Lean 4.37.1 and the pinned Mathlib. The [Palomar preflight of 1 January 2027](https://github.com/cetagostini/erdos-1122-lean/actions/runs/53196077113) passed for [commit `e170e62`](https://github.com/cetagostini/erdos-1122-lean/tree/e170e62cb2ad71a7db0f547ed955b65b4540d57d). Lean, con-ron (`--verified`) and NanoDa accepted all ten proofs, including both routes to Problem 1122. The [mechanical report](verification/e170e62.json) records the inputs and results. The [earlier report](verification/3751e72.json) predates the §9 formalization.
 
 ## Reproducibility
 

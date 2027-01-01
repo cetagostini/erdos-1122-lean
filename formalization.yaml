@@ -185,7 +185,7 @@ related_formalizations:
       Forty-eight changed only for the module-system port; Scale, StrongFourthMoment and
       SymmetricDistribution also received mathlib API repairs. NormalizationSummable adapts
       parts of Gu's Normalization and NormalizedExistence, MainNoV adapts part of Main, and
-      TuranKubilius adapts part of MixedMoment, and Descent/Transport adapts the retained-set
+      TuranKubilius adapts part of MixedMoment. Descent/Transport adapts the retained-set
       argument in HigherPowerComparison. See LICENSES/README.md for the source inventory.
   - id: "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos/P1122.lean"
     relationship: adapts
@@ -340,11 +340,10 @@ fidelity:
     Lemma 2.5. For §9 Lean uses integer cutoff sequences, bounds the reciprocal mass of the
     prime band away from zero instead of evaluating its limit, and telescopes the mass spent
     every eleven steps. It proves the qualitative contradiction, not every constant in Appendix E.
-    The Lean proofs
-    use weaker numerical constants, including σ ≤ 19/20 eventually in place of the sharper
+    The Lean proofs use weaker numerical constants, including σ ≤ 19/20 eventually in place of the sharper
     Lemma 3.3 bound. The formalized Theorem 3.4 allows coefficient bounds K ≥ 0 rather than
     K ≥ 1. The verbatim Formal Conjectures conclusion does not state c ≥ 0; that sign is explicit
-    in the compared theoremA_nonneg and corollaryB. Theorem F states
+    in Descent.natural_density as well as the compared theoremA_nonneg and corollaryB. Theorem F states
     the case III bound in strict eventual form as in Theorem E; the zero descent count in case I
     is proved separately. The §4 note allowing a moving threshold of size o(s_X) is prose only.
     Theorem R uses qualitative reflections in Lean. The stronger signed local bound in §5
@@ -362,12 +361,12 @@ review:
   notes: >-
     AI agents reviewed the mathematical arguments, the correspondence of Lean statements to the
     written sources, and the release package. No human expert peer review has taken place.
-    At commit 3751e724821109afaa7b18ed9098a7466267789b, Lean's kernel, con-ron (--verified)
-    and NanoDa accepted the proofs of the ten unconditional statements in comparator.json.
-    See https://github.com/cetagostini/erdos-1122-lean/actions/runs/52485005028 and the archived
-    mechanical report in verification/3751e72.json. This was a Palomar preflight, not a registry
-    submission. That run predates the independent §9 proof. CampaignCheck.lean checks additional
-    types and axioms separately.
+    At commit e170e62cb2ad71a7db0f547ed955b65b4540d57d, Lean's kernel, con-ron (--verified)
+    and NanoDa accepted the proofs of the ten unconditional statements in comparator.json,
+    including the §9 proof of erdos_1122 and the proof of corollaryB through (MS).
+    See https://github.com/cetagostini/erdos-1122-lean/actions/runs/53196077113 and the archived
+    mechanical report in verification/e170e62.json. This was a Palomar preflight, not a registry
+    submission. CampaignCheck.lean checks additional types and axioms separately.
 
 acknowledgements: >-
   We credit Paul Erdős for posing the problem, Q. Gu for his proof and archived Lean development,
