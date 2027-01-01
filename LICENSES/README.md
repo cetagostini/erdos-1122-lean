@@ -51,6 +51,8 @@ to `Erdos1122/` in the archive.
 - `Erdos1122/TuranKubilius.lean`: lines 270–341 adapt `estimate55_of_ruzsa` in `MixedMoment.lean` lines
   146–217. The adaptation uses the unconditional Turán–Kubilius bound in place of the Ruzsa input and
   replaces `if_pos` with `ite_eq_left`. The preceding docstring credits Gu.
+- `Erdos1122/Descent/Transport.lean` adapts the retained-set proof in Gu's
+  `HigherPowerComparison.lean` to allow the cutoff and the normalization to vary separately.
 
 `Challenge.lean` also restates Gu's definitions that its statements use: `backwardWindowAverage` from `Variation`,
 `shortIntervalMoment` from `DyadicCover`, `IsStronglyAdditive`, `primeCenter`, and `primeMoment` from `StrongAdditive`,

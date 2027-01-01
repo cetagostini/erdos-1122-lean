@@ -187,11 +187,11 @@ $ 2 sum_(q<=y) q^(-k)+2 sum_(q>y) q^(-2)+2 sum_(q in B_y) 1/q. $
 Comparison with $sum_q q^(-2)$ handles the first two sums. The last is a tail of the convergent prime sum. For the remaining primes put $V_y=sum_(q>y,q in.not B_y) g(q)^2\/q$, which tends to zero. If $|Delta h|>eta$, at least one endpoint lies more than $eta\/2$ from any common center. Use the prime center at $floor(X)+1$ for both. Lemma 2.3 with $Lambda=1$ and Markov's inequality bound the upper density by $O(eta^(-4)(V_y^2+V_y))$, which tends to zero. $square.stroked$
 
 #pagebreak(weak: true)
-#heading(numbering: none)[Appendix E. The second proof for natural density]
+#heading(numbering: none)[Appendix E. The second proof for natural density] <appendix-e>
 
 Here $bb(E)_Y$ and $"Var"_Y$ use the uniform probability on $1,...,floor(Y)$. This multiplies the average defined in Appendix A by $Y\/floor(Y)$. Fix $beta>0$. All $o(1)$ terms below are uniform for $X^beta<=Y<=X$, in the offset $a$ and in the weights.
 
-*E.1. The starting variance.* Choose $K$ and $M$ as in D.4; we shrink $M$ once more in E.5. At the offset $a$ of §4.2, §4.6 and D.4 give $bb(E)_X abs(z-mu)^2>=3kappa M\/8-o(1)$, and §4.3 gives $bb(E)_X abs(G_a-Z)^2<=kappa M\/32+o(1)$. The mean of $z$ differs from $mu$ by $O(K pi(X)\/X)$, so $Z$ has variance at least $3kappa M\/8-o(1)$. The standard deviation changes by at most the root mean square of the difference, so
+*E.1. The starting variance.* Use only the inequalities for $K$ and $M$ at the start of D.4, before (MS) enters. We shrink $M$ once more in E.5. At the offset $a$ of §4.2, §4.6 and D.4 give $bb(E)_X abs(z-mu)^2>=3kappa M\/8-o(1)$, and §4.3 gives $bb(E)_X abs(G_a-Z)^2<=kappa M\/32+o(1)$. The mean of $z$ differs from $mu$ by $O(K pi(X)\/X)$, so $Z$ has variance at least $3kappa M\/8-o(1)$. The standard deviation changes by at most the root mean square of the difference, so
 $ "Var"_X G_a>=(sqrt(3\/8)-sqrt(1\/32))^2 kappa M-o(1)>=kappa M\/8-o(1). $
 
 *E.2. The test against small primes.* Let $|F|<=K_0$, and suppose the total variation of $F$ up to $Y$ is $o(Y)$. For weights with $|xi_p|<=L$ and $sum_p xi_p^2\/p<=V$, put

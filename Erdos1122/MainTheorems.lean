@@ -1,6 +1,6 @@
 module
 
-public import Erdos1122.FCStatement
+public import Erdos1122.Descent.Proof
 public import Erdos1122.Converses
 public import Erdos1122.Sharpness
 public import Erdos1122.LogDensity
@@ -174,10 +174,9 @@ theorem turanKubilius :
       initialMean (fun n => (f n - primeCenter f X) ^ 2) X ≤ C * primeMoment f X 2 :=
   TK.stronglyAdditive_second_moment_elementary
 
-/-- Erdős Problem #1122, verbatim Formal Conjectures statement. -/
-theorem erdos_1122 : FC.erdos_1122_statement := by
-  intro f hadd hdens
-  obtain ⟨c, _, hc⟩ := corollaryB f hadd hdens
-  exact ⟨c, hc⟩
+/-- Erdős Problem #1122, verbatim Formal Conjectures statement, by the
+prime-multiple descent of §9. `corollaryB` uses the other route through (MS). -/
+theorem erdos_1122 : FC.erdos_1122_statement :=
+  Descent.erdos_1122
 
 end Erdos1122.Main

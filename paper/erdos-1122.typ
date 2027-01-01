@@ -4,7 +4,7 @@
 #let title = [Large descents of additive functions]
 #let repo = "https://github.com/cetagostini/erdos-1122-lean"
 #let source(path, body) = link(repo + "/blob/main/" + path, body)
-#let checked = "3751e724821109afaa7b18ed9098a7466267789b"
+#let checked = "e170e62cb2ad71a7db0f547ed955b65b4540d57d"
 #let proof(path, body) = link(repo + "/blob/" + checked + "/" + path, body)
 #let gu = "https://hexagonmath.org/pdf/2612.00417v1"
 #let earlier = "https://zenodo.org/records/22652136"
@@ -29,7 +29,7 @@
   }
 }
 #set document(title: title, author: "Carlos Trujillo",
-  description: "AI-generated mathematics and exposition. Lean 4 proof with no analytic hypothesis.",
+  description: "Two Lean 4 proofs of Erdős Problem 1122, one by descent through prime multiples. AI-generated mathematics and exposition.",
   keywords: ("Erdős Problem 1122", "additive arithmetic functions", "lower density", "Lean 4"))
 #set page(paper: "a4", columns: 2, margin: (x: 17mm, top: 20mm, bottom: 18mm),
   header: running, footer: align(center, text(9pt, context counter(page).display())))
@@ -56,13 +56,15 @@
     #v(3pt)
     #text(size: 12.2pt, style: "italic")[A lower-density criterion for Erdős Problem 1122]
     #v(3pt)
-    #text(size: 10pt)[December 2026]
+    #text(size: 10pt)[January 2027]
   ]
   #v(6pt)
   #block(inset: (x: 13pt))[
     #set align(left)
     #set text(size: 10.5pt)
-    *Abstract.* Write down the values of an additive function in order. Gu proved that if the fraction of downward steps tends to zero, the function must be a multiple of the logarithm. We show that the fraction need only get arbitrarily close to zero at arbitrarily large cutoffs. The multiple must be nonnegative. If we count only drops larger than a threshold and repeat the test for every positive threshold, negative multiples also qualify. Lean checks both results without an analytic assumption.
+    *Abstract.* Gu proved that if the fraction of downward steps of an additive function tends to zero, the function is a nonnegative multiple of the logarithm. We give an elementary proof of this result (#link(<descent>)[§9]). By passing to multiples of carefully chosen primes, we avoid the short-interval theorem of Matomäki and Radziwiłł.
+
+    A second argument proves more: the fraction need only come arbitrarily close to zero at arbitrarily large cutoffs. If we count only drops larger than a threshold and repeat the test for every positive threshold, negative multiples also qualify. Lean 4 verifies both arguments.
   ]
   #v(5pt)
   #line(length: 100%, stroke: rule)
@@ -78,17 +80,19 @@ An _additive function_ assigns a real number to each positive integer. It satisf
 
 Count a _descent_ whenever $f(n+1)<f(n)$. In 1946 Erdős #bib(1,15) asked whether the proportion of descents can tend to zero unless $f$ is a multiple of the logarithm. Gu #bib(2) proved it cannot.
 
-Take the first hundred steps, then the first thousand, and keep going. Each time, divide the number of descents by the number of steps.
-
-For _density zero_, this fraction must eventually stay below one in a hundred, then one in a thousand, and so on for every positive tolerance. For _lower density zero_, it need only fall below each tolerance at arbitrarily large cutoffs.
+Count the descents in the first $X$ steps and divide by $X$. For _natural density zero_, this fraction must eventually stay below one in a hundred, then one in a thousand, and so on. For _lower density zero_, it need only fall below each positive tolerance at arbitrarily large cutoffs.
 
 *Theorem A.* An additive function has descents of lower density zero exactly when
 $ f(n)=c log n quad "for all" n≥1, quad c≥0. $
 In particular, this weak assumption rules out even a single descent.
 
-Now count only drops larger than a threshold $δ$. If these have lower density zero for _every_ $δ>0$, then $f(n)=c log n$ for some real $c$, and conversely. Each threshold may use different cutoffs.
+*Why two proofs?* From a million entries keep the 200,000 at multiples of 5. Subtract $f(5)$ from each. The entry at 15 becomes $f(3)$, the one at 20 becomes $f(4)$, and so on. Only at multiples of 25 can this rule fail.
+
+In #link(<descent>)[§9] we choose a prime in place of 5 so that the shorter list keeps nearly all the spread of the rescaled, bounded values. We can repeat the step because descents are rare at _every_ large cutoff. Lower density alone gives no such guarantee. For that case we use short averages (§1.2).
 
 #colbreak()
+*How large are the drops?* Count only drops larger than $δ$. If these have lower density zero for _every_ $δ>0$, then $f(n)=c log n$ for some real $c$, and conversely. Each threshold may use different cutoffs.
+
 *Why allow negative slopes?* The function $-log n$ goes down at every step. But the drop, $log(1+1/n)$, shrinks to zero. Only finitely many drops exceed any fixed positive threshold.
 
 *Why test every threshold?* Add half a unit to $log n$ at each even integer. The result is additive: at most one of two coprime factors can be even. From 2 to 3 the value falls from about 1.19 to 1.10. The extra half disappears, but the logarithm itself rises. The same thing happens at every even step.
@@ -104,7 +108,6 @@ Write $Δ f(n)=f(n+1)-f(n)$. For $δ≥0$, let $D_(δ)(X)$ count the steps start
 
 *Corollary C* (Hildebrand #bib(6)). If $Δ f(n)$ tends to zero on a set of density one, then $f=c log$.
 
-For the ideas behind the proof, see §1.2 and the examples in §7. Section 8 lists what Lean checks. Section 9 gives a second proof of the original result.
 
 #pagebreak(weak: true)
 == The test at primes
@@ -345,7 +348,7 @@ The #proof("Challenge.lean")[statement file] imports only Mathlib. The #proof("S
   #table(columns: (1fr, auto), stroke: none, inset: (x: 2pt, y: 3.1pt),
     table.hline(stroke: rule), [*Declaration*], [*Result*], table.hline(stroke: rule),
     [`meanSquare`], [(MS)],
-    [`erdos_1122`], [Problem 1122],
+    [`erdos_1122`], [Problem 1122, §9],
     [`corollaryB`], [B, with $c≥0$],
     [`theoremA`], [A],
     [`theoremA_nonneg`], [A, all descents],
@@ -356,26 +359,26 @@ The #proof("Challenge.lean")[statement file] imports only Mathlib. The #proof("S
     [`theoremR`], [R], table.hline(stroke: rule))
 ]
 
-Row two is the Formal Conjectures statement #bib(14). It assumes natural density zero and asks only for a real slope. Its density at a positive integer cutoff $b$ is $D(b-1)/b$, independent of $f(0)$. Row three adds $c≥0$. Lean checks both directions of A and the mutual exclusion of the cases in F.
+Row two uses the #proof("Erdos1122/Descent/Proof.lean")[prime-multiple proof] of §9. At a positive integer cutoff $b$, Formal Conjectures #bib(14) counts $D(b-1)/b$, independent of $f(0)$. It asks only for a real slope. Both proofs give more: `Descent.natural_density` proves $c≥0$ without (MS), and row three proves the same result using (MS).
 
 Lean also proves the lower and logarithmic density forms of B, Lemma 2.2 and Theorem 3.4. It uses $σ≤19/20$ for large $X$ and proves (MS) without the rate in Lemma 2.5. An earlier deduction of (MS) from the real case of Theorem 2.4 remains for comparison; none of the ten declarations uses it.
 
 The proof of R in Lean uses reflection but does not give the sharp factor in §5. The variable threshold, equality example and delayed cutoff also belong only to the written proof.
 
-Of 103 modules, 51 come from Gu's archive, including the fourth-moment proof, and three others adapt his code. The 25 modules in `Intervals/` port the good-length estimate of #bib(16) and its analytic inputs; they hold 73% of the lines. Two short modules reverse and subdivide the averages.
+Both proofs use Gu's normalization and clipping, the variance estimate and Theorem R. Of the 25 modules in `Intervals/`, §9 uses just two, for counting residue classes and estimating small-prime sums.
 
-The #link(repo + "/actions/runs/52485005028")[Palomar preflight] for #link(repo + "/tree/" + checked)[commit `3751e72`] passed. Lean 4.37.1, con-ron and NanoDa accepted all ten proofs with only `propext`, `Classical.choice` and `Quot.sound` permitted. This checks the formal implications, not the exposition or priority.
+The #link(repo + "/actions/runs/53196077113")[Palomar preflight] for #link(repo + "/tree/" + checked)[commit `e170e62`] passed. Lean 4.37.1, con-ron and NanoDa accepted all ten proofs with only `propext`, `Classical.choice` and `Quot.sound` permitted. This checks the formal implications, not the exposition or priority.
 
 #pagebreak(weak: true)
-= A second proof for natural density
+= A second proof for natural density <descent>
 
-In Erdős's natural-density question, descents are rare at _every_ large cutoff. That lets us shorten the list repeatedly. Lower density zero alone gives no such guarantee. This argument avoids (MS). Appendix E gives the details. Lean does not check it.
+We now prove Erdős's original result without (MS). The key is to shorten the list without losing its spread. The assumption that descents are rare at _every_ large cutoff lets us do this repeatedly.
 
 Suppose $D(X)=o(X)$ and every prime sum diverges. Freeze the scale, slope and prime errors of §4.1 at one large $X$. Allow the center $a$ to move:
 $ G_(a)(n)=φ_(K)(f(n)/s_X-c_X log n-a). $
 At the original center the variance is at least $κ M\/8-o(1)$ by §§4.3 and 4.6. We show that this much spread cannot persist.
 
-*Keep every $p$th entry.* For example, take just the multiples of 5. Dividing their indices by 5 leaves a list about a fifth as long. The product rule applies except at multiples of 25. For any prime $p$, if $p$ does not divide $m$, then
+*Keep every $p$th entry.* In the example on page 1, every fifth entry of the shorter list was exceptional. For a general prime $p$, whenever $p$ does not divide $m$,
 $ G_(a)(p m)=G_(a-u_p)(m). $
 
 We cannot insist on 5. We need a prime for which the selected entries have nearly the same mean _and_ mean square as the full list. Then the variance hardly changes. Because the list moves little on average, counting multiples gives such a prime $Y^(1\/8)<p≤Y^(1\/4)$ at each cutoff $Y$ we use (E.2–3). At most a fraction $1/p$ of the selected entries have $p$ dividing $m$.
@@ -388,6 +391,8 @@ We cannot insist on 5. We need a prime for which the selected entries have nearl
 The ranges share a total capped error of at most $M$. Among $k$ disjoint ranges, one carries at most $M/k$. There the smaller primes have little correlation with $G_a$, and the larger ones carry little error. For small $M$ and large fixed $k$, E.5 bounds the variance by $κ M\/32+o(1)$, contradicting the starting bound.
 
 So some prime sum converges. Theorem R gives $f=c log$, since large drops are descents. A negative slope descends at every step, so $c≥0$.#square
+
+*How Lean checks it.* The #proof("Erdos1122/Descent/Chain.lean")[formal proof] adds up the cost instead. If the spread persists, each fresh range costs at least a fixed positive amount. Eventually the total exceeds $M$. See #link(<appendix-e>)[Appendix E] for the estimates.
 
 #colbreak()
 = Sources, authorship and review
@@ -408,7 +413,7 @@ So some prime sum converges. Theorem R gives $f=c log$, since large drops are de
   #set text(size: 10.4pt)
   *Authorship.* Carlos Trujillo directed the work and is responsible for this release. AI agents in Oh My Pi developed the arguments, wrote the new Lean code and prepared the text and figures. No independent human peer review is claimed.
 
-  Claude Opus 5.5 and GPT-6.2 Sol produced and reviewed the initial development. GPT-6.1 Terra audited the process. GPT-6.3 Astra led the publication revision, including the local bound. A later round, run with GPT-6.3 Astra and GPT-6.2 Sol, added §9, the port of #bib(16) and the two window lemmas. Claude Opus 5.5 brought these results into this paper. Most Lean lines come from #bib(16), whose commits name no model; #bib(18) credits an unnamed OpenAI model. The #source("formalization.yaml")[metadata] records the roles and limitations.
+  Claude Opus 5.5 and GPT-6.2 Sol produced and reviewed the initial development. GPT-6.1 Terra audited the process. GPT-6.3 Astra led the publication revision, including the local bound. GPT-6.3 Astra and GPT-6.2 Sol added the port of #bib(16), the two window lemmas and §9, then formalized §9. Claude Opus 5.5 integrated the earlier results into this paper. Most Lean lines come from #bib(16), whose commits name no model; #bib(18) credits an unnamed OpenAI model. The #source("formalization.yaml")[metadata] records the roles and limitations.
 ]
 
 #pagebreak(weak: true)
