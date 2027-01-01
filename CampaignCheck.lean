@@ -23,6 +23,8 @@ open Erdos1122 Filter Topology
 
 example : ShortIntervalMeanSquare := Main.meanSquare
 example : Goal := Main.erdos_1122
+example : Goal := Descent.erdos_1122
+example : ErdosProblem1122 := Descent.natural_density
 example : HildebrandCorollary := Main.corollaryC
 
 example (f : ℕ → ℝ) (hf : IsAdditive f)
@@ -125,6 +127,10 @@ example : Erdos1122.ShortIntervalMeanSquare → Erdos1122.FC.erdos_1122_statemen
 /-- info: 'Erdos1122.Main.meanSquare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Erdos1122.Main.meanSquare
+
+/-- info: 'Erdos1122.Descent.natural_density' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Erdos1122.Descent.natural_density
 
 /-- info: 'Erdos1122.Main.erdos_1122' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

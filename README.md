@@ -10,7 +10,7 @@ Let $D(X)$ count the steps $n\le X$ at which $f(n+1)<f(n)$. If the proportion of
 
 We show that it suffices for the proportion to come arbitrarily close to zero along a sequence of larger and larger cutoffs. This is what *lower density zero* means. The proportion need not be assumed to have a limit.
 
-Lean 4 checks the main theorems below using only its standard axioms; no analytic result is assumed. For Erdős's original natural-density question, the paper also gives a second, more elementary proof (§9).
+**Two proofs in Lean 4.** For Erdős’s original question, [§9 and Appendix E](paper/erdos-1122.pdf#page=7) give an elementary proof by passing to multiples of a prime. [This proof](Erdos1122/Descent/Proof.lean) avoids the short-interval theorem of Matomäki and Radziwiłł. The stronger lower-density result takes a different route through short averages. Neither proof assumes an analytic result.
 
 ## Main results
 
@@ -43,7 +43,11 @@ The paper gives two routes to (MS). One deduces it from [Mangerel's theorem](htt
 
 ### A second proof for natural density
 
-If descents have natural density zero, they are rare at *every* large cutoff. Section 9 of the paper uses this to lower the cutoff one prime at a time while the variance of the clipped sequence stays the same. Eventually a range of primes carries too little variation, which gives a contradiction without (MS). This argument is written and reviewed by AI agents only; Lean does not check it.
+If descents have natural density zero, they are rare at *every* sufficiently large cutoff. Keep the entries at multiples of a prime, then divide the indices by that prime. The shorter list still satisfies the sparsity estimate. The key is to [choose one prime](Erdos1122/Descent/Selection.lean) that nearly preserves both the mean and the mean square of the bounded, rescaled values.
+
+Every [eleven steps](Erdos1122/Descent/Chain.lean) expose a fresh range of primes. The [last estimate](Erdos1122/Descent/Upper.lean) shows that each range would have to contribute a fixed positive amount to a bounded sum. This is impossible. The proof uses [elementary counting for small primes](Erdos1122/Descent/Test.lean), not (MS).
+
+To build just this argument and its dependencies, run `lake build Erdos1122.Descent.Proof` after fetching the Mathlib cache. `Descent.natural_density` gives the nonnegative slope; `Descent.erdos_1122` supplies the exact Formal Conjectures statement.
 
 ### The contribution of a single prime power
 
@@ -53,7 +57,7 @@ In this case a discrepancy of size $a>0$ at a prime power $p^j$ forces both rise
 
 The bound is sharp. Start with the indicator of multiples of 3 that are not multiples of 9. Add half a unit at every even integer. At threshold $3/4$, one period of 18 steps has two rises above the threshold (at 5 and 11) and two drops (at 6 and 12). Both frequencies equal $1/9$, exactly the bound for $p=3$ and $j=1$.
 
-The [paper](paper/erdos-1122.pdf) gives the main argument in §§1–9, with figures for the key steps. Appendices A–E contain the calculations for short averages, variance, truncation, the details of §§4–5 and the natural-density proof. The sharp numerical bound, the variable-threshold extension in §4 and the argument of §9 are written results, outside the ten formal statements.
+The [paper](paper/erdos-1122.pdf) gives the main argument in §§1–9, with figures for the key steps. Appendices A–E contain the detailed estimates. The sharp local factor, the variable-threshold extension in §4 and some numerical examples remain written results only.
 
 ## Formalization in Lean 4
 
@@ -64,8 +68,8 @@ Lean proves every statement below with no analytic hypothesis. The axioms are `p
 | Declaration | Conclusion |
 | --- | --- |
 | `meanSquare` | The qualitative estimate MS. |
-| `erdos_1122` | Erdős's original density-zero implication, in the Formal Conjectures formulation. |
-| `corollaryB` | The same implication with the coefficient $c\ge0$. |
+| `erdos_1122` | Erdős's original density-zero implication in the Formal Conjectures formulation, by §9. |
+| `corollaryB` | The same implication with $c\ge0$, by the separate proof using (MS). |
 | `theoremA` | The equivalence for all positive thresholds, allowing either sign of $c$. |
 | `theoremA_nonneg` | Lower density zero of all descents is equivalent to $f=c\log$ with $c\ge0$. |
 | `theoremE` | The absolute eventual lower bound when every prime sum diverges. |
@@ -78,7 +82,7 @@ The [Formal Conjectures statement](https://github.com/google-deepmind/formal-con
 
 The development also covers lower logarithmic density, Hildebrand's density-one corollary, the strongly additive second moment and the variance bound. The [campaign checks](CampaignCheck.lean) state the unconditional types of MS, the pinned goal and the density variants, and check the axioms of these additional results. Lean proves an eventual spectral bound of $19/20$ and the qualitative MS. The sharper limit and the explicit rate appear in the [appendices](paper/estimates.typ).
 
-All 104 modules needed by `Solution` compile with Lean 4.37.1 and the pinned Mathlib. The [Palomar preflight on 29 December 2026](https://github.com/cetagostini/erdos-1122-lean/actions/runs/52485005028) passed for [commit `3751e72`](https://github.com/cetagostini/erdos-1122-lean/tree/3751e724821109afaa7b18ed9098a7466267789b). Lean, con-ron (`--verified`) and NanoDa accepted the proofs of all ten statements above, including `meanSquare` and `erdos_1122`. The [mechanical report](verification/3751e72.json) records the exact inputs, permitted axioms and kernel results.
+All 112 modules needed by `Solution` compile with Lean 4.37.1 and the pinned Mathlib. The earlier [Palomar preflight at `3751e72`](https://github.com/cetagostini/erdos-1122-lean/actions/runs/52485005028) and [archived report](verification/3751e72.json) predate the §9 formalization.
 
 ## Reproducibility
 
@@ -104,7 +108,7 @@ Build the [paper](paper/erdos-1122.pdf) with Python 3 and Typst 0.15.1 using `py
 
 ## Related work and attribution
 
-[Erdős (1946), p. 3](https://users.renyi.hu/~p_erdos/1946-06.pdf#page=3) poses the conjecture. [Gu's September archive](https://doi.org/10.5281/zenodo.22652136), credited there to Anonymous, supplies 51 of the 103 modules in `Erdos1122/`. They account for 7,020 of 46,435 lines (15%), counting whole files including comments and local edits, not verbatim reuse. `NormalizationSummable`, `MainNoV` and `TuranKubilius` also adapt parts of Gu's proofs. The 25 modules in `Erdos1122/Intervals/` adapt the short-interval proofs of [goldbach-proofs](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos) by `luo-xiaohui` and `kingsznhone`; they account for 33,894 lines (73%). The [source inventory](LICENSES/README.md) records the changes.
+[Erdős (1946), p. 3](https://users.renyi.hu/~p_erdos/1946-06.pdf#page=3) poses the conjecture. [Gu's September archive](https://doi.org/10.5281/zenodo.22652136), credited there to Anonymous, supplies 51 modules in `Erdos1122/`. `NormalizationSummable`, `MainNoV`, `TuranKubilius` and `Descent/Transport` also adapt parts of Gu's proofs. The 25 modules in `Erdos1122/Intervals/` adapt the short-interval proofs of [goldbach-proofs](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/99902c2bc14b6f097f42b8fc63f0ecc4a78bc697/lean/Conjectures/Erdos) by `luo-xiaohui` and `kingsznhone`. The [source inventory](LICENSES/README.md) records the changes.
 
 Gu's [Lean reduction](Erdos1122/Main.lean) takes four cited hypotheses. Here the [variance bound](Erdos1122/SpectralTheorem34.lean), [normalization](Erdos1122/NormalizationSummable.lean) and [rigidity argument](Erdos1122/Rigidity.lean) remove the inputs from Ruzsa, Erdős and Hildebrand. The short-interval input is proved from the good-length estimate in `Intervals/` and the two window modules.
 
